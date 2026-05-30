@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\dbar}{\overline{\partial}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第五章\quad 插值问题：极点的存在性与亚纯函数指定值}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章把原讲义有限性定理\emph{之后}的几条推论独立出来：在指定点造出
+带预设极点的亚纯函数，及其插值版本。这一段在原文中夹在 §有限性定理
+末尾，逻辑上其实自成一节——它说明「$H^1(X,\Ocal)$ 有限维」
+有一个具体的存在性产物：紧 Riemann 面上亚纯函数充分多。
+篇幅控制在 5 页内。
+\end{remark}
+
+\section{极点存在性定理}
+
+\paragraph{动机.}
+在紧 Riemann 面 $X$ 上，全局全纯函数都是常数（\autoref{thm:compact-image}
+的推论）。若想得到非平凡的全局函数，必须容忍极点。最基本的问题：
+\emph{给定 $a\in X$，能否找到 $f\in\Mscr(X)$ 在 $a$ 处有极点而在别处全纯？}
+紧情形答案是肯定的，证明的核心是把「构造极点」翻译成
+$H^1(X,\Ocal)$ 的有限维性，再用线性相关性把无穷多候选压缩成一个解。
+
+\begin{theorem}[极点存在性]\label{thm:pole-existence}
+$X$ 是 Riemann 面，$Y\Subset X$ 开。$\forall a\in Y$，$\exists f\in\Mscr(Y)$ 使
+$f\in\Ocal(Y\setminus\{a\})$ 且 $a$ 为 $f$ 的极点。
+\end{theorem}
+
+\begin{proof}
+由有限性定理推论
+\[k:=\dim_\C\Im\bigl(H^1(X,\Ocal)\to H^1(Y,\Ocal)\bigr)<\infty.\]
+（紧 $X$ 直接取 $X=Y$ 即得 $k=g$。$X$ 非紧则用相对版本，本书已证。）
+
+取 $a$ 处坐标邻域 $(U_1,z)$，$z(a)=0$。令 $U_2:=X\setminus\{a\}$，
+$\scrU=\{U_1, U_2\}$ 为 $X$ 的开覆盖。$U_1\cap U_2=U_1\setminus\{a\}$，故
+$z^{-j}\in\Ocal(U_1\cap U_2)$ 对 $1\le j\le k+1$ 都有意义。
+
+把 $z^{-j}$ 视作 $1$-上链：定义 $\zeta_j\in Z^1(\scrU,\Ocal)$ 由
+$(\zeta_j)_{12}:=z^{-j}, (\zeta_j)_{21}:=-z^{-j}$。
+限制 $\zeta_j|_Y\in Z^1(\scrU\cap Y,\Ocal)$。
+
+\textbf{线性相关性.} $k+1$ 个元素 $\zeta_1|_Y,\dots,\zeta_{k+1}|_Y$ 在
+$\Im(H^1(X,\Ocal)\to H^1(Y,\Ocal))$（维数 $k$）中必线性相关：存在
+不全为零的 $c_1,\dots,c_{k+1}\in\C$ 与 $\eta=(f_1,f_2)\in C^0(\scrU\cap Y,\Ocal)$，
+\[\sum_{j=1}^{k+1}c_j\zeta_j=\delta\eta\quad\text{于}\ Y.\]
+即 $\sum_j c_j z^{-j}=f_2-f_1$ 在 $U_1\cap U_2\cap Y$ 上成立。
+
+\textbf{拼接.}
+\[f:=\begin{cases}
+f_1+\sum_{j=1}^{k+1}c_j z^{-j}, & \text{在 } U_1\cap Y \text{ 上},\\
+f_2, & \text{在 } U_2\cap Y \text{ 上}.
+\end{cases}\]
+两定义在 $U_1\cap U_2\cap Y$ 上一致（即上面的等式），故
+$f\in\Mscr(Y)$，在 $Y\setminus\{a\}$ 全纯，在 $a$ 处主部
+$\sum_j c_j z^{-j}\ne 0$（系数不全零），故 $a$ 是极点。
+\end{proof}
+
+\begin{remark}[为什么需要 $k+1$？]
+关键步骤是「$k+1$ 个候选在 $k$ 维空间里必线性相关」。这是让有限性
+$\dim H^1\le k$ 与具体构造接上的唯一通道：用 $k+1$ 个 $z^{-j}$ 制造出
+有非平凡线性关系，关系系数即所求亚纯函数主部的系数。
+\end{remark}
+
+\section{插值定理}
+
+\paragraph{动机.}
+极点存在性给的是「在某点有极点」，进一步要回答：能否在多个点
+\emph{独立地}指定亚纯函数取值？这就是 Lagrange 插值的紧 Riemann 面版本。
+
+\begin{corollary}[紧 Riemann 面上的插值]\label{cor:interpolation}
+$X$ 紧 Riemann 面，$a_1,\dots,a_n\in X$ 两两不同。$\forall c_1,\dots,c_n\in\C$，
+$\exists f\in\Mscr(X)$，$f(a_j)=c_j, 1\le j\le n$。
+\end{corollary}
+
+\begin{proof}
+\textbf{第 1 步：分离亚纯函数.} 由 \autoref{thm:pole-existence}（取 $X$ 自身），
+对每对 $(i,j), i\ne j$，存在 $f_{ij}\in\Mscr(X)$ 使 $a_i$ 是 $f_{ij}$ 的极点
+而 $f_{ij}\in\Ocal_{a_j}$（$f_{ij}$ 在 $a_j$ 处全纯）。
+
+注：原文允许 $f_{ij}$ 在其它 $a_k$ 处行为任意，下面用代数手段把它修正成
+有限值。
+
+\textbf{第 2 步：归一化为 $\delta_{ij}$.}
+对每对 $(i,j)$，注意 $f_{ij}$ 在 $a_i$ 处发散，在 $a_j$ 处取有限值
+$f_{ij}(a_j)\in\C$。挑 $\lambda_{ij}\in\C^*$ 使
+\[f_{ij}(a_k)\ne f_{ij}(a_j)-\lambda_{ij},\quad\forall k\ne i.\]
+（$\lambda_{ij}$ 只需避开有限多个值，故存在。）
+
+定义
+\[g_{ij}:=\frac{f_{ij}-f_{ij}(a_j)}{f_{ij}-f_{ij}(a_j)+\lambda_{ij}}\in\Mscr(X).\]
+直接核对：
+\begin{itemize}[leftmargin=*]
+\item $g_{ij}(a_i)=1$（分子分母都被 $a_i$ 处的极点同阶发散主导）；
+\item $g_{ij}(a_j)=0/(\lambda_{ij})=0$；
+\item $g_{ij}\in\Ocal_{a_k}$ 因为分母在 $a_k$ 不为零（由 $\lambda_{ij}$ 选取）。
+\end{itemize}
+
+\textbf{第 3 步：组装 $h_i$.}
+\[h_i:=\prod_{k\ne i}g_{ik}\in\Mscr(X).\]
+$h_i(a_j)=\prod_{k\ne i}g_{ik}(a_j)$。
+若 $j=i$：每个因子在 $a_i$ 取值 $g_{ik}(a_i)=1$，乘积为 $1$。
+若 $j\ne i$：因子 $k=j$ 给出 $g_{ij}(a_j)=0$，乘积为 $0$。
+故 $h_i(a_j)=\delta_{ij}$。
+
+\textbf{第 4 步：插值.}
+\[f:=\sum_{i=1}^n c_i h_i\in\Mscr(X),\quad f(a_j)=\sum_i c_i\delta_{ij}=c_j.\qedhere\]
+\end{proof}
+
+\begin{remark}[与 Lagrange 插值的对应]
+$h_i$ 扮演 Lagrange 基本多项式 $L_i(z)=\prod_{k\ne i}\frac{z-a_k}{a_i-a_k}$
+的角色：在 $a_i$ 取 $1$，在其它 $a_j$ 取 $0$。$\PP^1$ 上 $\Mscr(\PP^1)=\C(z)$，
+此构造退化为通常的 Lagrange 插值。
+\end{remark}
+
+\section{非紧情形：连通分支上的非平凡解}
+
+\begin{corollary}[非紧时的局部充足性]\label{cor:noncompact-nonconst}
+$X$ 非紧 Riemann 面，$Y\Subset X$ 开。$\exists f\in\Ocal(Y)$ 在 $Y$ 的每个
+连通分支上非常值。
+\end{corollary}
+
+\begin{proof}
+取区域 $Y'$，$Y\Subset Y'\Subset X$（$X$ 非紧 + 仿紧，存在）。
+取 $a\in Y'\setminus Y$，把 \autoref{thm:pole-existence} 应用于 $(Y',a)$
+得到 $f\in\Mscr(Y')$，$f\in\Ocal(Y'\setminus\{a\})$，$a$ 是极点。
+$Y\subset Y'\setminus\{a\}$，故 $f|_Y\in\Ocal(Y)$。
+
+它在 $Y$ 每个连通分支上非常值：若有分支 $Y_0$ 上 $f\equiv c$，由恒等原理
+$f$ 在 $Y'$ 包含 $Y_0$ 的连通分支上恒为 $c$；但该分支也含 $a$（因为 $a$
+靠近 $Y_0$ 且 $Y'$ 连通展开包含 $Y_0$ 的连通分支），$a$ 是极点 $\Rightarrow$
+$f(a)=\infty\ne c$，矛盾。
+\end{proof}
+
+\paragraph{动机.}
+\autoref{cor:noncompact-nonconst} 只是一种「局部产物」。下面的定理是
+非紧情形的\emph{真正核心}：把「$\Im(H^1(X,\Ocal)\to H^1(Y,\Ocal))$ 维数有限」
+直接强化为\emph{零}。这条结果的力量在于推出非紧 Riemann 面上 $\dbar$
+方程的全局可解性（\autoref{cor:noncompact-dbar}），这正是
+Behnke--Stein「非紧 Riemann 面是 Stein」的入口。
+
+\begin{theorem}[非紧消失]\label{thm:noncompact-vanish}
+$X$ 非紧 Riemann 面，$Y\Subset Y'\Subset X$ 开。则
+\[\Im\bigl(H^1(Y',\Ocal)\to H^1(Y,\Ocal)\bigr)=0.\]
+\end{theorem}
+
+\begin{proof}
+记 $L:=\Im(H^1(Y',\Ocal)\to H^1(Y,\Ocal))$，$n:=\dim_\C L<\infty$
+（有限性定理）。取 $\xi_1,\dots,\xi_n\in H^1(Y',\Ocal)$ 使
+$\xi_1|_Y,\dots,\xi_n|_Y$ 为 $L$ 的一组基。
+
+\textbf{第 1 步：用乘子方程造行列式.}
+由 \autoref{cor:noncompact-nonconst}（应用到 $Y'\Subset Y''\Subset X$ 后限制
+到 $Y'$）取 $f\in\Ocal(Y')$ 在 $Y'$ 每分支上非常值。
+$f\xi_\nu|_Y\in L$，故存在 $C_{\mu\nu}\in\C$ 使
+\[f\xi_\nu=\sum_{\mu=1}^n C_{\mu\nu}\xi_\mu\quad\text{于}\ Y,\ 1\le\nu\le n.\]
+令 $A:=(f\delta_{\mu\nu}-C_{\mu\nu})_{n\times n}\in M_n(\Ocal(Y'))$，
+$F:=\det A\in\Ocal(Y')$。$F$ 在 $Y'$ 每个连通分支上不恒为零：
+首项 $f^n$ 在每分支上非常值，故 $F=f^n+\text{低阶}$ 在每分支上不为常值
+$0$（恒等原理）。
+
+\textbf{第 2 步：$F$ 杀死 $L$.}
+矩阵关系 $A\cdot(\xi_1,\dots,\xi_n)^T=0$ 于 $Y$。$A^*A=F\cdot I_n$
+（伴随矩阵公式）给出
+\[F\xi_\nu=0\quad\text{于}\ Y,\ 1\le\nu\le n.\]
+$\xi_\nu$ 是 $L$ 的基 $\Rightarrow$ $FL=0$ 于 $Y$。
+
+\textbf{第 3 步：除以 $F$ 得到 $L$ 中元素皆为零.}
+任取 $\zeta\in H^1(Y',\Ocal)$，要证 $\zeta|_Y=0\in L$。
+$F$ 在 $Y'$ 上零点离散：取 $Y'$ 的开覆盖 $\scrU=\{U_i\}$ 使每个 $U_i$
+至多包含 $F$ 的一个零点。则 $F|_{U_i\cap U_j}\in\Ocal^*(U_i\cap U_j)$
+（$U_i\cap U_j$ 上 $F$ 无零点：两个 $U_i$ 共同的零点至多一个，但定义在
+\emph{交集}$\Rightarrow$ 不含零点）。
+
+取代表 $(f_{ij})\in Z^1(\scrU,\Ocal)$ 表示 $\zeta$。令
+\[g_{ij}:=f_{ij}/F\in\Ocal(U_i\cap U_j),\quad\eta:=[(g_{ij})]\in H^1(Y',\Ocal).\]
+$F\eta=\zeta$ 于 $Y'$，限制到 $Y$ 得 $\zeta|_Y=F\eta|_Y\in F\cdot L=0$。
+\end{proof}
+
+\begin{remark}[与紧情形的反差]
+紧 $X$ 时 $\dim H^1(X,\Ocal)=g\ge 0$ 一般非零（亏格 $g$）。非紧时
+\autoref{thm:noncompact-vanish} 把「相对像」直接打成零——核心机制是
+存在非平凡的 $\Ocal(Y')$ 函数（\autoref{cor:noncompact-nonconst}），
+紧情形 $\Ocal(X)=\C$，没有这种乘子可用。
+\end{remark}
+
+\begin{corollary}[非紧 Dolbeault 可解]\label{cor:noncompact-dbar}
+$X$ 非紧 Riemann 面，$Y\Subset Y'\Subset X$ 开。$\forall\omega\in\Ecal^{(0,1)}(Y')$，
+$\exists f\in\Ecal(Y)$，$\dbar f=\omega$ 于 $Y$。
+\end{corollary}
+
+\begin{proof}
+取 $Y'$ 的坐标圆盘覆盖 $\scrU=\{U_i\}$。Dolbeault 引理给 $f_i\in\Ecal(U_i)$，
+$\dbar f_i=\omega|_{U_i}$。$\dbar(f_i-f_j)=0$ 于 $U_i\cap U_j$，故
+$f_i-f_j\in\Ocal(U_i\cap U_j)$，且 $(f_i-f_j)\in Z^1(\scrU,\Ocal)$
+（直接核对 $\delta=0$）。
+
+由 \autoref{thm:noncompact-vanish}，$[(f_i-f_j)|_Y]=0$ 于 $H^1(Y,\Ocal)$：
+存在 $g_i\in\Ocal(Y\cap U_i)$ 使 $f_i-f_j=g_i-g_j$ 于 $Y\cap U_i\cap U_j$。
+等价地 $f_i-g_i=f_j-g_j$ 于交集，由层的拼接得 $f\in\Ecal(Y)$，
+$f|_{Y\cap U_i}=f_i-g_i$。$g_i$ 全纯 $\Rightarrow\dbar g_i=0\Rightarrow$
+$\dbar f|_{Y\cap U_i}=\dbar f_i=\omega$。
+\end{proof}
+
+\begin{remark}[Behnke--Stein 路径预告]
+\autoref{cor:noncompact-dbar} 给的是「$\dbar$ 在 $Y\Subset Y'$ 上可解」
+的相对版本。非紧 Riemann 面 $X$ 总能用紧穷竭 $X=\bigcup_n Y_n$，
+$Y_n\Subset Y_{n+1}$。在此基础上做\emph{逼近}（Runge 型论证）即可把
+局部解粘成全局解，得到完整的 $\dbar\colon\Ecal(X)\to\Ecal^{(0,1)}(X)$
+满射，进而 $H^1(X,\Ocal)=0$（非紧情形）。这就是 Behnke--Stein 定理
+的标准框架。本笔记不追到那一步。
+\end{remark}
+
+\section{陈述链条总结}
+
+\paragraph{逻辑次序.}
+\begin{enumerate}[leftmargin=*]
+\item 有限性定理：$\dim_\C\Im(H^1(X,\Ocal)\to H^1(Y,\Ocal))<\infty$（紧时
+  此 $\Im$ 即 $H^1(X,\Ocal)$ 本身）。
+\item 极点存在性 \autoref{thm:pole-existence}：把 $\zeta_j=z^{-j}$ 在
+  $\Im(\dots)$ 中找线性相关关系。
+\item 插值定理 \autoref{cor:interpolation}（紧情形）：用极点存在性独立地造
+  分离器 $h_i$，再线性组合。
+\item 非紧局部充足 \autoref{cor:noncompact-nonconst}：在 $Y'\setminus Y$
+  里塞个点用 \autoref{thm:pole-existence}。
+\item 非紧消失 \autoref{thm:noncompact-vanish}：用 \autoref{cor:noncompact-nonconst}
+  造乘子 $f$ 与行列式 $F$，把维数有限榨成「相对像 $=0$」。
+\item 非紧 $\dbar$ 可解 \autoref{cor:noncompact-dbar}：直接代入消失结果。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+有限性给出的是「线性维数有限」，纯抽象信息。极点存在性把它转换成
+\emph{具体的亚纯函数}：用 $z^{-j}$ 的可数族 + 鸽笼原理把维数有限榨成
+一个非平凡关系。从这里再分两路：
+\begin{itemize}[leftmargin=*]
+\item \emph{紧情形}走代数：除以 $f_{ij}-f_{ij}(a_j)+\lambda_{ij}$
+  把发散调成 $1$，得到 $\delta_{ij}$ 分离器与插值。
+\item \emph{非紧情形}走线性代数：用非平凡 $\Ocal(Y')$ 函数 $f$ 当乘子，
+  特征多项式的行列式 $F$ 把整个 $L$ 一次性杀死。
+\end{itemize}
+两条路都没有用到额外的分析工具——这一段在原讲义中容易被读作纯计算，
+但它正是 $H^1$ 维数有限的可见体现。
+
+\end{document}

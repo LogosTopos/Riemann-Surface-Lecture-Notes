@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\scrV}{\mathscr{V}}
+\newcommand{\scrW}{\mathscr{W}}
+\newcommand{\scrF}{\mathscr{F}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\id}{\operatorname{id}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第二章\quad \v{C}ech 上同调群（经典版本）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章把原讲义「上同调群」一节用与原文契合的初等记号整理。
+所有概念均通过开覆盖、加细、显式上链来呈现，等到第三章再换成
+更现代的层化语言。
+
+讲义在这一节有两个 \emph{隐含动机} 值得提一下，否则定义看起来突兀：
+$H^1(\scrU,\scrF)$ 度量「在覆盖 $\scrU$ 上层 $\scrF$ 的局部相容数据
+是否一定来自一个全局截面」；当所有覆盖的 $H^1$ 一致消失时，
+全局拼接总能完成。把覆盖换得更细只会增多约束，所以应当向加细方向取
+正向极限以得到不依赖于覆盖的对象 $H^1(X,\scrF)$。
+\end{remark}
+
+\section{上链群与一阶上同调}
+
+\begin{definition}[上链群]\label{def:cochain}
+设 $X$ 为拓扑空间，$\scrF$ 为 $X$ 上一个层，$\scrU=\{U_i\}_{i\in I}$
+为开覆盖。对整数 $q\ge 0$，
+\[C^q(\scrU,\scrF):=\prod_{(i_0,\dots,i_q)\in I^{q+1}}
+\scrF(U_{i_0}\cap\cdots\cap U_{i_q}).\]
+其元素 $(f_{i_0\cdots i_q})$ 称为 $q$-\emph{上链}。
+\end{definition}
+
+\begin{definition}[上边缘算子，$q=0,1$]\label{def:coboundary}
+$\delta\colon C^0\to C^1$：
+\[\delta(f_i)_{i\in I}:=(f_i-f_j)_{(i,j)\in I^2},\quad f_i\in\scrF(U_i).\]
+$\delta\colon C^1\to C^2$：
+\[\delta(f_{ij})_{i,j\in I}:=(f_{ij}+f_{jk}-f_{ik})_{(i,j,k)\in I^3}.\]
+（$\delta\circ\delta=0$，请直接展开核对。）
+\end{definition}
+
+\begin{definition}[闭上链、上边缘、上同调]\label{def:H1U}
+\begin{align*}
+Z^1(\scrU,\scrF)&:=\Ker\bigl(\delta\colon C^1\to C^2\bigr),\\
+B^1(\scrU,\scrF)&:=\Im \bigl(\delta\colon C^0\to C^1\bigr),\\
+H^1(\scrU,\scrF)&:=Z^1(\scrU,\scrF)\big/B^1(\scrU,\scrF).
+\end{align*}
+\end{definition}
+
+\begin{remark}\label{rem:cocycle-conventions}
+$(f_{ij})\in Z^1$ 等价于 $f_{ij}+f_{jk}=f_{ik}$ 于 $U_i\cap U_j\cap U_k$。
+特别地令 $i=j=k$ 推出 $f_{ii}=0$；令 $k=i$ 推出 $f_{ij}=-f_{ji}$。
+$(f_{ij})\in B^1$ 当且仅当存在 $(f_i)\in C^0$ 使 $f_{ij}=f_i-f_j$。
+直接验证 $B^1\subset Z^1$。
+\end{remark}
+
+\section{加细与覆盖间的诱导映射}
+
+\begin{remark}[动机]
+$H^1(\scrU,\scrF)$ 表面上依赖于覆盖 $\scrU$。粗的覆盖看不清局部，细的
+覆盖会引入更多三重交、更多 cocycle 条件。为此引入加细，并在加细
+方向取正向极限，定义不依赖于具体覆盖的 $H^1(X,\scrF)$。
+\end{remark}
+
+\begin{definition}[加细]\label{def:refinement}
+$X$ 的开覆盖 $\scrV=\{V_k\}_{k\in K}$ 是 $\scrU=\{U_i\}_{i\in I}$ 的
+\emph{加细}（$\scrV<\scrU$）：每个 $k\in K$ 对应某个 $i=\tau(k)\in I$
+使 $V_k\subset U_{\tau(k)}$。$\tau\colon K\to I$ 称\emph{加细映射}。
+\end{definition}
+
+\begin{definition}[加细诱导的上链映射]\label{def:tauUV}
+固定加细映射 $\tau\colon K\to I$。定义
+\[\tau^\scrU_\scrV\colon C^1(\scrU,\scrF)\to C^1(\scrV,\scrF),\quad
+(f_{ij})\mapsto \bigl(f_{\tau(k)\tau(l)}\big|_{V_k\cap V_l}\bigr).\]
+直接计算：它把 $Z^1$ 映入 $Z^1$、$B^1$ 映入 $B^1$，故诱导
+\[\tau^\scrU_\scrV\colon H^1(\scrU,\scrF)\to H^1(\scrV,\scrF).\]
+\end{definition}
+
+\begin{lemma}[与加细映射选取无关]\label{lem:refinement-indep}
+$\tau^\scrU_\scrV\colon H^1(\scrU,\scrF)\to H^1(\scrV,\scrF)$
+不依赖于 $\tau$ 的选取。
+\end{lemma}
+
+\begin{proof}
+设 $\tilde\tau$ 是另一加细映射。对 $(f_{ij})\in Z^1(\scrU,\scrF)$ 得到的
+两个 $1$-上链 $(g_{kl}), (\tilde g_{kl})$。在 $V_k\subset U_{\tau(k)}\cap U_{\tilde\tau(k)}$
+上定义 $h_k:=f_{\tau(k)\tilde\tau(k)}\in\scrF(V_k)$。在 $V_k\cap V_l$ 上由
+cocycle 关系（\autoref{rem:cocycle-conventions}）展开
+\begin{align*}
+g_{kl}-\tilde g_{kl}
+&=f_{\tau(k)\tau(l)}-f_{\tilde\tau(k)\tilde\tau(l)}\\
+&=f_{\tau(k)\tilde\tau(k)}-f_{\tau(l)\tilde\tau(l)}=h_k-h_l.
+\end{align*}
+故两者相差 $\delta(h_k)\in B^1(\scrV,\scrF)$，模 $B^1$ 后等同。
+\end{proof}
+
+\begin{lemma}[加细映射在上同调上单射]\label{lem:tau-injective}
+$\tau^\scrU_\scrV\colon H^1(\scrU,\scrF)\to H^1(\scrV,\scrF)$ 是单射。
+\end{lemma}
+
+\begin{proof}
+设 $(f_{ij})\in Z^1(\scrU,\scrF)$ 经 $\tau$ 后落入 $B^1(\scrV,\scrF)$，即存在
+$(g_k)\in C^0(\scrV,\scrF)$，$f_{\tau(k)\tau(l)}=g_k-g_l$ 于 $V_k\cap V_l$。
+要证 $(f_{ij})\in B^1(\scrU,\scrF)$。
+
+在 $U_i\cap V_k\cap V_l$ 上，由
+$g_k-g_l=f_{\tau(k)\tau(l)}=f_{\tau(k),i}+f_{i,\tau(l)}=f_{i,\tau(l)}-f_{i,\tau(k)}$
+（cocycle 反对称性），得
+\[g_k+f_{i,\tau(k)}=g_l+f_{i,\tau(l)}.\]
+两边在 $V_k$ 与 $V_l$ 上一致，故由层的拼接原理，存在
+$h_i\in\scrF(U_i)$，$h_i|_{V_k}=g_k+f_{i,\tau(k)}$。
+在 $U_i\cap U_j\cap V_k$ 上，
+\[h_i-h_j=(g_k+f_{i,\tau(k)})-(g_k+f_{j,\tau(k)})=f_{i,\tau(k)}-f_{j,\tau(k)}=f_{ij}.\]
+$k$ 任意 $\Rightarrow$ $f_{ij}=h_i-h_j$ 于 $U_i\cap U_j$，即 $[(f_{ij})]=0$。
+\end{proof}
+
+\section{$H^1(X,\scrF)$ 的定义}
+
+\begin{definition}[正向极限定义]\label{def:H1X}
+在不交并 $\bigsqcup_\scrU H^1(\scrU,\scrF)$ 上引入等价关系：
+$\xi\in H^1(\scrU,\scrF)\sim\eta\in H^1(\scrU',\scrF)$ 当且仅当
+存在共同加细 $\scrV$（$\scrV<\scrU,\scrU'$）使
+$\tau^\scrU_\scrV(\xi)=\tau^{\scrU'}_\scrV(\eta)$。
+
+\[H^1(X,\scrF):=\bigsqcup_\scrU H^1(\scrU,\scrF)\big/\!\sim.\]
+\end{definition}
+
+\begin{remark}[加法良定]
+$x=[\xi], y=[\eta]\in H^1(X,\scrF)$，取共同加细 $\scrV<\scrU,\scrU'$，
+定义 $x+y:=[\tau^\scrU_\scrV(\xi)+\tau^{\scrU'}_\scrV(\eta)]$；
+独立于代表元与共同加细的选取（直接验证）。
+\end{remark}
+
+\begin{proposition}[典则映射单射]\label{prop:H1U-into-H1X}
+$H^1(\scrU,\scrF)\to H^1(X,\scrF), \xi\mapsto[\xi]$ 是单射。
+\end{proposition}
+
+\begin{proof}
+$[\xi]=[\eta]$ 给出共同加细 $\scrV$ 使 $\tau^\scrU_\scrV(\xi)=\tau^\scrU_\scrV(\eta)$；
+由 \autoref{lem:tau-injective}，$\tau^\scrU_\scrV$ 单射，故 $\xi=\eta$。
+\end{proof}
+
+\begin{proposition}\label{prop:H1X-zero-iff}
+$H^1(X,\scrF)=0\iff H^1(\scrU,\scrF)=0$ 对每个开覆盖 $\scrU$ 都成立。
+\end{proposition}
+
+\section{光滑函数层与圆盘上的消失}
+
+\begin{theorem}[$\Ecal$ 是细层]\label{thm:H1E-zero}
+$X$ 是 Riemann 面，$\Ecal$ 是光滑函数层，则 $H^1(X,\Ecal)=0$。
+\end{theorem}
+
+\begin{proof}
+取局部有限开覆盖 $\scrU=\{U_i\}$ 和从属于它的单位分解 $\{\chi_i\}$。
+对 $(f_{ij})\in Z^1(\scrU,\Ecal)$ 定义
+\[g_i:=\sum_j\chi_j f_{ij}\in\Ecal(U_i).\]
+（$\chi_j f_{ij}\in\Ecal(U_i)$ 因为 $\chi_j$ 在 $\overline{U_j}$ 外为零，
+所以可以零延拓。）在 $U_i\cap U_j$ 上：
+\[g_i-g_j=\sum_k\chi_k(f_{ik}-f_{jk})=\sum_k\chi_k f_{ij}=f_{ij}.\]
+故 $(f_{ij})\in B^1$，$H^1(\scrU,\Ecal)=0$。
+由 \autoref{prop:H1X-zero-iff} 即得。
+\end{proof}
+
+\begin{theorem}[圆盘消失]\label{thm:disc-vanish}
+$X=\{|z|<R\}$，$0<R\le\infty$。则
+\[H^1(X,\C)=0,\quad H^1(X,\Z)=0,\quad H^1(X,\Ocal)=0.\]
+\end{theorem}
+
+\begin{proof}
+取 $\scrU=\{U_i\}$ 开覆盖。
+
+\textbf{($\C$).} $(C_{ij})\in Z^1(\scrU,\C)\subset Z^1(\scrU,\Ecal)$。
+由 \autoref{thm:H1E-zero}，$C_{ij}=f_i-f_j$，$f_i\in\Ecal(U_i)$。
+$0=dC_{ij}=df_i-df_j$ 给出全局 $1$-形式 $\omega|_{U_i}=df_i\in\Ecal^1(X)$，
+$d\omega=0$。Poincar\'e 引理 $\Rightarrow\omega=df, f\in\Ecal(X)$。
+令 $C_i:=f_i-f$，$dC_i=0$ 于 $U_i$（$U_i$ 连通时即 $C_i\in\C$；
+若不连通在每分支上独立讨论），$C_{ij}=C_i-C_j$。
+
+\textbf{($\Z$).} $(a_{jk})\in Z^1(\scrU,\Z)\subset Z^1(\scrU,\C)$。
+由 ($\C$)，$a_{jk}=C_j-C_k$。$1=e^{2\pi i a_{jk}}=e^{2\pi i(C_j-C_k)}$
+推出 $e^{2\pi iC_j}\equiv b\ne 0$。取 $C\in\C$ 使 $b=e^{2\pi iC}$，
+$a_j:=C_j-C$。$e^{2\pi i a_j}=1\Rightarrow a_j\in\Z$；$a_{jk}=a_j-a_k$。
+
+\textbf{($\Ocal$).} $(f_{ij})\in Z^1(\scrU,\Ocal)\subset Z^1(\scrU,\Ecal)$。
+由 \autoref{thm:H1E-zero}，$f_{ij}=f_i-f_j$，$f_i\in\Ecal(U_i)$。
+$d''f_{ij}=0$ 给出 $\omega|_{U_i}=d''f_i\in\Ecal^{(0,1)}(X)$。
+Dolbeault 引理 $\Rightarrow\omega=d''f, f\in\Ecal(X)$。
+令 $g_i:=f_i-f\in\Ocal(U_i)$（因 $d''g_i=0$），$f_{ij}=g_i-g_j\in B^1(\scrU,\Ocal)$。
+\end{proof}
+
+\section{Leray 定理}
+
+\begin{remark}[动机]
+\autoref{def:H1X} 把 $H^1(X,\scrF)$ 定义成在所有开覆盖上的正向极限，
+计算时不实用。Leray 定理把这个极限缩到\emph{一个}「足够好」的覆盖上：
+若每个 $U_i$ 单独看 $H^1(U_i,\scrF)$ 已经消失，那么 $H^1(\scrU,\scrF)$
+就计算了 $H^1(X,\scrF)$。这给了 $\PP^1$ 上 $H^1(\PP^1,\Ocal)=0$ 的实算路径。
+\end{remark}
+
+\begin{theorem}[Leray]\label{thm:leray}
+$X$ 拓扑空间，$\scrF$ 层，$\scrU=\{U_i\}_{i\in I}$ 开覆盖。若
+$H^1(U_i,\scrF)=0$ 对每个 $i$ 成立，则
+\[H^1(X,\scrF)\cong H^1(\scrU,\scrF).\]
+\end{theorem}
+
+\begin{proof}
+由 \autoref{prop:H1U-into-H1X}，$H^1(\scrU,\scrF)\to H^1(X,\scrF)$ 单射。
+余下证：对任何加细 $\scrV<\scrU$，$\tau^\scrU_\scrV$ 满（再结合
+\autoref{lem:tau-injective} 给出同构）。
+
+设 $(f_{\alpha\beta})\in Z^1(\scrV,\scrF)$，要找 $(F_{ij})\in Z^1(\scrU,\scrF)$
+与 $\tau$ 使 $(F_{\tau(\alpha)\tau(\beta)})-(f_{\alpha\beta})\in B^1(\scrV,\scrF)$。
+
+\textbf{(a) 局部解.}
+对每个 $i$，开覆盖 $U_i\cap\scrV:=\{U_i\cap V_\alpha\}_\alpha$ 给出
+$U_i$ 的开覆盖。$(f_{\alpha\beta}|_{U_i\cap V_\alpha\cap V_\beta})$ 落入
+$Z^1(U_i\cap\scrV,\scrF)$。由 $H^1(U_i,\scrF)=0$ 与
+\autoref{prop:H1X-zero-iff}，存在 $g_{i\alpha}\in\scrF(U_i\cap V_\alpha)$
+使 $f_{\alpha\beta}=g_{i\alpha}-g_{i\beta}$ 于 $U_i\cap V_\alpha\cap V_\beta$。
+
+\textbf{(b) 拼接 $F_{ij}$.} 在 $U_i\cap U_j\cap V_\alpha\cap V_\beta$ 上，
+$g_{j\alpha}-g_{i\alpha}=g_{j\beta}-g_{i\beta}$（差等于 $f_{\alpha\beta}-f_{\alpha\beta}=0$）。
+故由层的拼接原理可定义
+\[F_{ij}|_{U_i\cap U_j\cap V_\alpha}:=g_{j\alpha}-g_{i\alpha}\in\scrF(U_i\cap U_j).\]
+直接核对 $(F_{ij})\in Z^1(\scrU,\scrF)$。
+
+\textbf{(c) 联接到 $(f_{\alpha\beta})$.}
+取任意加细映射 $\tau\colon$（即 $V_\alpha\subset U_{\tau(\alpha)}$）。
+令 $h_\alpha:=g_{\tau(\alpha),\alpha}\in\scrF(V_\alpha)$。在 $V_\alpha\cap V_\beta$ 上：
+\begin{align*}
+F_{\tau(\alpha)\tau(\beta)}-f_{\alpha\beta}
+&=(g_{\tau(\beta),\alpha}-g_{\tau(\alpha),\alpha})-(g_{\tau(\beta),\alpha}-g_{\tau(\beta),\beta})\\
+&=g_{\tau(\beta),\beta}-g_{\tau(\alpha),\alpha}=h_\beta-h_\alpha,
+\end{align*}
+即模 $B^1(\scrV,\scrF)$ 后两者相同。
+\end{proof}
+
+\begin{theorem}\label{thm:H1P1O}
+$H^1(\PP^1,\Ocal)=0$。
+\end{theorem}
+
+\begin{proof}
+$U_1=\PP^1\setminus\{\infty\}\cong\C$，$U_2=\PP^1\setminus\{0\}\cong\C$。
+由 \autoref{thm:disc-vanish}，$H^1(U_i,\Ocal)=0$。
+由 \autoref{thm:leray}，$H^1(\PP^1,\Ocal)\cong H^1(\scrU,\Ocal)$，$\scrU=\{U_1,U_2\}$。
+$U_1\cap U_2=\C^*$。任意 $f_{12}\in\Ocal(\C^*)$ 有 Laurent 展开
+$f_{12}(z)=\sum_{n\in\Z}a_n z^n$；分裂
+\[f_1(z):=\sum_{n\ge 0}a_n z^n\in\Ocal(U_1),\quad
+f_2(z):=-\sum_{n\le -1}a_n z^n\in\Ocal(U_2),\]
+则 $f_{12}=f_1-f_2\in B^1(\scrU,\Ocal)$，故 $H^1(\scrU,\Ocal)=0$。
+\end{proof}
+
+\begin{proposition}\label{prop:H0}
+对任意层 $\scrF$，$H^0(X,\scrF)\cong\scrF(X)$。
+\end{proposition}
+
+\begin{proof}
+$(f_i)\in Z^0(\scrU,\scrF)\iff f_i-f_j=0\iff f_i=f_j$ 于 $U_i\cap U_j$。
+由层的局部决定性与拼接原理，等同于 $\scrF(X)$。
+\end{proof}
+
+\end{document}

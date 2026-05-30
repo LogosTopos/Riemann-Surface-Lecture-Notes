@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\scrV}{\mathscr{V}}
+\newcommand{\scrF}{\mathscr{F}}
+\newcommand{\scrG}{\mathscr{G}}
+\newcommand{\scrH}{\mathscr{H}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\id}{\operatorname{id}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第四章\quad 正合上同调列}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle\label{ch:long-exact}
+
+\begin{remark}[关于本章]
+本章给出层短正合列 $0\to\scrF\to\scrG\to\scrH\to 0$ 诱导的六项长正合列
+\[0\to\scrF(X)\to\scrG(X)\to\scrH(X)\xrightarrow{\delta^*}
+H^1(X,\scrF)\to H^1(X,\scrG)\to H^1(X,\scrH).\]
+原讲义把每处正合性单独证明，记号偏散；这里的整理：
+\begin{itemize}[leftmargin=*]
+\item 把所有要用的层论引理（茎正合 $\Rightarrow$ 截面层左正合）单列在 §1，
+  不在长正合列证明中重复展开。
+\item 连接同态 $\delta^*$ 的良定证明，单独成 §3 一段，避免和正合性证明
+  搅在一起。
+\item 把 6 处正合性按「$\delta^*$ 处」「$\alpha^1$ 处」「$\beta^1$ 处」三组写。
+\end{itemize}
+\end{remark}
+
+\section{层同态、核与像}
+
+\begin{definition}[层同态]
+设 $\scrF, \scrG$ 是 $X$ 上的层。\emph{层同态} $\alpha\colon\scrF\to\scrG$
+指一族群同态 $\alpha_U\colon\scrF(U)\to\scrG(U)$，与限制相容：
+$\forall V\subset U$，
+\[\begin{tikzcd}
+\scrF(U)\arrow[r,"\alpha_U"]\arrow[d,"\rho^U_V"'] & \scrG(U)\arrow[d,"\rho^U_V"]\\
+\scrF(V)\arrow[r,"\alpha_V"] & \scrG(V)
+\end{tikzcd}\]
+交换。$\alpha$ 诱导茎层面的群同态 $\alpha_x\colon\scrF_x\to\scrG_x$。
+\end{definition}
+
+\begin{example}\label{ex:morphisms}
+常用的层同态：
+$d\colon\Ecal\to\Ecal^1$，$d''\colon\Ecal\to\Ecal^{(0,1)}$；
+包含 $\Ocal\hookrightarrow\Ecal$，$\C\hookrightarrow\Ecal$，$\Z\hookrightarrow\Ocal$；
+指数 $\exp\colon\Ocal\to\Ocal^*$，$f\mapsto e^{2\pi i f}$。
+\end{example}
+
+\begin{definition}[核与像]
+$\alpha\colon\scrF\to\scrG$ 层同态。
+\[\Ker\alpha(U):=\Ker\alpha_U,\quad
+(\Im\alpha)^{\mathrm{pre}}(U):=\Im\alpha_U.\]
+$\Ker\alpha$ 是层。$\Im\alpha$ 一般只是预层（拼接原理可能失败）；
+当语境需要它是层时取层化。
+\end{definition}
+
+\begin{example}
+$\Ocal=\Ker(\Ecal\xrightarrow{d''}\Ecal^{(0,1)})$；
+$\Omega=\Ker(\Ecal^{(1,0)}\xrightarrow{d}\Ecal^2)$；
+$\Z=\Ker(\Ocal\xrightarrow{\exp}\Ocal^*)$。
+
+$\exp\colon\Ocal\to\Ocal^*$ 在 $\C^*$ 上的预层像 $(\Im\exp)^{\mathrm{pre}}(\C^*)$
+不含 $z\in\Ocal^*(\C^*)$，因为 $\log$ 在 $\C^*$ 全局没有单值分支；
+但是 $z|_{U_+}, z|_{U_-}$（$U_\pm:=\C^*\setminus\R_\mp$）都在像中。
+拼接失败 $\Rightarrow$ 像不是层。
+\end{example}
+
+\section{茎正合与截面层左正合}
+
+\begin{definition}[正合层序列]
+$\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH$ \emph{正合}指
+对每个 $x\in X$，茎序列
+\[\scrF_x\xrightarrow{\alpha_x}\scrG_x\xrightarrow{\beta_x}\scrH_x\]
+正合（$\Im\alpha_x=\Ker\beta_x$）。
+\emph{短正合列} $0\to\scrF\to\scrG\to\scrH\to 0$ 指 $\alpha$ 单射、
+$\beta$ 满射、$\Im\alpha=\Ker\beta$（均在茎上）。
+\end{definition}
+
+\begin{example}\label{ex:ses}
+本笔记重要的短正合列：
+\begin{itemize}[leftmargin=*]
+\item $0\to\Ocal\to\Ecal\xrightarrow{d''}\Ecal^{(0,1)}\to 0$（茎正合 = 局部 Dolbeault）；
+\item $0\to\C\to\Ecal\xrightarrow{d}\Ker(d\colon\Ecal^1\to\Ecal^2)\to 0$（局部 Poincaré）；
+\item $0\to\Omega\to\Ecal^{(1,0)}\xrightarrow{d}\Ecal^2\to 0$；
+\item $0\to\Z\to\Ocal\xrightarrow{\exp}\Ocal^*\to 0$（指数序列；茎正合 = 局部 $\log$ 存在）。
+\end{itemize}
+\end{example}
+
+\begin{lemma}\label{lem:section-injective}
+$\alpha\colon\scrF\to\scrG$ 单射 $\Rightarrow$ 每个 $\alpha_U$ 单射。
+\end{lemma}
+
+\begin{proof}
+$\alpha_U(f)=0$ 给出每点 $\alpha_x(f_x)=0\Rightarrow f_x=0$，
+即每点附近 $f$ 为零，由层公理 $f=0$。
+\end{proof}
+
+\begin{lemma}[左正合]\label{lem:left-exact-section}
+$0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH$ 正合 $\Rightarrow$
+$0\to\scrF(U)\xrightarrow{\alpha_U}\scrG(U)\xrightarrow{\beta_U}\scrH(U)$ 正合。
+\end{lemma}
+
+\begin{proof}
+\autoref{lem:section-injective} 给第一处。
+$\Im\alpha_U\subset\Ker\beta_U$ 因为茎层面已经如此。
+反向：$g\in\scrG(U)$，$\beta_U(g)=0$。每点 $x$ 茎 $g_x\in\Ker\beta_x=\Im\alpha_x$
+给出 $V_x\ni x$ 与 $f^{(x)}\in\scrF(V_x)$，$\alpha(f^{(x)})=g|_{V_x}$。
+两点 $x, y$：$\alpha(f^{(x)}-f^{(y)})=0$ 于 $V_x\cap V_y$，由
+\autoref{lem:section-injective} $f^{(x)}=f^{(y)}$ 于交集；由层的拼接得到
+全局 $f\in\scrF(U)$，$\alpha(f)=g$。
+\end{proof}
+
+\begin{remark}\label{rem:H1-measures-failure}
+$\beta\colon\scrG\to\scrH$ 茎满\emph{不蕴含} $\beta_X$ 满。
+$H^1(X,\scrF)$ 度量的正是 $\beta_X$ 满射的失败程度——这就是
+连接同态 $\delta^*$ 的几何意义。
+\end{remark}
+
+\section{$\alpha$ 在 \v{C}ech 上的诱导}
+
+\begin{definition}[$\alpha^1$]
+$\alpha\colon\scrF\to\scrG$ 与开覆盖 $\scrU$ 给出
+$\alpha_\scrU\colon C^q(\scrU,\scrF)\to C^q(\scrU,\scrG)$，
+$(f_{i_0\cdots i_q})\mapsto(\alpha(f_{i_0\cdots i_q}))$。
+$\alpha_\scrU$ 与 $\delta$ 交换，故诱导
+$\widetilde\alpha_\scrU\colon H^1(\scrU,\scrF)\to H^1(\scrU,\scrG)$，
+继而
+\[\alpha^1\colon H^1(X,\scrF)\to H^1(X,\scrG).\]
+$\alpha^0\colon H^0(X,\scrF)=\scrF(X)\to H^0(X,\scrG)=\scrG(X)$
+就是 $\alpha_X$ 自身（\autoref{prop:H0}）。
+\end{definition}
+
+\section{连接同态 $\delta^*$}
+
+\begin{definition}[连接同态]\label{def:delta-star}
+设 $0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合。
+对 $h\in\scrH(X)$ 构造 $\delta^*h\in H^1(X,\scrF)$ 如下：
+
+\textbf{第 1 步：局部解.} $\beta$ 茎满 $\Rightarrow$ 存在开覆盖
+$\scrU=\{U_i\}$ 与 $g_i\in\scrG(U_i)$ 使 $\beta(g_i)=h|_{U_i}$。
+
+\textbf{第 2 步：差分落入 $\scrF$.} 在 $U_i\cap U_j$ 上
+$\beta(g_i-g_j)=h-h=0$，由 \autoref{lem:left-exact-section} 存在
+唯一的 $f_{ij}\in\scrF(U_i\cap U_j)$ 使 $\alpha(f_{ij})=g_i-g_j$。
+
+\textbf{第 3 步：cocycle.} 在三重交 $U_i\cap U_j\cap U_k$ 上
+$\alpha(f_{ij}+f_{jk}-f_{ik})=(g_i-g_j)+(g_j-g_k)-(g_i-g_k)=0$；
+$\alpha$ 单 $\Rightarrow$ $f_{ij}+f_{jk}-f_{ik}=0$，即
+$(f_{ij})\in Z^1(\scrU,\scrF)$。
+
+定义 $\delta^*h:=[(f_{ij})]\in H^1(X,\scrF)$。
+\end{definition}
+
+\begin{lemma}[$\delta^*$ 良定]\label{lem:delta-well-defined}
+$\delta^*h$ 不依赖 $\scrU$ 与 $\{g_i\}$ 的选取。
+\end{lemma}
+
+\begin{proof}
+（与 $g_i$ 选取无关）固定 $\scrU$，设 $g_i'$ 是另一组选择，
+$f_{ij}'$ 相应。$\beta(g_i-g_i')=0\Rightarrow$ 由
+\autoref{lem:left-exact-section} 存在 $f_i\in\scrF(U_i)$，$\alpha(f_i)=g_i-g_i'$。
+则
+\[\alpha(f_{ij}-f_{ij}')=(g_i-g_j)-(g_i'-g_j')=\alpha(f_i-f_j),\]
+$\alpha$ 单 $\Rightarrow$ $f_{ij}-f_{ij}'=f_i-f_j$，故
+$[(f_{ij})]=[(f_{ij}')]$。
+
+（与 $\scrU$ 选取无关）取 $\scrU, \scrU'$ 的共同加细 $\scrV<\scrU,\scrU'$，
+两边在 $\scrV$ 上的 cocycle 模 $B^1(\scrV,\scrF)$ 相同——同上。
+\end{proof}
+
+\section{长正合列}
+
+\begin{theorem}[六项长正合列]\label{thm:long-exact-six}
+$0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合 $\Rightarrow$
+\[0\to\scrF(X)\xrightarrow{\alpha^0}\scrG(X)\xrightarrow{\beta^0}\scrH(X)
+\xrightarrow{\delta^*}H^1(X,\scrF)\xrightarrow{\alpha^1}H^1(X,\scrG)
+\xrightarrow{\beta^1}H^1(X,\scrH).\]
+\end{theorem}
+
+\begin{proof}
+前三项的正合性是 \autoref{lem:left-exact-section}。下面验证三处新正合性，
+分别记作 \textbf{(A)} $\delta^*$ 处、\textbf{(B)} $\alpha^1$ 处、\textbf{(C)} $\beta^1$ 处。
+
+\medskip
+\textbf{(A) $\Im\beta^0=\Ker\delta^*$.}
+
+$(\subset)$ $h=\beta(g)$，$g\in\scrG(X)$。在 \autoref{def:delta-star} 中
+取 $g_i:=g|_{U_i}$，则 $g_i-g_j=0$，故 $\alpha(f_{ij})=0$，$\alpha$ 单 $\Rightarrow$
+$f_{ij}=0$，$\delta^*h=0$。
+
+$(\supset)$ $\delta^*h=[(f_{ij})]=0$。即存在 $(f_i)\in C^0(\scrU,\scrF)$，
+$f_{ij}=f_i-f_j$。由 $\alpha(f_{ij})=g_i-g_j$ 得
+$g_i-\alpha(f_i)=g_j-\alpha(f_j)$ 在 $U_i\cap U_j$ 上一致；
+由层的拼接原理存在 $g\in\scrG(X)$，$g|_{U_i}=g_i-\alpha(f_i)$。
+$\beta(g)=\beta(g_i)=h$。
+
+\medskip
+\textbf{(B) $\Im\delta^*=\Ker\alpha^1$.}
+
+$(\subset)$ $\delta^*h=[(f_{ij})]$。$\alpha^1[(f_{ij})]=[(\alpha(f_{ij}))]=[(g_i-g_j)]=0$
+（这就是 $B^1(\scrU,\scrG)$）。
+
+$(\supset)$ $\xi\in\Ker\alpha^1$。取代表 $(f_{ij})\in Z^1(\scrU,\scrF)$
+（必要时加细），$\alpha^1\xi=0$ 给出
+$(\alpha(f_{ij}))=(g_i-g_j)\in B^1(\scrU,\scrG)$，$g_i\in\scrG(U_i)$。
+则 $\beta(g_i)-\beta(g_j)=\beta\alpha(f_{ij})=0$，由层的拼接得
+$h\in\scrH(X)$，$h|_{U_i}=\beta(g_i)$。直接核对：用此 $\{g_i\}$ 计算
+$\delta^*h$ 给出 $\xi$ 本身。
+
+\medskip
+\textbf{(C) $\Im\alpha^1=\Ker\beta^1$.}
+
+$(\subset)$ 在 cocycle 上 $\beta\alpha=0$ 在每个 $\scrF(U_i\cap U_j)$ 上为零
+（茎正合 + \autoref{lem:left-exact-section}）。
+
+$(\supset)$ 设 $\eta\in\Ker\beta^1$，代表 $(g_{ij})\in Z^1(\scrU,\scrG)$，
+$\beta^1\eta=0$ 给出 $(\beta(g_{ij}))=(h_i-h_j)\in B^1(\scrU,\scrH)$，
+$h_i\in\scrH(U_i)$。
+
+接下来\emph{加细}：每个 $x\in X$ 落在某个 $U_{\tau(x)}$。$\beta$ 茎满 $\Rightarrow$
+存在 $V_x\subset U_{\tau(x)}$（$x$ 的开邻域）与 $\widehat g_x\in\scrG(V_x)$
+使 $\beta(\widehat g_x)=h_{\tau(x)}|_{V_x}$。令 $\scrV:=\{V_x\}_{x\in X}$，
+这是 $\scrU$ 的加细。
+
+定义 $\widetilde g_{xy}:=g_{\tau(x)\tau(y)}|_{V_x\cap V_y}$；$\eta=[(\widetilde g_{xy})]$
+在 $H^1(\scrV,\scrG)$ 中。修正
+\[\psi_{xy}:=\widetilde g_{xy}-\widehat g_x+\widehat g_y\in\scrG(V_x\cap V_y).\]
+（在 $H^1$ 上仍然代表 $\eta$，因为加了 $-\widehat g_x+\widehat g_y$ 等于
+减去 $\delta(\widehat g_\cdot)\in B^1$。）
+
+核对 $\beta(\psi_{xy})=0$：
+\[\beta(\psi_{xy})=(h_{\tau(x)}-h_{\tau(y)})-h_{\tau(x)}+h_{\tau(y)}=0.\]
+由 \autoref{lem:left-exact-section}，$\psi_{xy}=\alpha(f_{xy})$，
+$f_{xy}\in\scrF(V_x\cap V_y)$。$(\psi_{xy})$ 是 cocycle，$\alpha$ 单 $\Rightarrow$
+$(f_{xy})\in Z^1(\scrV,\scrF)$。故 $\alpha^1[(f_{xy})]=\eta$。
+\end{proof}
+
+\section{推论}
+
+\begin{theorem}[acyclic 中间项]\label{thm:acyclic-mid}
+$0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合，
+$H^1(X,\scrG)=0$ $\Rightarrow$
+\[H^1(X,\scrF)\cong\scrH(X)\big/\beta\bigl(\scrG(X)\bigr).\]
+\end{theorem}
+
+\begin{proof}
+\autoref{thm:long-exact-six} 给
+$\scrG(X)\xrightarrow{\beta_X}\scrH(X)\xrightarrow{\delta^*}H^1(X,\scrF)\to 0$。
+$\delta^*$ 满射 + $\Ker\delta^*=\Im\beta_X$ $\Rightarrow$ 同构性结论。
+\end{proof}
+
+\begin{corollary}[Dolbeault 同构]
+$H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)/d''\Ecal(X)$；
+$H^1(X,\Omega)\cong\Ecal^2(X)/d\Ecal^{(1,0)}(X)$。
+\end{corollary}
+
+\begin{corollary}[de Rham 同构]
+$H^1(X,\C)\cong\operatorname{Rh}^1(X)$。
+\end{corollary}
+
+\begin{remark}
+推论的形式证明在第三章 \autoref{thm:dolbeault-iso}, \autoref{thm:deRham} 中已给出，
+依赖的就是本章的 \autoref{thm:acyclic-mid} 与「细层 acyclic」事实。
+\end{remark}
+
+\end{document}

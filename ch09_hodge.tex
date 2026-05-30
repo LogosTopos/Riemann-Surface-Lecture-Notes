@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\scrH}{\mathscr{H}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第九章\quad 调和形式与 Hodge 分解}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+有了 Serre 对偶把 $H^1$ 翻译成 $H^0(\Omega)$，紧 R-面的全纯几何已经闭合。
+本章再走一步：用\emph{内积结构}把 $\Ecal^1(X)$ 拆分为「正合 + 余正合 + 调和」三块，
+并把调和块与 $H^1(X,\C)$ 同构。这就是 Hodge 分解。
+
+紧 R-面比一般紧 Kähler 流形特殊得多——「Hodge $*$」可纯代数定义（不依赖度量
+具体形式），$\Ecal^1$ 的拆分仅用 Stokes + Dolbeault 即得。本章\emph{不}走椭圆理论
+（Laplacian、Friedrichs 延拓等），而走「Dolbeault 给商空间维数 = $\dim\Omega(X)$，
+进而 $\bar\Omega(X)$ 直接同构到 $\Ecal^{(0,1)}/d''\Ecal$」的代数路线，与原讲义一致。
+
+主结论 \autoref{thm:hodge-decomp}：
+\[\Ecal^1(X)=d\Ecal(X)\oplus *d\Ecal(X)\oplus\scrH^1(X).\]
+推出 $b_1=\dim H^1(X,\C)=2g$，即\emph{亏格是拓扑不变量}。
+\end{remark}
+
+\section{Hodge $*$ 算子与调和形式}
+
+\paragraph{动机.}
+$X$ 上的「实结构」$\bar{\,}\colon\omega\mapsto\bar\omega$ 由复共轭定义，
+但在 $\Ecal^1(X)=\Ecal^{(1,0)}\oplus\Ecal^{(0,1)}$ 上交换 $(1,0)$ 与 $(0,1)$ 部分。
+若想得到一个\emph{$\C$-线性}的算子把「闭 + 余闭」条件统一，自然的选择是
+\[*\omega:=i(\bar\omega_1-\bar\omega_2),\quad\omega=\omega_1+\omega_2\in\Ecal^{(1,0)}+\Ecal^{(0,1)}.\]
+（$i$ 是为了让 $**=-1$；$\bar\omega_1\in\Ecal^{(0,1)}$，$\bar\omega_2\in\Ecal^{(1,0)}$，
+故 $*\omega\in\Ecal^1$。这是\emph{共轭线性}算子，但 $*$ 与 $d$ 仍然交换。）
+
+调和条件 $d\omega=0=d*\omega$ 把「闭 + 余闭」统一在两条 $d$-方程上。
+
+\begin{definition}[共轭、实部、Hodge $*$]
+$\omega\in\Ecal^1(X)$ 局部 $\omega=fdz+gd\bar z$，$\bar\omega:=\bar fd\bar z+\bar gdz$。
+$\omega$ \emph{实}：$\omega=\bar\omega$；$\Re\omega:=\frac{1}{2}(\omega+\bar\omega)$。
+分解 $\omega=\omega_1+\omega_2$（$\omega_1\in\Ecal^{(1,0)}$，$\omega_2\in\Ecal^{(0,1)}$）。
+\emph{Hodge $*$ 算子} $*\omega:=i(\bar\omega_1-\bar\omega_2)$（共轭线性）。
+\end{definition}
+
+\begin{proposition}[$*$ 的代数性质]\label{prop:star}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $**\omega=-\omega$，$\overline{*\omega}=*\bar\omega$。
+\item $d*\omega=id'\bar\omega_1-id''\bar\omega_2$。
+\item $*d'f=id''\bar f$，$*d''f=-id'\bar f$。
+\item $d*df=2id'd''\bar f$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+直接代入分量计算。如 (3)：$d'f=\partial_zf\,dz\in\Ecal^{(1,0)}$，
+$\overline{d'f}=\overline{\partial_zf}d\bar z=\partial_{\bar z}\bar f\,d\bar z=d''\bar f$。
+$*d'f=i\overline{d'f}=id''\bar f$。其余类似。
+\end{proof}
+
+\begin{definition}[调和 $1$-形式]
+$\omega\in\Ecal^1(X)$ \emph{调和}：$d\omega=0=d*\omega$。
+\[\scrH^1(X):=\{\omega\in\Ecal^1(X)\colon d\omega=0=d*\omega\}.\]
+\end{definition}
+
+\begin{theorem}[调和的等价描述]\label{thm:harmonic-equiv}
+$\omega\in\Ecal^1(X)$，TFAE：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\omega\in\scrH^1(X)$；
+\item $d'\omega=0=d''\omega$；
+\item $\omega=\omega_1+\omega_2\in\Omega(X)+\bar\Omega(X)$（$\bar\Omega:=\{\bar\omega\colon\omega\in\Omega\}$）；
+\item $\forall a\in X$，$\exists$ 邻域 $U\ni a$ 与 $f\in\scrH(U)$（局部调和函数），$\omega|_U=df$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1)$\Leftrightarrow$(2).} 由 \autoref{prop:star}(2)：
+$d\omega=d''\omega_1+d'\omega_2$，$d*\omega=i(d'\bar\omega_1-d''\bar\omega_2)$。
+共轭后 $d*\omega=0$ 等价于 $d''\omega_1-d'\omega_2=0$（先对每个分量看实部/虚部）。
+联立 $d\omega=0$ 与 $d*\omega=0$ 给 $d''\omega_1=0=d'\omega_2$，等价于 (2)（注意
+$d'\omega_1\in\Ecal^{(2,0)}=0$，$d''\omega_2\in\Ecal^{(0,2)}=0$ 自动）。
+
+\textbf{(2)$\Leftrightarrow$(3).} (2) 给 $\omega_1\in\Omega$，$\omega_2\in\bar\Omega$（直接由
+$d''\omega_1=0$ 等价于 $\omega_1$ 全纯；$d'\omega_2=0$ 等价于 $\bar\omega_2$ 全纯）。
+
+\textbf{(3)$\Rightarrow$(4).} $\omega_1=h_1dz$，$\bar\omega_2=h_2dz$，$h_1,h_2\in\Ocal_x$。
+局部 $f(z):=\int_0^z h_1\,dz+\overline{\int_0^z h_2\,dz}$（紧支集时积分良定）调和，$df=\omega_1+\bar\omega_2=\omega$。
+
+\textbf{(4)$\Rightarrow$(1).} $\omega=df$ $\Rightarrow$ $d\omega=0$；$d*df=2id'd''\bar f$
+（\autoref{prop:star}(4)），$f$ 调和 $\Rightarrow$ $\bar f$ 也调和 $\Rightarrow d'd''\bar f=0$
+（局部 $\bar f=\bar h_1+h_2$，$h_2\in\Ocal$，$\bar h_1$ 反全纯 $\Rightarrow d'd''$ 都消失）。
+\end{proof}
+
+\begin{theorem}[实调和 1-形式 $=\Re$ 全纯 1-形式]\label{thm:real-harm-Re}
+$\sigma\in\scrH^1(X)$ 实，$\exists!\,\omega\in\Omega(X)$ 使 $\sigma=\Re\omega$。
+\end{theorem}
+
+\begin{proof}
+\textbf{(存在)} \autoref{thm:harmonic-equiv}(3) 给 $\sigma=\omega_1+\bar\omega_2$，$\omega_i\in\Omega$。
+$\sigma=\bar\sigma=\bar\omega_1+\omega_2\Rightarrow\omega_1-\omega_2=\bar\omega_1-\bar\omega_2$
+即 $\omega_1-\omega_2$ 实。但 $\omega_1-\omega_2\in\Omega(X)$（即 $(1,0)$ 型），实只能 $=0$，
+故 $\omega_1=\omega_2=:\omega$，$\sigma=\omega+\bar\omega=2\Re\omega$。换 $\omega/2\to\omega$。
+
+\textbf{(唯一)} $\Re\omega=0$，$\omega\in\Omega(X)$。局部 $\omega=df$，$f\in\Ocal_x$。
+$0=\Re df=d\Re f\Rightarrow\Re f$ 局部常数 $\Rightarrow f$ 局部常数 $\Rightarrow\omega=0$。
+\end{proof}
+
+\section{$L^2$ 内积与正交分解}
+
+\textbf{以下设 $X$ 紧.}
+
+\begin{definition}[$L^2$ 内积]
+$\omega_1,\omega_2\in\Ecal^1(X)$，
+\[\langle\omega_1,\omega_2\rangle:=\int_X\omega_1\wedge*\omega_2.\]
+\end{definition}
+
+局部 $\omega_j=f_jdz+g_jd\bar z$：
+$\omega_1\wedge*\omega_2=(f_1dz+g_1d\bar z)\wedge i(\bar f_2d\bar z-\bar g_2dz)
+=i(f_1\bar f_2+g_1\bar g_2)dz\wedge d\bar z$。
+故 $\langle\cdot,\cdot\rangle$ 是正定 Hermite 内积（因 $idz\wedge d\bar z=2dx\wedge dy$ 正实）。
+
+\begin{lemma}[$L^2$ 正交关系]\label{lem:ortho}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $d'\Ecal(X)$、$d''\Ecal(X)$、$\Omega(X)$、$\bar\Omega(X)$ 两两正交；
+\item $d\Ecal(X)\perp *d\Ecal(X)$，且 $d\Ecal(X)\oplus *d\Ecal(X)=d'\Ecal(X)\oplus d''\Ecal(X)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)} $\Ecal^{(1,0)}\perp\Ecal^{(0,1)}$ 显然（$dz\wedge dz=0$）。
+故只需证 $d'\Ecal\perp\Omega$ 与 $d''\Ecal\perp\bar\Omega$。前者：$f\in\Ecal$，$\omega\in\Omega$，
+\[\omega\wedge*d'f=\omega\wedge id''\bar f=-id''(\bar f\omega)=-id(\bar f\omega)\]
+（用 $d=d'+d''$ 与 $d'(\bar f\omega)\in\Ecal^{(2,0)}=0$）。Stokes 给 $\langle\omega,d'f\rangle=0$。
+后者类似。
+
+\textbf{(2)} $f,g\in\Ecal$：$df\wedge**dg=-df\wedge dg=-d(fdg)$，
+$\langle df,*dg\rangle=-\int_Xd(fdg)=0$，故 $d\Ecal\perp*d\Ecal$。
+含入：$d\Ecal=d'\Ecal+d''\Ecal\subset d'\Ecal\oplus d''\Ecal$；
+$*d\Ecal\subset *d'\Ecal+*d''\Ecal=d''\bar{\Ecal}+d'\bar{\Ecal}\subset d'\Ecal\oplus d''\Ecal$
+（用 \autoref{prop:star}(3) 与 $\bar{\Ecal}=\Ecal$ 实层）。
+反向含入：$d'f=\frac12(df+i*df')$ 类型代数即得。
+\end{proof}
+
+\begin{corollary}[调和形式分解]\label{cor:harm-decomp}
+$\scrH^1(X)=\Omega(X)\oplus\bar\Omega(X)$，故 $\dim\scrH^1(X)=2g$。
+\end{corollary}
+
+\begin{proof}
+\autoref{thm:harmonic-equiv}(3) 给 $\subset$；正交性 \autoref{lem:ortho}(1) 给和直和。
+$\dim\Omega=g$ 由 \autoref{cor:Omega-genus}（第八章）。
+\end{proof}
+
+\begin{corollary}[紧时调和正合 = 0]\label{cor:harm-exact}
+$\sigma\in\scrH^1(X)\cap d\Ecal(X)\Rightarrow\sigma=0$。
+\end{corollary}
+
+\begin{proof}
+$\sigma\in\Omega+\bar\Omega$（\autoref{cor:harm-decomp}），$\sigma=df\in d'\Ecal+d''\Ecal$，
+按 (1,0)/(0,1) 分量 $\sigma_1\in\Omega\cap d'\Ecal\subset\Omega\cap(d'\Ecal\perp\Omega)=0$
+（\autoref{lem:ortho}(1)）。同理 $\sigma_2=0$。
+\end{proof}
+
+\begin{corollary}[紧时全局调和函数为常数]
+$f\in\scrH(X)\Rightarrow f$ 常数。
+\end{corollary}
+
+\begin{proof}
+$df\in\scrH^1(X)\cap d\Ecal(X)=0$（\autoref{cor:harm-exact}）。
+\end{proof}
+
+\section{Hodge 分解}
+
+\begin{theorem}[$\bar\partial$ 上同调分解]\label{thm:dbar-decomp}
+$\Ecal^{(0,1)}(X)=d''\Ecal(X)\oplus\bar\Omega(X)$。
+\end{theorem}
+
+\begin{proof}
+Dolbeault 同构 $\Ecal^{(0,1)}(X)/d''\Ecal(X)\cong H^1(X,\Ocal)$，维数 $g$。
+$\bar\Omega(X)\subset\Ecal^{(0,1)}(X)$，由 \autoref{lem:ortho}(1) $\bar\Omega\perp d''\Ecal$，
+故 $\bar\Omega\hookrightarrow\Ecal^{(0,1)}/d''\Ecal$（单射）。
+$\dim\bar\Omega=g=\dim H^1(X,\Ocal)\Rightarrow$ 是同构 $\Rightarrow$ 直和分解。
+\end{proof}
+
+\begin{theorem}[Hodge 正交分解]\label{thm:hodge-decomp}
+\[\Ecal^1(X)=d\Ecal(X)\oplus*d\Ecal(X)\oplus\scrH^1(X).\]
+\end{theorem}
+
+\begin{proof}
+\autoref{thm:dbar-decomp} 与共轭对应给 $\Ecal^{(1,0)}=d'\Ecal\oplus\Omega$。
+\begin{align*}
+\Ecal^1=\Ecal^{(1,0)}\oplus\Ecal^{(0,1)}
+&=d'\Ecal\oplus\Omega\oplus d''\Ecal\oplus\bar\Omega\\
+&=(d'\Ecal\oplus d''\Ecal)\oplus(\Omega\oplus\bar\Omega)\\
+&=(d\Ecal\oplus*d\Ecal)\oplus\scrH^1(X)
+\end{align*}
+（末步：\autoref{lem:ortho}(2) 与 \autoref{cor:harm-decomp}）。
+\end{proof}
+
+\begin{theorem}[闭形式 = 正合 $\oplus$ 调和]\label{thm:closed-decomp}
+$\Ker(d\colon\Ecal^1(X)\to\Ecal^2(X))=d\Ecal(X)\oplus\scrH^1(X)$。
+\end{theorem}
+
+\begin{proof}
+$\supset$ 显然（$d^2=0$，调和闭）。$\subset$：$\omega$ 闭，由 \autoref{thm:hodge-decomp}
+$\omega=df+*dg+\sigma$。要证 $g$ 常数。$\langle\omega,*dh\rangle=0,\forall h$（要证）：
+$\omega\wedge**dh=-\omega\wedge dh=-d(h\omega)+hd\omega=-d(h\omega)$，Stokes 积分为零。
+故 $\omega\perp*d\Ecal\Rightarrow*dg=0\Rightarrow dg=0\Rightarrow g$ 常数 $\Rightarrow*dg=0$。
+$\omega=df+\sigma$。
+\end{proof}
+
+\begin{corollary}[de Rham 上同调 = 调和]\label{cor:hodge-de-Rham}
+\[H^1(X,\C)\cong\mathrm{Rh}^1(X)\cong\scrH^1(X).\]
+\end{corollary}
+
+\begin{proof}
+de Rham（第三章）给 $H^1(X,\C)\cong\mathrm{Rh}^1=\Ker d/\Im d$。
+\autoref{thm:closed-decomp}：$\Ker d=d\Ecal\oplus\scrH^1=\Im d\oplus\scrH^1$
+（$d\Ecal=d\Ecal^0=\Im d$ 因 $\Ecal^0=\Ecal$），故商 $=\scrH^1(X)$。
+\end{proof}
+
+\begin{corollary}[$b_1=2g$]\label{cor:b1-2g}
+$X$ 紧亏格 $g$ Riemann 面，第一 Betti 数 $b_1:=\dim H^1(X,\C)=2g$。
+故\emph{亏格 $g$ 是 $X$ 的拓扑不变量}。
+\end{corollary}
+
+\begin{proof}
+\autoref{cor:hodge-de-Rham} + \autoref{cor:harm-decomp}：$b_1=\dim\scrH^1(X)=2g$。
+$b_1$ 由奇异上同调定义，是 $X$ 同胚不变量；故 $g$ 也是。
+\end{proof}
+
+\begin{remark}[与曲面分类的连接]
+可定向紧曲面同胚于「球面 + $g$ 个柄」。$b_1=2g$ 与本章独立的同构 $\scrH^1\cong H^1(X,\C)$
+共同给出：\emph{R-面的复-几何亏格 $=$ 拓扑亏格}。这条同一既是 Hodge 理论的简单
+案例，也是后续 Abel-Jacobi 与周期矩阵理论的起点。
+\end{remark}
+
+\section{应用：$d''$- 与 $d$- 方程的可解条件}
+
+\begin{corollary}[$d''f=\sigma$ 可解条件]\label{cor:dbar-solvability}
+$\sigma\in\Ecal^{(0,1)}(X)$。$\exists f\in\Ecal(X)$，$d''f=\sigma$ $\iff$
+\[\int_X\sigma\wedge\omega=0,\quad\forall\omega\in\Omega(X).\]
+\end{corollary}
+
+\begin{proof}
+$\Rightarrow$：$\int_X d''f\wedge\omega=\int_X d''(f\omega)-\int_X f\cdot d''\omega
+=\int_X d(f\omega)=0$（$d''\omega=0$ 因 $\omega$ 全纯，$d'(f\omega)=df'\wedge\omega\in\Ecal^{(2,0)}=0$
+所以 $d''(f\omega)=d(f\omega)$）。Stokes。
+
+$\Leftarrow$：$\langle\sigma,\bar\omega\rangle=\int_X\sigma\wedge*\bar\omega$。
+$*\bar\omega=*(\bar\omega)$；$\bar\omega\in\Ecal^{(1,0)}$（共轭把 $(0,1)$ 换成 $(1,0)$
+之后再共轭——直接算：$\omega=hdz$，$\bar\omega=\bar hd\bar z$，
+$*(\bar\omega)=*(\bar hd\bar z)=-i\overline{(\bar hd\bar z)_2}$？这里需小心。
+正确：$\sigma\in\Ecal^{(0,1)}$，$\sigma_1=0,\sigma_2=\sigma$，
+$*\sigma=i(0-\bar\sigma)=-i\bar\sigma\in\Ecal^{(1,0)}$。
+故 $\sigma\wedge*\bar\omega$，由 $\bar\omega$ 是 $(0,1)$ 型，$*\bar\omega\in\Ecal^{(1,0)}$，
+$*\bar\omega=-i\overline{\bar\omega}=-i\omega$。代入：
+\[\langle\sigma,\bar\omega\rangle=\int_X\sigma\wedge(-i\omega)=-i\int_X\sigma\wedge\omega=0.\]
+故 $\sigma\perp\bar\Omega(X)$，由 \autoref{thm:dbar-decomp} 与 $\Ecal^{(0,1)}=d''\Ecal\oplus\bar\Omega$，
+$\sigma\in d''\Ecal(X)$。
+\end{proof}
+
+\begin{corollary}[$df=\sigma$ 可解条件]
+$\sigma\in\Ecal^1(X)$ 正合 $\iff$ $\int_X\sigma\wedge\omega=0,\forall$ 闭 $\omega\in\Ecal^1(X)$。
+\end{corollary}
+
+\begin{proof}
+$\Rightarrow$：Stokes。$\Leftarrow$：$\langle\omega,*\sigma\rangle=\int_X\omega\wedge**\sigma=-\int_X\omega\wedge\sigma=0$
+对所有闭 $\omega$。故 $*\sigma\perp\Ker d$。由 \autoref{thm:closed-decomp} $\Ker d=d\Ecal\oplus\scrH^1$，
+故 $*\sigma\perp d\Ecal\oplus\scrH^1$；由 \autoref{thm:hodge-decomp} 唯一分解 $*\sigma=*dh+0+0$
+即 $*\sigma\in*d\Ecal$，$\sigma\in d\Ecal$。
+\end{proof}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item Hodge $*$ 算子：$*\omega=i(\bar\omega_1-\bar\omega_2)$，纯代数定义；调和
+$\Leftrightarrow$ $d=d*=0\Leftrightarrow$ $d'=d''=0\Leftrightarrow$ $\Omega+\bar\Omega$。
+\item $L^2$ 内积 + Stokes 给正交关系：$d'\Ecal,d''\Ecal,\Omega,\bar\Omega$ 两两正交；
+  $d\Ecal\perp*d\Ecal$。
+\item Dolbeault 给 $\Ecal^{(0,1)}/d''\Ecal\cong H^1(X,\Ocal)$ 维数 $g$ + Serre/$\dim\Omega=g$
+  $\Rightarrow$ $\Ecal^{(0,1)}=d''\Ecal\oplus\bar\Omega$（\autoref{thm:dbar-decomp}）。
+\item Hodge 分解 \autoref{thm:hodge-decomp}：$\Ecal^1=d\Ecal\oplus*d\Ecal\oplus\scrH^1$。
+\item de Rham + Hodge 分解 $\Rightarrow$ $H^1(X,\C)\cong\scrH^1(X)$（\autoref{cor:hodge-de-Rham}）。
+\item $\dim\scrH^1=2g\Rightarrow b_1=2g\Rightarrow$ 亏格拓扑不变（\autoref{cor:b1-2g}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+原讲义把 Hodge 分解作为「正交分解 + 维数计数」处理，避开了一般 Kähler 流形需要的
+Laplacian 谱理论。R-面的特殊处在于 $d=d'+d''$ 的两半各自有 Dolbeault 同构，
+而 $\Omega$ 与 $\bar\Omega$ 已经完全占据了「调和」的全部维度——故 Hodge 分解
+等价于「$\Ecal^{(0,1)}/d''\Ecal=\bar\Omega$」这条简单事实。
+
+由此推出的 $b_1=2g$ 是\emph{深刻的}：复几何上 $g=\dim H^1(X,\Ocal)$ 是同调维数，
+拓扑上 $b_1$ 是 Betti 数。两者通过 Hodge 分解相等 $\Rightarrow$ R-面的复结构与
+拓扑结构在第一上同调层面完全统一。这是 R-面理论的「桥梁定理」：往后 Abel-Jacobi、
+周期矩阵、Torelli 等都在此基础上展开。
+
+\end{document}

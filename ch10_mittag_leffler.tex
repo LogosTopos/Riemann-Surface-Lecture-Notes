@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\dbar}{\overline{\partial}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第十章\quad Mittag--Leffler 问题与 Weierstrass 点}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章考虑紧 Riemann 面上的「逆问题」：给定每个点希望出现什么样的极点
+（\emph{主部数据}），是否存在一个亚纯函数恰好按这一规格存在？
+$\C$ 上 Mittag--Leffler 定理给的回答是\textbf{无条件存在}；紧 R-面上不一定，
+存在性等价于一个\emph{留数 - 全纯 1-形式}的配对消失。
+
+本章的核心信息：
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item 一个 M--L 分布 $\mu=(f_i)$ 实质是\emph{$\Mscr/\Ocal$ 的截影}。其差 $\delta\mu$
+  落在 $Z^1(\scrU,\Ocal)$，即\emph{对应的上同调障碍恰好是 $H^1(X,\Ocal)$ 中一个类}。
+\item 紧时 $H^1(X,\Ocal)\cong H^0(X,\Omega)^*$（Serre），故存在性条件就是
+  对每个 $\omega\in\Omega(X)$，$\sum\Res(\mu\omega)=0$。
+\item 应用一：环面 $\C/\Gamma$ 上 M-L 存在 $\Leftrightarrow$ 主部留数和为零。
+\item 应用二（亏格 $\ge 2$）：「在指定点造极点阶 $\le g$ 的非平凡亚纯函数」
+  $\Leftrightarrow$ 该点是\emph{Weierstrass 点}（Wronski 行列式零点）。
+\end{enumerate}
+
+为什么这章感觉抽象：因为它把「插值/构造问题」翻译成「同调障碍 + 对偶配对」。
+中间不留下「计算痕迹」，结论却是非常具体的（如：环面上 $\sum\text{Res}=0$）。
+读者抓住「障碍 $=H^1$，对偶到 $\Omega^*$，配对就是留数」三句话即可。
+\end{remark}
+
+\section{Mittag--Leffler 分布与障碍类}
+
+\paragraph{动机.}
+$\C$ 上的 M--L 定理：给定离散点列与每点的主部，必存在 $f\in\Mscr(\C)$ 实现。
+证明依赖 $\C$ 上「容易做收敛级数」的解析事实。
+
+紧 R-面上没有「跑到无穷远塞收敛因子」的余地；存在性可能失败。
+要把这件事系统化：把「主部数据」当作\emph{亚纯函数模全纯函数后的截影}，
+即层 $\Mscr/\Ocal$ 的整体截影。
+
+\begin{definition}[M--L 分布；解]\label{def:ML}
+$X$ Riemann 面，$\scrU=\{U_i\}$ 开覆盖。
+\emph{Mittag--Leffler 分布} $\mu=(f_i)\in C^0(\scrU,\Mscr)$ 是一族 $f_i\in\Mscr(U_i)$，
+满足 $f_i-f_j\in\Ocal(U_i\cap U_j)$（即 $\delta\mu\in Z^1(\scrU,\Ocal)$）。
+\emph{$\mu$ 的解}：$f\in\Mscr(X)$，$f-f_i\in\Ocal(U_i)$, $\forall i$。
+\end{definition}
+
+\begin{remark}[$\Mscr/\Ocal$ 截影]
+$\mu$ 等价于一个 $h\in(\Mscr/\Ocal)(X)$：每个 $f_i\bmod\Ocal\in(\Mscr/\Ocal)(U_i)$
+在 $U_i\cap U_j$ 上一致（因 $f_i-f_j\in\Ocal$），故粘成 $h$。
+\emph{$\mu$ 存在解} $\Leftrightarrow$ $h$ 来自整体 $f\in\Mscr(X)$。
+即问 $\Mscr(X)\to(\Mscr/\Ocal)(X)$ 是否满射。
+$0\to\Ocal\to\Mscr\to\Mscr/\Ocal\to 0$ 长正合列把这翻译成 $H^1$ 障碍。
+\end{remark}
+
+\begin{theorem}[障碍定理]\label{thm:obstruction}
+M-L 分布 $\mu$ 存在解 $\Leftrightarrow$ $[\delta\mu]=0$ 于 $H^1(\scrU,\Ocal)$（继而 $H^1(X,\Ocal)$）。
+\end{theorem}
+
+\begin{proof}
+$\Rightarrow$：$f$ 是 $\mu$ 的解，$g_i:=f_i-f\in\Ocal(U_i)$，$\delta\mu=(f_i-f_j)=(g_i-g_j)\in B^1$。
+
+$\Leftarrow$：$\delta\mu=(g_i-g_j)$，$g_i\in\Ocal(U_i)$，则 $f_i-g_i=f_j-g_j$ 于 $U_i\cap U_j$，
+粘出 $f\in\Mscr(X)$，$f|_{U_i}=f_i-g_i$。$f-f_i=-g_i\in\Ocal(U_i)$。
+\end{proof}
+
+\begin{remark}[$H^1(X,\Mscr)=0$ 的对照]
+紧时由 \autoref{cor:H1-M}（第七章）$H^1(X,\Mscr)=0$。这\emph{并不}意味着每个
+M-L 分布有解！区别在于：M-L 分布是 $C^0(\scrU,\Mscr)$ 中的特殊元素（差落入 $\Ocal$），
+其障碍在 $H^1(X,\Ocal)$ 而非 $H^1(X,\Mscr)$。$g\ge 1$ 时 $H^1(X,\Ocal)\ne 0$
+就给非平凡障碍。
+\end{remark}
+
+\section{留数对偶——$1$-形式版本}
+
+\paragraph{动机.}
+\autoref{thm:obstruction} 的障碍是「$[\delta\mu]\in H^1(X,\Ocal)$ 是否为零」。
+紧时 $H^1(X,\Ocal)\cong\Omega(X)^*$（Serre 对偶 \autoref{cor:serre-divisor}），故
+障碍等价于「$[\delta\mu]$ 配对到所有 $\omega\in\Omega(X)$ 都为零」。
+配对从「$1$-形式 $\times$ 主部」自然产生留数。这是为什么\emph{$1$-形式版本}的 M-L
+比函数版本更对称——它把配对的两边对称地放在 $\Omega$ 与 $\Mscr^1$ 上。
+
+\begin{definition}[$1$-形式 M--L 分布]\label{def:ML-form}
+$\mu=(\omega_i)\in C^0(\scrU,\Mscr^1)$，$\omega_i-\omega_j\in\Omega(U_i\cap U_j)$。
+\emph{留数} $\Res_a\mu:=\Res_a\omega_i$（$a\in U_i$），与 $i$ 无关：
+$\omega_i-\omega_j$ 全纯 $\Rightarrow$ 留数差为零。
+\emph{总留数}（紧时）$\Res\mu:=\sum_{a\in X}\Res_a\mu$（有限和）。
+\end{definition}
+
+\begin{remark}[亚纯函数 $\times$ 全纯 $1$-形式 = $1$-形式 M-L]
+$\mu=(f_i)$ 是\autoref{def:ML} 的 M-L 分布，$\omega\in\Omega(X)$，则 $\mu\omega:=(f_i\omega)$
+是 $1$-形式 M-L 分布（差 $f_i\omega-f_j\omega=(f_i-f_j)\omega\in\Ocal\cdot\Omega\subset\Omega$
+于 $U_i\cap U_j$）。其留数 $\Res_a\mu\omega=\Res_a f_i\omega$ 良定。
+\end{remark}
+
+\begin{theorem}[M--L 存在性（紧形式）]\label{thm:ML-compact}
+$X$ 紧 Riemann 面，$\mu$ M-L 分布。
+\[\mu\text{ 存在解}\ \iff\ \Res(\mu\omega)=0,\ \forall\omega\in\Omega(X).\]
+\end{theorem}
+
+\begin{proof}
+\textbf{($\Rightarrow$)} $f$ 是 $\mu$ 的解。$f\omega\in\Mscr^1(X)$，留数定理 $\Res(f\omega)=0$。
+$f-f_i\in\Ocal\Rightarrow\Res_a(f\omega-f_i\omega)=0$ 在 $U_i$ 中每点 $\Rightarrow\Res_a(f\omega)=\Res_a(f_i\omega)$
+在 $a\in U_i$（且 $f$ 与 $f_i$ 极点位置一致）$\Rightarrow\Res(f\omega)=\Res(\mu\omega)=0$。
+
+\textbf{($\Leftarrow$)} 这是技术核心。三步走：
+
+\textbf{1. 用 $\Ecal$ acyclic 把 cocycle 化为 $\dbar$-数据.}
+$\delta\mu=(f_i-f_j)\in Z^1(\scrU,\Ocal)\subset Z^1(\scrU,\Ecal)$。
+$\Ecal$ 细 $\Rightarrow H^1(\scrU,\Ecal)=0\Rightarrow$ 存在
+$(\sigma_i)\in C^0(\scrU,\Ecal)$ 使 $f_i-f_j=\sigma_i-\sigma_j$ 于 $U_i\cap U_j$。
+
+\textbf{2. 定义全局 $\dbar$-形式 $\alpha$.}
+$\sigma_i-\sigma_j\in\Ocal\Rightarrow d''\sigma_i=d''\sigma_j$ 于 $U_i\cap U_j\Rightarrow$
+存在 $\alpha\in\Ecal^{(0,1)}(X)$，$\alpha|_{U_i}=d''\sigma_i$。
+
+\textbf{3. 验证 $\alpha\perp\Omega$ 进而求解 $d''u=\alpha$.}
+要证 $\int_X\alpha\wedge\omega=0,\forall\omega\in\Omega(X)$。这正是
+\autoref{cor:dbar-solvability}（第九章）的可解条件，给出 $u\in\Ecal(X)$，$d''u=\alpha$。
+令 $g_i:=\sigma_i-u\in\Ecal(U_i)$，$d''g_i=d''\sigma_i-d''u=\alpha-\alpha=0$
+$\Rightarrow g_i\in\Ocal(U_i)$。
+$\delta\mu=(\sigma_i-\sigma_j)=(g_i-g_j)+(u-u)=(g_i-g_j)\in B^1(\scrU,\Ocal)$。
+\autoref{thm:obstruction} 给解。
+
+\textbf{$\alpha\perp\Omega$ 的核对.}
+$\beta_i:=f_i-\sigma_i\in\Mscr(U_i)$（$f_i$ 亚纯，$\sigma_i$ 光滑，差是亚纯+反全纯，
+但是\textit{在 $U_i$ 上良好}）。
+设 $\mu$ 极点为 $a_1,\dots,a_n$，$X':=X\setminus\{a_1,\dots,a_n\}$。
+$X'$ 上 $\beta_i\in\Ecal(U_i\cap X')$（$f_i$ 全纯于 $X'\cap U_i$）；且
+\[d''\beta_i=d''f_i-d''\sigma_i=0-\alpha|_{U_i}=-\alpha\quad\text{于}\ X'\cap U_i.\]
+$\beta_i-\beta_j=(f_i-f_j)-(\sigma_i-\sigma_j)=0$，故 $\beta\in\Ecal(X')$ 良定。
+
+$\omega\in\Omega(X)$。$\dbar(\beta\omega)=\dbar\beta\wedge\omega+\beta\wedge\dbar\omega
+=\dbar\beta\wedge\omega=-\alpha\wedge\omega$ 于 $X'$（$\omega$ 全纯）。
+$d(\beta\omega)=\partial(\beta\omega)+\dbar(\beta\omega)$；$\partial(\beta\omega)\in\Ecal^{(2,0)}=0$；
+故 $d(\beta\omega)=-\alpha\wedge\omega$ 于 $X'$。
+
+Stokes（在 $X'$ 上扣掉 $a_j$ 处的小圆盘 $\{|z_j|\le\varepsilon\}$）：
+\begin{align*}
+-\int_X\alpha\wedge\omega
+&=\lim_{\varepsilon\to 0}\int_{X\setminus\bigcup_j\{|z_j|\le\varepsilon\}}d(\beta\omega)\\
+&=-\lim_{\varepsilon\to 0}\sum_j\oint_{|z_j|=\varepsilon}\beta\omega
+=-\sum_j\lim_{\varepsilon\to 0}\oint_{|z_j|=\varepsilon}(f_j-\sigma_j)\omega.
+\end{align*}
+$\sigma_j$ 光滑，$\oint\sigma_j\omega\to 0$（$\omega$ 全纯，环面积 $O(\varepsilon)$）。
+$\oint_{|z_j|=\varepsilon}f_j\omega=2\pi i\Res_{a_j}(f_j\omega)=2\pi i\Res_{a_j}(\mu\omega)$。
+故 $-\int\alpha\wedge\omega=-2\pi i\sum_j\Res_{a_j}(\mu\omega)=-2\pi i\Res(\mu\omega)=0$。
+\end{proof}
+
+\begin{remark}[配对的几何意义]
+\autoref{thm:ML-compact} 实质是把 \autoref{thm:obstruction} 的障碍 $[\delta\mu]\in H^1(X,\Ocal)$
+通过 Serre 对偶配对到 $\Omega(X)$ 上，配对值就是留数。
+即\emph{留数 $=$ 同调障碍}。这条对应表是后续 Abel 定理与周期理论的基本范例。
+\end{remark}
+
+\section{应用 1：环面上的 M--L}
+
+\begin{proposition}[环面 M--L]\label{prop:torus-ML}
+$\Gamma=\Z\gamma_1+\Z\gamma_2$ 格，$X=\C/\Gamma$，$P$ 基本平行四边形。
+$a_1,\dots,a_n\in P$ 两两不同，主部 $\sum_{\nu=-r_j}^{-1}c_\nu^j(z-a_j)^\nu$。
+$\Gamma$-双周期亚纯函数实现这些主部 $\Leftrightarrow$ $\sum_{j=1}^n c_{-1}^j=0$。
+\end{proposition}
+
+\begin{proof}
+$\Omega(X)=\C\cdot\omega$，$\omega:=dz$ 诱导（$X$ 亏格 $1$）。M-L 分布 $\mu$ 由主部数据
+诱导。$\Res_{a_j}(\mu\omega)=c_{-1}^j$（主部乘 $dz$ 的留数 $=$ 主部 $-1$ 次系数）。
+$\Res(\mu\omega)=\sum_j c_{-1}^j$。\autoref{thm:ML-compact}：解存在 $\Leftrightarrow$
+该和 $=0$。
+\end{proof}
+
+\begin{remark}[与 $\C$ 的反差]
+$\C$ 上任何主部数据都有 M-L 解（无约束）。环面上有「留数和为零」的硬约束。
+紧性 $\Rightarrow$ 留数有「拓扑账户」要平衡。这是非平凡 $\Omega(X)$ 维数（$=g$）
+的直接后果。
+\end{remark}
+
+\section{应用 2：Wronskian 与 Weierstrass 点}
+
+\paragraph{动机.}
+紧 R-面 $g\ge 2$ 时 $\Omega(X)$ 维数 $g\ge 2$，留数对偶 \autoref{thm:ML-compact}
+对每个 $\omega_k\in\Omega(X)$ 给一条线性约束。问：$p\in X$ 处能否造一个非平凡
+亚纯函数 $f\in\Mscr(X)\cap\Ocal(X\setminus\{p\})$，$p$ 处极点阶 $\le g$？
+约束方程数 = $g-q+1$（要求 $q$ 阶以上极点，$\Res$ 仅 $\omega_q,\dots,\omega_g$ 给约束），
+未知数 = $g$（主部系数 $c_0,\dots,c_{g-1}$）。是否有非平凡解 $\Leftrightarrow$
+某个行列式为零 $\Leftrightarrow$ Wronski 行列式 $W(\omega_1,\dots,\omega_g)|_p=0$。
+
+\begin{definition}[Wronski 行列式]
+$U\subset\C$ 区域，$f_1,\dots,f_g\in\Ocal(U)$。
+\[W(f_1,\dots,f_g):=\det\bigl(f_k^{(j-1)}\bigr)_{1\le j,k\le g}.\]
+\end{definition}
+
+\begin{lemma}\label{lem:Wronski-iff}
+$f_1,\dots,f_g\in\Ocal(U)$ $\C$-线性无关 $\Leftrightarrow W(f_1,\dots,f_g)\not\equiv 0$。
+\end{lemma}
+
+\begin{proof}
+\textbf{($\Leftarrow$)} 反证：若线性相关 $c_1f_1+\dots+c_gf_g=0$，逐次求导给行向量
+线性相关，行列式 $\equiv 0$。
+
+\textbf{($\Rightarrow$)} 用归纳。先证 $W(\varphi f_1,\dots,\varphi f_g)=\varphi^g W(f_1,\dots,f_g)$
+（行运算 + Leibniz）。$g=1$ 显然。归纳：设 $W\equiv 0$，$f_g\not\equiv 0$，
+$V:=U\setminus f_g^{-1}(0)$ 稠密。$V$ 上 $W(f_1/f_g,\dots,f_{g-1}/f_g,1)=f_g^{-g}W=0$。
+最后一行为 $1,0,\dots,0$，展开 $W(h_1,\dots,h_{g-1},1)=\pm W(h_1',\dots,h_{g-1}')$
+（$h_k:=f_k/f_g$）。归纳给 $h_k'$ 线性相关 $\Rightarrow h_k$ 减常数后线性相关
+$\Rightarrow f_1,\dots,f_g$ 在 $V$ 上线性相关；稠密延拓到 $U$。
+\end{proof}
+
+\begin{theorem}[$W$ 的张量变换]\label{thm:W-transform}
+$(U,z),(V,\tilde z)$ 是 $X$ 上重叠的两个坐标邻域。$\omega_k=f_kdz=\tilde f_kd\tilde z$
+于 $U\cap V$。则
+\[W_z(\omega_1,\dots,\omega_g)=\Bigl(\frac{d\tilde z}{dz}\Bigr)^N W_{\tilde z}(\omega_1,\dots,\omega_g),
+\quad N:=\binom{g+1}{2}=\frac{g(g+1)}{2}.\]
+故 $\sigma|_U:=W_z(\omega_1,\dots,\omega_g)\,dz^{\otimes N}\in H^0(X,K^{\otimes N})$。
+\end{theorem}
+
+\begin{proof}
+$f_k=(d\tilde z/dz)\tilde f_k$。$\partial_z=(d\tilde z/dz)\partial_{\tilde z}$。Leibniz 给
+$\partial_z^j f_k=(d\tilde z/dz)^{j+1}\partial_{\tilde z}^j\tilde f_k+\text{低阶}$。
+行 $j$（即 $j$ 阶导）抽出 $(d\tilde z/dz)^{j+1}$。低阶项是\emph{前面行}的线性组合，
+不影响行列式。$\sum_{j=0}^{g-1}(j+1)=\binom{g+1}{2}=N$。
+\end{proof}
+
+\begin{definition}[Weierstrass 点]
+$g\ge 2$。$p\in X$ \emph{Weierstrass 点}：取 $\Omega(X)$ 一组基 $\omega_1,\dots,\omega_g$
+与坐标 $(U,z)$，$W_z(\omega_1,\dots,\omega_g)|_p=0$。
+
+\textbf{良定性（基的选择）}：换基 $(\tilde\omega_k)=(\omega_k)\cdot C$，$C\in GL_g(\C)$，
+$W_z(\tilde\omega_1,\dots,\tilde\omega_g)=\det C\cdot W_z(\omega_1,\dots,\omega_g)$，零集相同。
+\textbf{良定性（坐标）}：\autoref{thm:W-transform} 给出 $W_z$ 与 $W_{\tilde z}$ 仅差
+$(d\tilde z/dz)^N\ne 0$ 倍，零集相同。
+\end{definition}
+
+\begin{theorem}[Weierstrass 点 = M-L 障碍消失点]\label{thm:WP-iff}
+$g\ge 2$，$p\in X$。TFAE：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $p$ 是 Weierstrass 点；
+\item 存在 $f\in\Mscr(X)\cap\Ocal(X\setminus\{p\})$，$p$ 处极点阶 $\le g$ 且非常数。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\Omega(X)$ 基 $\omega_1,\dots,\omega_g$。坐标 $(U,z)$，$z(p)=0$。$\omega_k=\sum_{\gamma\ge 0}a_{k\gamma}z^\gamma dz$。
+$W_z(\omega_1,\dots,\omega_g)|_p=\det(a_{k\gamma})_{1\le k\le g,\,0\le\gamma\le g-1}$。
+
+\textbf{构造问题翻译.} (2) 等价于 M-L 分布
+$\mu=(h,0)\in C^0(\{U,X\setminus\{p\}\},\Mscr)$，$h:=\sum_{\gamma=0}^{g-1}c_\gamma/z^{\gamma+1}$，
+$(c_0,\dots,c_{g-1})\ne 0$，存在解。
+
+\textbf{留数计算.} $\Res(\mu\omega_k)=\Res_p(h\omega_k)=\sum_{\gamma=0}^{g-1}a_{k\gamma}c_\gamma$
+（$z^{-\gamma-1}\cdot z^\gamma\cdot dz=z^{-1}dz$ 留数 $1$，其它为 $0$）。
+
+\autoref{thm:ML-compact} 给：$\mu$ 存在解 $\Leftrightarrow\Res(\mu\omega_k)=0$, $1\le k\le g$
+$\Leftrightarrow$ $(c_\gamma)$ 落入 $A:=(a_{k\gamma})$ 的核。
+非平凡 $(c_\gamma)\ne 0$ 存在 $\Leftrightarrow\det A=0\Leftrightarrow W_z|_p=0$。
+\end{proof}
+
+\begin{theorem}[Weierstrass 点个数]\label{thm:WP-count}
+$g\ge 2$ 紧 R-面上 Weierstrass 点（计重）共 $(g-1)g(g+1)$ 个。
+\end{theorem}
+
+\begin{proof}
+$\sigma=W_z(\omega_1,\dots,\omega_g)dz^{\otimes N}\in H^0(X,K^{\otimes N})$，$N=g(g+1)/2$。
+\autoref{lem:Wronski-iff} + 基线性无关 $\Rightarrow\sigma\not\equiv 0$。
+$\deg\sigma=\deg K^{\otimes N}=N\cdot\deg K=\frac{g(g+1)}{2}\cdot(2g-2)=(g-1)g(g+1)$。
+\end{proof}
+
+\begin{corollary}[低阶映射]
+$g\ge 2\Rightarrow$ Weierstrass 点存在 $\Rightarrow\exists f\colon X\to\PP^1$ 全纯覆盖叶数 $\le g$。
+$g=2$ 时叶数恰为 $2$，$X$ 超椭圆。
+\end{corollary}
+
+\begin{remark}[Weierstrass 点的几何]
+Weierstrass 点是 $X$ 上「$\Omega$ 基的导数行列式消失」的点；
+也是「最低阶非平凡亚纯函数极点阶 $\le g$」的点。这两件事看起来不同，
+\autoref{thm:WP-iff} 把它们等同起来——这是 M-L 障碍 + Wronskian 配合的结果。
+$\PP^1$ 上没有 Weierstrass 点（$g=0$，定义不适用）；环面上 $g=1$ 同样不适用；
+$g\ge 2$ 的紧 R-面才有 Weierstrass 点这一独立内禀几何对象。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item M-L 分布的存在性 $\Leftrightarrow$ $H^1(X,\Ocal)$ 中障碍类消失（\autoref{thm:obstruction}）。
+\item 紧时 $H^1(X,\Ocal)\cong\Omega(X)^*$（Serre），障碍消失 $\Leftrightarrow$
+  对所有 $\omega\in\Omega(X)$，$\Res(\mu\omega)=0$（\autoref{thm:ML-compact}）。
+\item 应用环面：$\Omega(X)=\C dz$，留数和约束（\autoref{prop:torus-ML}）。
+\item 应用高亏格：固定点 $p$ 处主部数据为线性方程组，非平凡解 $\Leftrightarrow$
+  系数矩阵秩亏 $\Leftrightarrow$ $W(\omega_1,\dots,\omega_g)|_p=0\Leftrightarrow$
+  $p$ 是 Weierstrass 点（\autoref{thm:WP-iff}）。
+\item Wronskian 是 $K^{\otimes N}$ 截影，$N=g(g+1)/2$；其零点恰为 Weierstrass 点，
+  共 $(g-1)g(g+1)$ 个（\autoref{thm:WP-count}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+M-L 问题最初是分析问题（Cauchy 主部 + 收敛级数），紧 R-面上换成
+\emph{同调 + 对偶}的语言后，存在性条件直接读出留数对偶。代价是要建立
+$H^1(X,\Ocal)\cong\Omega(X)^*$（即 Serre 对偶），但这件事在第八章已经付清。
+
+Wronskian 的引入看似突兀，其本质是「线性方程组系数矩阵」。M-L 留数对偶把
+「亚纯函数构造问题」化为线性代数问题，Wronskian 就是这个线性代数问题的判别式。
+其几何意义（$K^{\otimes N}$ 截影）只在事后看才清晰。
+
+\textbf{读者建议}：把 \autoref{thm:ML-compact} 反复读三遍——它是本章的全部。
+其它都是它的特殊场景。
+
+\end{document}

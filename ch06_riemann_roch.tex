@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\dbar}{\overline{\partial}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第六章\quad Riemann--Roch 定理}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章的目标是把第三、四章建立的层上同调机制应用到一个具体而中心的问题：
+\emph{紧 Riemann 面 $X$ 上指定零点/极点阶数的亚纯函数空间维数是多少？}
+答案就是 Riemann--Roch 定理。
+
+证明本身只是「点点加除子 $\Rightarrow$ 短正合列 $\Rightarrow$ 长正合列归纳」。
+原讲义的论证已经充分简洁，不需要技术上的重写；本章主要补三件事：
+\begin{itemize}[leftmargin=*]
+\item 第 §1 把除子语言与已熟悉的零点/极点配上对照表，说明 $\ord_x f, \deg D$ 的几何意义；
+\item 第 §3 把摩天大楼层短正合列写成「阶差账户」的样子，让长正合列的代数操作有一目了然的几何意义；
+\item 第 §4--§5 给两条直接应用：$g=0\Rightarrow X\cong\PP^1$ 与 Riemann--Hurwitz 公式。
+\end{itemize}
+\end{remark}
+
+\section{除子}
+
+\paragraph{动机.}
+在 $\C$ 上，亚纯函数被它的零点-极点列表（带阶数）决定到差一个非零常数。在紧
+Riemann 面上想做同样的会计：用一个整数值函数 $D\colon X\to\Z$，在每个点写下「我希望
+亚纯函数在这里至少是几阶零点（正值）或者最多几阶极点（负值）」。这样的整数值函数
+就是\emph{除子}。
+
+\begin{definition}[除子]
+$X$ 是 Riemann 面。\emph{除子} $D\colon X\to\Z$ 满足：对任意紧 $K\subset X$，
+$\{x\in K\colon D(x)\ne 0\}$ 有限。$\Div(X)$ 记除子全体（按点点加法构成 Abel 群）。
+偏序：$D\le D'\iff D(x)\le D'(x),\forall x$。
+\end{definition}
+
+\begin{example}[亚纯函数与亚纯 $1$-形式诱导的除子]
+$0\ne f\in\Mscr(X)$。$\ord_x f$ 取 $0/k/-k$ 视 $f$ 在 $x$ 处为正常值/$k$ 阶零点/$k$ 阶极点。
+则 $(f):=\ord_\bullet f\in\Div(X)$。
+
+$0\ne\omega\in\Mscr^1(X)$。坐标 $(U,z)$，$z(x)=0$，$\omega=f\,dz$，定义
+$\ord_x\omega:=\ord_0 f$（坐标无关）。$(\omega)\in\Div(X)$ 称\emph{典范除子}。
+
+容易核对：$(fg)=(f)+(g)$，$(f\omega)=(f)+(\omega)$，$(1/f)=-(f)$。
+\end{example}
+
+\begin{definition}[主除子；线性等价]
+$D\in\Div(X)$ 称\emph{主除子}若 $D=(f)$, $0\ne f\in\Mscr(X)$。
+\emph{线性等价} $D\sim D'\iff D-D'$ 主。
+\end{definition}
+
+\begin{example}[典范除子的等价类是同一个]
+$\omega_1,\omega_2\in\Mscr^1(X)\setminus\{0\}$。$f:=\omega_1/\omega_2\in\Mscr(X)\setminus\{0\}$，
+$(\omega_1)-(\omega_2)=(f)$，故 $(\omega_1)\sim(\omega_2)$。「典范除子 $K$」其实是一个等价类。
+\end{example}
+
+\begin{definition}[阶]
+$X$ 紧。$\deg\colon\Div(X)\to\Z$，$\deg D:=\sum_{x\in X}D(x)$（有限和）。
+\end{definition}
+
+由「紧 Riemann 面上非常值亚纯函数零点数 = 极点数」（第一章 \autoref{cor:zeros-poles}），
+$\deg(f)=0$。故 $\deg$ 在线性等价类上良定。
+
+\section{除子诱导的层 $\Ocal_D$}
+
+\paragraph{动机.}
+要让「亚纯函数在 $x$ 处极点不超过 $D(x)$ 阶」这个条件层化，自然的层是：
+\[\Ocal_D(U):=\{f\in\Mscr(U)\colon\ord_x f\ge -D(x),\forall x\in U\}.\]
+正负号读法：$D(x)=k>0$ 允许 $k$ 阶极点；$D(x)=-k<0$ 强制 $k$ 阶零点。
+\autoref{cor:interpolation}（紧 R-R 面上插值）保证 $\Ocal_D$ 截面充分多。
+
+\begin{proposition}[基本性质]\label{prop:OD-basic}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\Ocal_0=\Ocal$。
+\item $D\sim D'\Rightarrow\Ocal_D\cong\Ocal_{D'}$（层同构）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(2) $\psi\in\Mscr(X)\setminus\{0\}$，$(\psi)=D-D'$。乘 $\psi$：$\Ocal_D(U)\to\Ocal_{D'}(U)$，
+$(f\psi)=(f)+(\psi)\ge -D+(D-D')=-D'$。除 $\psi$ 给反向。
+\end{proof}
+
+\begin{theorem}[负阶除子无非平凡截面]\label{thm:neg-deg-vanish}
+$X$ 紧，$\deg D<0\Rightarrow H^0(X,\Ocal_D)=0$。
+\end{theorem}
+
+\begin{proof}
+若 $0\ne f\in H^0(X,\Ocal_D)$，则 $(f)\ge -D$，故 $0=\deg(f)\ge-\deg D>0$，矛盾。
+\end{proof}
+
+\begin{remark}[为什么 $\Ocal_D$ 有限维]
+紧 Riemann 面上 $\dim H^0(X,\Ocal_D),\dim H^1(X,\Ocal_D)$ 都有限。
+$H^0$ 有限维由「比 $\Ocal_D$ 截面更多的 $\Mscr(X)$ 结构」配合插值定理给出；
+$H^1$ 有限维则是第二/第三章 \autoref{thm:H1-finite} 的有限性定理。
+两者都被 R-R 联系起来。
+\end{remark}
+
+\section{摩天大楼层与单点除子的短正合列}
+
+\paragraph{动机.}
+归纳构造的关键：从 $D$ 到 $D+P$（$P$ 是单点除子）只是允许多 1 阶极点。
+两个层 $\Ocal_D\subset\Ocal_{D+P}$ 的差恰好是「$P$ 处主部多出的那一项」，
+是一个一维空间——即\emph{摩天大楼层}。
+
+\begin{definition}[摩天大楼层]
+$p\in X$。$\C_p(U):=\C$ 若 $p\in U$，否则 $0$。$\C_p$ 是 $X$ 上的层。
+\end{definition}
+
+\begin{lemma}[摩天大楼层的上同调]\label{lem:skyscraper}
+$H^0(X,\C_p)=\C$；$H^1(X,\C_p)=0$。
+\end{lemma}
+
+\begin{proof}
+$H^0=\C_p(X)=\C$。
+$H^1$：取覆盖加细使得只有一个 $V_\alpha\ni p$，则 $\C_p$ 在所有非空 $V_\alpha\cap V_\beta$ 上为零，
+$Z^1=0$，故 $H^1(\scrV,\C_p)=0$。
+\end{proof}
+
+\begin{definition}[单点除子]
+$p\in X$。$P\colon x\mapsto\delta_{xp}$（在 $p$ 处取 $1$，他处取 $0$）。
+\end{definition}
+
+\begin{theorem}[$\Ocal_D\hookrightarrow\Ocal_{D+P}\twoheadrightarrow\C_p$]\label{thm:OD-ses}
+取 $p$ 处坐标 $z$，$z(p)=0$，$k:=D(p)$。短正合列
+\[0\to\Ocal_D\xrightarrow{\iota}\Ocal_{D+P}\xrightarrow{\beta}\C_p\to 0,\]
+其中 $\iota$ 是包含；$\beta_U=0$ 若 $p\notin U$，$\beta_U(f)=c_{-k-1}$ 若 $p\in U$ 且
+$f=\sum_{n\ge -k-1}c_n z^n$ 在 $p$ 附近。
+\end{theorem}
+
+\begin{proof}
+茎层面正合性：
+\begin{itemize}[leftmargin=*]
+\item $\iota$ 单：包含本就是单的。
+\item $\beta\circ\iota=0$：$f\in(\Ocal_D)_p\Rightarrow$ Laurent 展开从 $z^{-k}$ 起，$c_{-k-1}=0$。
+\item $\Ker\beta_p\subset\Im\iota_p$：$f\in(\Ocal_{D+P})_p$ 且 $c_{-k-1}=0\Rightarrow$ 展开从 $z^{-k}$ 起 $\Rightarrow f\in(\Ocal_D)_p$。
+\item $\beta_p$ 满：取 $f=z^{-k-1}\Rightarrow c_{-k-1}=1$。
+\item 其它点 $q\ne p$：$(\Ocal_D)_q=(\Ocal_{D+P})_q$，$(\C_p)_q=0$，平凡正合。\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[「阶差账户」]
+此短正合列的精神：$\Ocal_{D+P}/\Ocal_D=\C\cdot z^{-k-1}|_p$，即「比 $\Ocal_D$ 多允许的那一阶极点的系数」。
+$D\to D+P$ 的所有上同调变化都集中在一维。这是把 R-R 做归纳的全部本钱。
+\end{remark}
+
+\section{Riemann--Roch 定理}
+
+\autoref{thm:OD-ses} 的长正合列（第四章 \autoref{thm:long-exact-six}）：
+\[0\to H^0(X,\Ocal_D)\to H^0(X,\Ocal_{D+P})\to\C\to H^1(X,\Ocal_D)\to H^1(X,\Ocal_{D+P})\to 0.\]
+（末尾 $0$ 是 $H^1(X,\C_p)=0$。）
+
+\begin{theorem}[Riemann--Roch]\label{thm:RR}
+$X$ 紧 Riemann 面，亏格 $g:=\dim H^1(X,\Ocal)$。$\forall D\in\Div(X)$，
+$H^0(X,\Ocal_D),H^1(X,\Ocal_D)$ 均有限维，且
+\[\dim H^0(X,\Ocal_D)-\dim H^1(X,\Ocal_D)=1-g+\deg D.\]
+\end{theorem}
+
+\begin{proof}
+\textbf{基础情形 $D=0$.} $H^0(X,\Ocal)=\C$（紧），$\dim H^1(X,\Ocal)=g$，$\deg 0=0$。等式 $1-g=1-g+0$ 成立。
+
+\textbf{归纳一步：从 $D$ 到 $D':=D+P$.} 由长正合列，记 $V:=\Im(H^0(X,\Ocal_{D'})\to\C)$，$W:=\C/V$。
+$\dim V+\dim W=1=\deg D'-\deg D$。拆成两条短正合列：
+\[0\to H^0(X,\Ocal_D)\to H^0(X,\Ocal_{D'})\to V\to 0,\]
+\[0\to W\to H^1(X,\Ocal_D)\to H^1(X,\Ocal_{D'})\to 0.\]
+故
+\begin{align*}
+\dim H^0(X,\Ocal_{D'})&=\dim H^0(X,\Ocal_D)+\dim V,\\
+\dim H^1(X,\Ocal_D)&=\dim H^1(X,\Ocal_{D'})+\dim W.
+\end{align*}
+两式相减并加上 $\deg$：
+\[\bigl(\dim H^0-\dim H^1-\deg\bigr)\bigm|_{D'}=\bigl(\dim H^0-\dim H^1-\deg\bigr)\bigm|_D.\]
+$\Leftrightarrow$ R-R 等式对 $D, D'$ 同时成立或同时失败。
+
+\textbf{有限维与归纳.} 任一 $D=P_1+\cdots+P_m-Q_1-\cdots-Q_n$。
+基础情形 $D=0$ 已知 $H^0,H^1$ 有限维（$g$ 与 $1$）。每加/减一个单点除子，
+两个空间维数变化均有限（上式)，故对一般 $D$ 有限维。R-R 等式由归纳一步立得。
+\end{proof}
+
+\begin{remark}[公式形态]
+R-R 等式将\emph{两个先验未知量}（$\dim H^0$ 与 $\dim H^1$）的差表达为\emph{已知量}（$g, \deg D$）。
+单边维数需要再上一手 Serre 对偶（第八章）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$。
+\end{remark}
+
+\section{应用一：$g=0\Rightarrow X\cong\PP^1$}
+
+\begin{theorem}[低亏格亚纯函数构造]\label{thm:RR-pole-bound}
+$X$ 亏格 $g$ 紧 Riemann 面，$a\in X$。$\exists f\in\Mscr(X)$，$f\in\Ocal(X\setminus\{a\})$，
+$a$ 处极点阶 $\le g+1$。
+\end{theorem}
+
+\begin{proof}
+$D:=(g+1)\cdot a$，$\deg D=g+1$。R-R：
+\[\dim H^0(X,\Ocal_D)\ge 1-g+(g+1)=2.\]
+故 $H^0(X,\Ocal_D)\ne\C\cdot 1$，存在非常值 $f\in H^0(X,\Ocal_D)$，满足要求。
+\end{proof}
+
+\begin{corollary}[低叶数全纯覆盖]
+存在分歧全纯覆盖 $f\colon X\to\PP^1$，叶数 $\le g+1$。
+\end{corollary}
+
+\begin{proof}
+\autoref{thm:RR-pole-bound} 的 $f$ 在 $\infty$ 处叶数 $=$ 极点阶 $\le g+1$。
+\end{proof}
+
+\begin{corollary}[$g=0$ 分类]\label{cor:g0-iso-P1}
+亏格 $0$ 紧 Riemann 面 $\cong\PP^1$。
+\end{corollary}
+
+\begin{proof}
+上推论给出叶数 $\le 1$ 的覆盖，即双全纯。
+\end{proof}
+
+\section{应用二：Riemann--Hurwitz}
+
+\paragraph{动机.}
+若 $f\colon X\to Y$ 是紧 Riemann 面之间的非常值全纯映射，几何上 $f$ 是 $n$ 重分歧覆盖。
+分歧点处「平方化」结构 $w=z^k$ 让 $X$ 比 $Y$ 多损失 $k-1$ 阶——分歧贡献 $b(f,x)=k-1$。
+Riemann--Hurwitz 把 $g_X$ 用 $g_Y$, 叶数 $n$ 与总分歧 $b$ 表达。证明手段是
+拉回典范除子并比较 $\deg$。
+
+\begin{definition}[重数、分歧、叶数]
+$f\in\Ocal(X,Y)$ 非常值。重数 $\nu(f,x)$：$x$ 附近 $f$ 的局部表示 $w=z^{\nu(f,x)}$。
+分歧阶 $b(f,x):=\nu(f,x)-1$。$b:=\sum_x b(f,x)$（紧 $X$ 时有限）。
+叶数 $n:=\sum_{x\in f^{-1}(y)}\nu(f,x)$（与 $y$ 无关）。
+\end{definition}
+
+\begin{theorem}[典范除子的阶]\label{thm:deg-K}
+$X$ 紧亏格 $g$，$\omega\in\Mscr^1(X)\setminus\{0\}$，则 $\deg(\omega)=2g-2$。
+\end{theorem}
+
+\begin{proof}
+$K=(\omega)$。$\Omega\cong\Ocal_K$（取 $\omega_1\mapsto\omega_1/\omega$）。R-R 应用于 $\Ocal_K$：
+\[\dim H^0(X,\Ocal_K)-\dim H^1(X,\Ocal_K)=1-g+\deg K.\]
+而 $H^0(X,\Ocal_K)=H^0(X,\Omega)$，$H^1(X,\Ocal_K)=H^1(X,\Omega)$。
+由 Serre 对偶（第八章）$\dim H^0(X,\Omega)=\dim H^1(X,\Ocal)=g$ 与
+$\dim H^1(X,\Omega)=\dim H^0(X,\Ocal)=1$，故 $\text{LHS}=g-1$，给出 $\deg K=2g-2$。
+\end{proof}
+
+\begin{remark}[本章是否假设 Serre 对偶？]
+\autoref{thm:deg-K} 引用 Serre 对偶（$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$）。
+逻辑上 Serre 对偶将在第八章证明，本章只是\emph{使用}其结论。
+若希望避免循环，可暂用「$\Omega(X)$ 的维数即亏格」作公理（这个事实可不依赖 Serre 直接证明），
+然后由此推 $\deg K=2g-2$。
+\end{remark}
+
+\begin{corollary}[环面亏格]
+$\C/\Gamma$ 亏格为 $1$。
+\end{corollary}
+
+\begin{proof}
+$dz$ 在 $\C/\Gamma$ 上诱导无零点 $\omega\in\Omega$，$0=\deg(\omega)=2g-2\Rightarrow g=1$。
+\end{proof}
+
+\begin{theorem}[Riemann--Hurwitz]\label{thm:RH}
+$f\colon X\to Y$ 紧 Riemann 面间非常值全纯映射，叶数 $n$，总分歧 $b$，亏格 $g, g'$。
+\[g=\frac b2+n(g'-1)+1.\]
+\end{theorem}
+
+\begin{proof}
+$\omega\in\Mscr^1(Y)\setminus\{0\}$，$\deg(\omega)=2g'-2$。$f^*\omega\in\Mscr^1(X)\setminus\{0\}$，
+$\deg(f^*\omega)=2g-2$。
+
+局部计算：$x\in X$，$y=f(x)$。坐标 $z, w$，$w=z^{\nu}$，$\nu=\nu(f,x)$。$\omega=\psi(w)dw$，
+\[f^*\omega=\psi(z^\nu)\cdot\nu z^{\nu-1}\,dz,\quad\ord_x f^*\omega=(\nu-1)+\nu\cdot\ord_y\omega=b(f,x)+\nu\cdot\ord_y\omega.\]
+对 $X$ 求和：
+\begin{align*}
+2g-2=\deg(f^*\omega)&=\sum_x\ord_x f^*\omega=\sum_y\sum_{x\in f^{-1}(y)}\bigl(b(f,x)+\nu(f,x)\ord_y\omega\bigr)\\
+&=b+n\sum_y\ord_y\omega=b+n(2g'-2).\qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[$b$ 是偶数]
+\autoref{thm:RH} 把 $b/2$ 写进 $g$ 的整数公式，故 $b$ 必偶。
+\end{remark}
+
+\begin{example}[$Y=\PP^1$]
+$g'=0$ 给 $g=b/2-n+1$。$n=2$ 时 $g=b/2-1$，称 $X$ 为\emph{超椭圆}。
+$b=2g+2$，恰好对应 $X\to\PP^1$ 的 $2g+2$ 个分歧点（Weierstrass 点的几何样貌）。
+\end{example}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 除子是「阶谱」：每点指定零点/极点阶预算。$\Ocal_D$ 是按这一预算选拔出来的亚纯函数层。
+\item 单点除子加 $1\Leftrightarrow$ 摩天大楼层短正合列 \autoref{thm:OD-ses}：差额恰好一维。
+\item 长正合列把上同调差「分解」到摩天大楼层那一维 $\C$ 上，给「Euler 数 $\dim H^0-\dim H^1-\deg$」一个不变量。
+\item 由 $D=0$ 起算，归纳传递得到 R-R 等式 \autoref{thm:RR}。
+\item 直接应用：$g=0$ 时 R-R 给出非常值亚纯函数（极点阶 $\le 1$） $\Rightarrow$ $X\cong\PP^1$。
+\item 进一步：$\deg K=2g-2$ + 拉回典范除子的局部公式 $\Rightarrow$ Riemann--Hurwitz。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+R-R 的归纳证明把整个紧 R-面理论压在一个非常小的代数事实上：
+$\dim H^0-\dim H^1$ 是 Euler 示性数，对短正合列具有交替和不变性。摩天大楼层使得
+「加一个极点 $\Rightarrow$ Euler 数加一」具体可见。这一段没有任何分析（除有限性定理在背后），
+全是同调代数。由此推 $\PP^1$ 分类与 R-H 公式都是几行带入。
+
+\end{document}

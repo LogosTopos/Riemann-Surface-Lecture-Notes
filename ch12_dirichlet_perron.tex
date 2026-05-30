@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\scrH}{\mathscr{H}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\SH}{\operatorname{SH}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第十二章\quad Dirichlet 问题与 Perron 方法}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章服务于第十三章\emph{单值化定理}。要把单连通 R-面双全纯到 $\Delta$、$\C$、$\PP^1$，
+关键一步是\emph{在 R-面上构造调和函数}（实部对应一个全纯函数）。Dirichlet 问题
+就是「指定边界值的调和函数构造问题」，是单值化的 PDE 工具箱。
+
+紧 R-面上 Dirichlet 问题没什么意义（无边界）；非紧 R-面上才是核心问题。
+本章聚焦三件事：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textbf{圆盘上有解}（Poisson 公式）——最基础的局部情形。
+\item \textbf{次调和函数} $\SH(Y)$ + \textbf{Perron 引理}：取所有「下面合规」函数的上确界，
+  得到一个调和函数候选 $u_f^*$。
+\item \textbf{正则点}（barrier 存在）保证 $u_f^*\to f$ 在边界上。
+\end{enumerate}
+
+读者建议：本章看似流程简单（取 sup + 调和），但有两个隐藏关键点要抓：
+\begin{itemize}[leftmargin=*]
+\item \emph{为什么 sup 是调和的}：Harnack 单调收敛。这是 Perron 引理的实质。
+\item \emph{为什么 sup 在边界达到 $f$}：barrier $\beta$ 起到「拽住」作用。
+  没有 barrier 时（如 $\Delta^*$ 的 $0$ 点）边界值就达不到。
+\end{itemize}
+
+本章不证可数拓扑（Radó 定理），它是单值化的拓扑预备，非证明的核心。
+\end{remark}
+
+\section{圆盘上的 Dirichlet 问题：Poisson 公式}
+
+\paragraph{动机.}
+$\Delta_R=\{|z|<R\}\subset\C$ 上指定 $\partial\Delta_R$ 上连续函数 $f$，
+求 $u\in C(\overline{\Delta_R})\cap\scrH(\Delta_R)$ 使 $u|_{\partial\Delta_R}=f$。
+Poisson 给的核 $\frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}$ 是「调和测度」的密度——
+$|z|\to R e^{i\theta_0}$ 时核集中在 $\theta_0$，故积分恢复 $f(\theta_0)$。
+这是局部 Dirichlet 问题的「标准答案」，整章都从此出发。
+
+\begin{theorem}[Poisson 公式]\label{thm:poisson}
+$f\in C(\partial\Delta_R,\R)$。
+\[u(z):=\frac{1}{2\pi}\int_0^{2\pi}\frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}f(Re^{i\theta})\,d\theta\]
+是 $\Delta_R$ 上 $f$-边值的 Dirichlet 问题的解。
+\end{theorem}
+
+\begin{proof}[证明思路]
+$P(z,\theta):=\frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}$。
+$P=\Re\frac{Re^{i\theta}+z}{Re^{i\theta}-z}$ 是全纯函数实部，故 $z\mapsto u(z)$ 调和。
+边界连续：$\frac{1}{2\pi}\int P d\theta=1$；$z\to Re^{i\theta_0}$ 时 $P$ 集中在 $\theta_0$
+（标准估计：$\theta\notin(\theta_0-\delta,\theta_0+\delta)$ 时 $P\to 0$ 一致）。
+\end{proof}
+
+\begin{corollary}[局部一致收敛保持调和]
+$\{u_n\}\subset\scrH(\Delta_R)$ 内闭一致收敛 $\to u\Rightarrow u\in\scrH(\Delta_R)$。
+\end{corollary}
+
+\begin{proof}
+内闭一致收敛 $\Rightarrow u$ 连续。Poisson：$u_n(z)=\frac{1}{2\pi}\int P u_n d\theta$，
+取极限两边 $\Rightarrow u(z)=\frac{1}{2\pi}\int Pu d\theta$，是调和函数。
+\end{proof}
+
+\begin{corollary}[Harnack]\label{cor:harnack}
+$\{u_n\}\subset\scrH(\Delta_R)$ 单增 $\le C$$\Rightarrow$ $u_n$ 内闭一致收敛 $\to u\in\scrH(\Delta_R)$。
+\end{corollary}
+
+\begin{proof}
+单增 + 上界 $\Rightarrow$ $u_n\to u$ 逐点。Harnack 不等式 $\frac{R-|z|}{R+|z|}u_n(0)\le u_n(z)\le\frac{R+|z|}{R-|z|}u_n(0)$
+（紧子集上）给一致 Cauchy。
+\end{proof}
+
+\section{最大值原理与 $P_Du$}
+
+\begin{proposition}[调和函数的最大值原理]\label{prop:max-harm}
+$X$ 连通 R-面，$u\in\scrH(X)$ 不恒常 $\Rightarrow u$ 不在 $X$ 内取最大值。
+\end{proposition}
+
+\begin{proof}
+反证 $u(x_0)=\max u$。$S:=\{x\colon u(x)=u(x_0)\}$ 闭（连续性）。$S$ 开：$a\in S$ 取
+单连通邻域 $G\ni a$，$\exists f\in\Ocal(G)$，$\Re f=u$（用 $du\in\scrH^1(G)$ 实
+$=\Re\omega$ 加积分；$G$ 单连通故路径无关），故 $|e^f|=e^u$ 在 $G$ 内取最大模 $\Rightarrow$
+$e^f$ 常数 $\Rightarrow u|_G\equiv u(x_0)\Rightarrow G\subset S$。
+$S$ 既开又闭非空 $\Rightarrow S=X$。
+\end{proof}
+
+\begin{corollary}[$Y\Subset X$ 的 Dirichlet 唯一性]
+$Y\Subset X$，$f\in C(\partial Y,\R)$。Dirichlet 问题至多一解。
+\end{corollary}
+
+\begin{proof}
+两解差 $u_1-u_2$ 调和，$\partial Y$ 上 $0$，$\overline Y$ 紧，最大/最小值在 $\partial Y$
+（\autoref{prop:max-harm}）$\Rightarrow u_1=u_2$。
+\end{proof}
+
+\begin{definition}[$\Reg Y$, $P_Du$]\label{def:PDu}
+$X$ R-面，$Y\subset X$ 开。
+\[\Reg Y:=\{D\Subset Y\text{ 开}\colon D\text{ 上 Dirichlet 问题可解}\}.\]
+坐标圆盘 $\in\Reg Y$（\autoref{thm:poisson}）。
+$u\in C(Y,\R)$ 时
+\[P_Du(x):=\begin{cases}u(x),&x\in Y\setminus D,\\
+\text{以 }u|_{\partial D}\text{ 为边值的 Dirichlet 解},&x\in D.\end{cases}\]
+则 $u\in\scrH(Y)\Leftrightarrow P_Du=u, \forall D\in\Reg Y$。
+\end{definition}
+
+\section{次调和函数与 Perron 引理}
+
+\paragraph{动机.}
+要从局部 Dirichlet（圆盘上）走到全局 $Y$ 上的解，思路：枚举所有「下方合规」的
+次调和函数 $u$（$P_Du\ge u$，即比自己的「调和化」小），取上确界。这个上确界的
+关键性质是 \emph{调和}（Perron 引理）。直观：取 sup 后再做 $P_D$ 不会变大，故
+$P_D u^*=u^*$。证明用 Harnack 单调收敛 + 极大值原理。
+
+\begin{definition}[次调和函数]
+$Y\subset X$ 开。$u\in C(Y,\R)$ \emph{次调和}（$u\in\SH(Y)$）：$P_Du\ge u, \forall D\in\Reg Y$。
+\emph{局部次调和}（$u\in\SH(Y,\mathrm{loc})$）：每点有邻域 $u$ 在该邻域上次调和。
+\end{definition}
+
+\begin{proposition}[次调和最大值原理]\label{prop:sh-max}
+$u\in\SH(Y,\mathrm{loc})$，$x_0\in Y$，$u(x_0)=\max_Y u\Rightarrow u\equiv u(x_0)$。
+\end{proposition}
+
+\begin{proof}
+$S:=\{u=u(x_0)\}\subset Y$ 闭。设 $S\ne Y$，$a\in Y\cap\partial S$。$D\in\Reg Y$ 取 $a\in D$，
+$\overline D\subset Y$，$\partial D$ 上某 $x$ 满足 $u(x)<u(x_0)$（$\partial S$ 切到 $D$）。
+$v:=P_Du\in\scrH(D)\cap C(\overline D)$，$v|_{\partial D}=u|_{\partial D}\le u(x_0)$。
+$v(a)\ge u(a)=u(x_0)$（次调和 $u\le P_Du=v$）。调和最大值原理 $\Rightarrow v\equiv u(x_0)$ 于 $D$。
+但 $v|_{\partial D}=u|_{\partial D}$ 不恒为 $u(x_0)$（$x$ 处 $<u(x_0)$），矛盾。
+\end{proof}
+
+\begin{corollary}
+$\SH(Y)=\SH(Y,\mathrm{loc})$。
+\end{corollary}
+
+\begin{proof}
+$\subset$ 显然。$\supset$：$u\in\SH(Y,\mathrm{loc})$，$D\in\Reg Y$，$v:=u-P_Du$，
+$v\in\SH(D,\mathrm{loc})$ 且 $v|_{\partial D}=0$。若 $v$ 在 $D$ 内取正值，由
+\autoref{prop:sh-max} 应到 $\partial D$ 取得，矛盾。故 $v\le 0$，即 $u\le P_Du$。
+\end{proof}
+
+\begin{proposition}[$\SH$ 的代数运算]\label{prop:sh-ops}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $u,v\in\SH(Y)$，$\lambda,\mu\ge 0\Rightarrow\lambda u+\mu v\in\SH(Y)$。
+\item $u,v\in\SH(Y)\Rightarrow\max\{u,v\}\in\SH(Y)$。
+\item $u\in\SH(Y)$，$D\in\Reg Y\Rightarrow P_Du\in\SH(Y)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)(2) 由 $P_D$ 线性、保序直接。
+(3) 设 $D'\in\Reg Y$，证 $P_{D'}P_Du\ge P_Du$。
+$Y\setminus D'$ 上 $P_{D'}P_Du=P_Du$ 成立。
+$Y\setminus D$ 上 $P_Du=u\le P_{D'}u\le P_{D'}P_Du$（$P_{D'}$ 保序，$u\le P_Du$）。
+$D\cap D'$ 上 $P_Du-P_{D'}P_Du$ 调和，$\partial(D\cap D')$ 上由前两条 $\le 0$，
+故 $D\cap D'$ 内 $\le 0$。即 $P_Du\le P_{D'}P_Du$ 处处成立。
+\end{proof}
+
+\begin{lemma}[Perron]\label{lem:perron}
+$\mathcal F\subset\SH(Y)$ 非空，满足
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $u,v\in\mathcal F\Rightarrow\max\{u,v\}\in\mathcal F$；
+\item $u\in\mathcal F$, $D\in\Reg Y\Rightarrow P_Du\in\mathcal F$；
+\item $\exists C\in\R$, $u\le C, \forall u\in\mathcal F$。
+\end{enumerate}
+则 $u^*(x):=\sup_{u\in\mathcal F}u(x)\in\scrH(Y)$。
+\end{lemma}
+
+\begin{proof}
+$a\in Y$，$D\in\Reg Y$ 圆盘邻域 $a\in D$。证 $u^*\in\scrH(D)$。
+
+\textbf{第 1 步：在 $a$ 处用单调列逼近.} 取 $\{u_n\}\subset\mathcal F$，$u_n(a)\to u^*(a)$。
+用 $\max\{u_1,\dots,u_n\}$ 替换给 $u_1\le u_2\le\dots\le C$，由 (1)。
+$v_n:=P_Du_n\in\mathcal F$（条件 (2)），$v_n\ge u_n$ 单增 $\le C$。
+\autoref{cor:harnack} 给 $v_n\to v\in\scrH(D)$ 内闭一致。
+$v(a)\ge u_n(a)\Rightarrow v(a)\ge u^*(a)$。$v_n\le u^*\Rightarrow v\le u^*$。故 $v(a)=u^*(a)$。
+
+\textbf{第 2 步：$v\equiv u^*$ 于 $D$.}
+$x\in D$，$\{w_n\}\subset\mathcal F$，$w_n(x)\to u^*(x)$。用 $\max\{w_1,\dots,w_{n-1},v_n\}$
+替换 $w_n$ 给 $w_n$ 单增 $\ge v_n$ $\le C$。$P_Dw_n\to w\in\scrH(D)$，$v\le w\le u^*$，$w(x)=u^*(x)$。
+
+$v(a)=u^*(a)\ge w(a)\ge v(a)\Rightarrow v(a)=w(a)$。$w-v\ge 0$ 调和于 $D$ 在内点 $a$
+取最小值 $0$，$\Rightarrow$ $w\equiv v$（极小值原理）。故 $u^*(x)=w(x)=v(x)$。
+\end{proof}
+
+\section{Perron 族与候选解 $u_f^*$}
+
+\begin{definition}[Perron 族]\label{def:perron-family}
+$Y\subset X$ 开，$f\in C(\partial Y,\R)$ 有界。$K:=\sup_{\partial Y}f<\infty$。
+\[\mathcal P_f:=\{u\in C(\overline Y)\cap\SH(Y)\colon u\le K,\ u|_{\partial Y}\le f\}.\]
+$u\equiv -\|f\|_\infty\in\mathcal P_f\Rightarrow$ 非空。
+\autoref{prop:sh-ops} 给 $\mathcal P_f$ 满足 \autoref{lem:perron} 三条件
+$\Rightarrow$
+\[u_f^*(x):=\sup_{u\in\mathcal P_f}u(x)\in\scrH(Y).\]
+\end{definition}
+
+\begin{remark}[剩下的关键问题]
+$u_f^*$ 已经调和。要证它\emph{是} Dirichlet 解，还需 $u_f^*(y)\to f(x_0)$ 当 $y\to x_0\in\partial Y$。
+此事一般不自动——例如 $\Delta^*$ 上以 $f|_{\{|z|=1\}}=0$、$f(0)=1$ 给的边值，没有解。
+正则点 / barrier 概念正是判定「这件事能成立」的工具。
+\end{remark}
+
+\section{正则点、Barrier 与 Perron 定理}
+
+\paragraph{动机.}
+$x_0\in\partial Y$ 处要让 $u_f^*\to f(x_0)$，关键是构造一个\emph{在 $x_0$ 顶起来}的次调和
+函数 $\nu\in\mathcal P_f$ 使 $\nu(x_0)\approx f(x_0)$。这就需要一个「障碍」——在 $x_0$
+为零、其它处严格负、次调和——把 $\nu$ 锚定在 $x_0$ 处的值。
+
+\begin{definition}[正则点；barrier]\label{def:regular}
+$x\in\partial Y$ \emph{正则点}：$\exists$ 邻域 $U\ni x$ 与 $\beta\in\SH(Y\cap U)\cap C(\overline Y\cap U,\R)$，
+$\beta(x)=0$，$\beta(y)<0,\forall y\in\overline Y\cap(U\setminus\{x\})$。$\beta$ 称\emph{障碍}。
+\end{definition}
+
+\begin{example}[$\Delta^*$ 的 $0$ 不正则]
+$\beta<0$ 局部障碍 $\Rightarrow$ $0$ 是 $\beta$ 的可去奇点（次调和 + 有界）$\Rightarrow$
+延拓 $\tilde\beta\in\SH(\Delta)$，$\tilde\beta(0)=0=\max\Rightarrow\tilde\beta\equiv 0$（最大值原理），
+矛盾于 $\beta(y)<0$。
+\end{example}
+
+\begin{example}[$Y\subsetneq\C$ 单连通边界点正则]\label{ex:simply-conn-regular}
+$a\in\partial Y$，可设 $a=0$。$\beta(z):=\Re(1/\log z)$ 于 $\overline Y\cap\Delta$。
+$\beta=\frac{\log|z|}{|\log z|^2}\le 0$，仅在 $\log z\to\infty$ 即 $z\to 0$ 处为 $0$；
+$|\beta|\to 0$ 当 $z\to 0$（$|\beta|\le 1/(-\log|z|)$）。$\beta$ 调和（实部）故次调和。
+\end{example}
+
+\begin{lemma}[障碍 $\Rightarrow$ 次调和「锚函数」]\label{lem:csh}
+$x\in\partial Y$ 正则点，$V\ni x$ 邻域，$m\le c$。
+$\exists\,v\in C(\overline Y,\R)\cap\SH(Y)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $v(x)=c$；
+\item $v|_{\overline Y\cap V}\le c$；
+\item $v|_{\overline Y\setminus V}=m$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+不妨 $c=0$。$U\ni x$ + 障碍 $\beta$。可设 $V\Subset U$。
+$\sup\{\beta(y)\colon y\in\overline Y\cap\partial V\}=:-\eta<0$。
+取 $k$ 大使 $k\beta|_{\overline Y\cap\partial V}<m$（即 $k(-\eta)<m\Rightarrow k>-m/\eta$）。
+\[v:=\begin{cases}\max\{m,k\beta\},&\overline Y\cap V,\\ m,&\overline Y\setminus V.\end{cases}\]
+$\overline Y\cap\partial V$ 上 $k\beta\le-k\eta<m\Rightarrow\max=m$，故两定义在 $\partial V$ 一致。
+$v$ 在 $\overline Y\cap V$ 与 $\overline Y\setminus V$ 各处次调和；过渡处 $v=m$ 局部常数也次调和；
+故 $v\in\SH(Y,\mathrm{loc})=\SH(Y)$。$v(x)=\max\{m,0\}=0=c$，(2)(3) 由构造。
+\end{proof}
+
+\begin{theorem}[Perron]\label{thm:perron}
+$Y\subset X$ 开，$\partial Y$ 全部正则。$f\in C(\partial Y,\R)$ 有界 $\Rightarrow$
+$u_f^*\in C(\overline Y)\cap\scrH(Y)$ 是 Dirichlet 解。
+\end{theorem}
+
+\begin{proof}
+\autoref{def:perron-family} 已给 $u_f^*\in\scrH(Y)$。证 $u_f^*(y)\to f(x)$, $y\to x\in\partial Y$。
+
+$\varepsilon>0$。$x\in\partial Y$ 正则。连续性 $\Rightarrow\exists$ 邻域 $V\ni x$,
+\[|f(y)-f(x)|<\varepsilon,\quad\forall y\in\partial Y\cap V.\]
+设 $k\le f\le K$ 于 $\partial Y$。
+
+\textbf{下界 $\liminf u_f^*\ge f(x)-\varepsilon$.}
+\autoref{lem:csh}（取 $c=f(x)-\varepsilon$, $m=k-\varepsilon$）给 $\nu\in\SH(Y)\cap C(\overline Y)$:
+\[\nu(x)=f(x)-\varepsilon,\ \nu|_{\overline Y\cap V}\le f(x)-\varepsilon,\ \nu|_{\overline Y\setminus V}=k-\varepsilon.\]
+$\partial Y\cap V$ 上 $\nu\le f(x)-\varepsilon\le f$（由 $|f-f(x)|<\varepsilon$）；
+$\partial Y\setminus V$ 上 $\nu=k-\varepsilon\le f$。故 $\nu|_{\partial Y}\le f$，$\nu\le K$，
+$\nu\in\mathcal P_f\Rightarrow\nu\le u_f^*$。$y\to x$ 给
+$\liminf u_f^*(y)\ge\nu(x)=f(x)-\varepsilon$。
+
+\textbf{上界 $\limsup u_f^*\le f(x)+\varepsilon$.}
+\autoref{lem:csh}（$c=-f(x)$, $m=-K$, 障碍换符号）给 $\omega\in\SH(Y)\cap C(\overline Y)$:
+\[\omega(x)=-f(x),\ \omega|_{\overline Y\cap V}\le-f(x),\ \omega|_{\overline Y\setminus V}=-K.\]
+任 $\mu\in\mathcal P_f$。$y\in\partial Y\cap V$ 上 $\mu(y)\le f(y)<f(x)+\varepsilon\le-\omega(y)+\varepsilon$，
+即 $(\mu+\omega)(y)<\varepsilon$。$y\in\overline Y\cap\partial V$ 上 $\mu\le K$,
+$\omega\le-K$（因 $\omega|_{\overline Y\setminus V}=-K$ 且连续），$\mu+\omega\le 0\le\varepsilon$。
+$\mu+\omega\in\SH(Y\cap V)$，$\partial(Y\cap V)$ 上 $\le\varepsilon$，最大值原理给
+$\mu+\omega\le\varepsilon$ 于 $Y\cap V$。
+
+$\sup_{\mu}(\mu+\omega)=u_f^*+\omega$，故 $u_f^*+\omega\le\varepsilon$ 于 $Y\cap V$。
+$y\to x$ 时 $\omega(y)\to-f(x)$（连续）$\Rightarrow\limsup u_f^*\le f(x)+\varepsilon$。
+
+$\varepsilon$ 任意 $\Rightarrow u_f^*(y)\to f(x)$。
+\end{proof}
+
+\begin{corollary}[$C^1$ 边界 $\Rightarrow$ 全部正则]
+$Y\subset X$ 开，$\partial Y$ $C^1$ 光滑 $\Rightarrow\partial Y$ 全部正则。
+特别地，$Y\Subset X$ 边界 $C^1$ $\Rightarrow$ Dirichlet 问题对任何 $f\in C(\partial Y,\R)$ 可解。
+\end{corollary}
+
+\begin{proof}
+$x\in\partial Y$ 处局部坐标使 $Y$ 局部 = 半平面。半平面 $\partial Y$ 边界点等价于 $\C$ 中
+单连通区域的边界点，由 \autoref{ex:simply-conn-regular} 正则。
+\end{proof}
+
+\section{应用：调和函数的 Riemann 表示}
+
+\begin{lemma}[$\scrH(G;\R)=\Re\Ocal(G)$ 于单连通]\label{lem:harm-real-part}
+$X$ R-面，$G\subset X$ 单连通区域。$u\in\scrH(G;\R)\Rightarrow\exists f\in\Ocal(G)$, $u=\Re f$。
+\end{lemma}
+
+\begin{proof}
+$\sigma:=du\in\scrH^1(G)$（实调和 1-形式）。\autoref{thm:real-harm-Re}（第九章）：
+$\exists\omega\in\Omega(G)$, $\sigma=\Re\omega$。$G$ 单连通 $\Rightarrow$ $f(x):=\int_a^x\omega\in\Ocal(G)$
+路径无关；$df=\omega\Rightarrow d\Re f=\Re\omega=\sigma=du$ $\Rightarrow$ $u=\Re f+$ 常数。
+\end{proof}
+
+\begin{remark}[与单值化的连接]
+\autoref{lem:harm-real-part} 是单值化定理的关键工具：在单连通 R-面 $X$ 上构造一个
+\emph{非平凡}调和函数 $u$（用 Dirichlet/Perron 在某 $Y\Subset X$ 上解），$X\setminus Y$ 上
+延拓为「Green 函数」式样，全局得到 $u\in\scrH(X)$ 不恒常。再由本引理给 $f\in\Ocal(X)$，
+$u=\Re f$；$f$ 充当单值化的「全纯坐标」。详见第十三章。
+\end{remark}
+
+\section{Riemann 的 Dirichlet 原理（历史回顾）}
+
+\begin{remark}
+$Y\Subset X$ 边界分段光滑情形，Riemann 给的最初论证是\emph{Dirichlet 原理}：
+\[\mathcal F:=\{u\colon u|_{\partial Y}=f,\ u\in\text{分片}\,C^2\},\]
+\[D(u):=\int_Y du\wedge*du,\quad u_0:=\arg\min_{\mathcal F}D(\cdot).\]
+变分 $D(u_0+tw)=D(u_0)+2tD(u_0,w)+t^2D(w)$，$\partial_t|_0=0$ 给
+$\int_Y w\Delta u_0=0,\forall w\Rightarrow\Delta u_0=0$。
+
+Weierstrass 严厉批评：变分问题最小值不一定可达。1900 年 Hilbert 用「直接方法」
+（取极小化序列 + Sobolev 空间紧性）救活了 Dirichlet 原理。本章 Perron 方法
+绕过这一困难，直接构造解。两条路在现代都通行。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item Poisson 公式（\autoref{thm:poisson}）：圆盘 Dirichlet 问题有解 $\Rightarrow$
+  坐标圆盘 $\in\Reg Y$。
+\item 最大值原理（\autoref{prop:max-harm}, \autoref{prop:sh-max}）+ Harnack 单调收敛
+  （\autoref{cor:harnack}）：调和与次调和的「保形」工具。
+\item Perron 引理（\autoref{lem:perron}）：满足三条件的次调和族的 sup 是调和的。
+\item Perron 族 $\mathcal P_f$（\autoref{def:perron-family}）：$u_f^*=\sup\mathcal P_f\in\scrH(Y)$。
+\item 正则点 / barrier（\autoref{def:regular}）：$\partial Y$ 上的「锚」，
+  保证 $u_f^*$ 在边界达到 $f$（\autoref{thm:perron}）。
+\item $C^1$ 边界 $\Rightarrow$ 全部正则；单连通区域边界点正则
+  （\autoref{ex:simply-conn-regular}）。
+\item 单连通 $\Rightarrow$ 调和 = $\Re$ 全纯（\autoref{lem:harm-real-part}）：单值化定理的接口。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+Dirichlet 问题的关键困难是\emph{解的存在性}（唯一性平凡）。Perron 方法的优雅在于：
+不直接构造解，而是在「下方候选」族中取上确界，让 sup 自动调和（Perron 引理）。
+代价：
+\begin{itemize}[leftmargin=*]
+\item Perron 引理本身是 Harnack + 极大值原理的组合，技术不深；
+\item barrier 把「边界几何」与「解析存在」绑定——边界足够「干净」时（$C^1$、单连通切片），
+  自动有 barrier，自动可解；
+\item Dirichlet 原理（变分法）需要 Sobolev 紧性才严格化，对初学不友好。
+\end{itemize}
+故 Perron 方法是\emph{最少分析准备}的 Dirichlet 解决方案，是单值化定理的标准入口。
+
+\end{document}

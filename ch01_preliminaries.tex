@@ -1,0 +1,320 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\scrF}{\mathscr{F}}
+\newcommand{\scrG}{\mathscr{G}}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\operatorname{id}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第一章\quad 前置陈述\\\large Riemann 面、微积分、层（仅陈述）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章只列原讲义「准备知识」到「层」之间的定义、命题与定理\emph{陈述}，
+不复述证明。这一段内容相对简单，但定义记号偏古典；列在这里是为了让后续
+关于上同调群、长正合列与有限性定理的整理章节有一份明确的引用清单。
+\end{remark}
+
+\section{Riemann 面}
+
+\begin{definition}[坐标、复图表、复结构、Riemann 面]
+设 $X$ 是 $2$ 维连通流形。$X$ 上一个\emph{坐标}是同胚
+$\varphi\colon U\subset X\to V\subset\C$。两个坐标
+$\varphi_i\colon U_i\to V_i$（$i=1,2$）\emph{全纯相容}指
+$\varphi_2\circ\varphi_1^{-1}\colon\varphi_1(U_1\cap U_2)\to\varphi_2(U_1\cap U_2)$
+双全纯。$X$ 上一个\emph{复图表}指一族两两全纯相容的坐标
+$\scrU=\{\varphi_j\colon U_j\to V_j\}_{j\in J}$，且
+$X=\bigcup_j U_j$。两个复图表 $\scrU\sim\scrU'$ 等价于其中任意两个坐标
+全纯相容。等价类 $\Sigma=[\scrU]$ 称为 $X$ 上的\emph{复结构}。
+$(X,\Sigma)$ 称为一个\emph{Riemann 面}。
+\end{definition}
+
+\begin{example}\label{ex:basic-rs}
+基本例子：(i) $\C$ 中区域；(ii) Riemann 球面 $\PP^1$，坐标
+$U_1=\C$、$U_2=\C^*\cup\{\infty\}$，转换 $z\mapsto 1/z$；
+(iii) 环面 $\C/\Gamma$，$\Gamma=\Z\omega_1+\Z\omega_2$。
+\end{example}
+
+\begin{theorem}[Gauss; Korn--Lichtenstein]
+任何可定向光滑曲面均存在复结构使其成为 Riemann 面。
+\end{theorem}
+
+\section{Riemann 面上的全纯与亚纯函数}
+
+\begin{definition}
+$X$ 是 Riemann 面。$f\colon X\to\C$ \emph{全纯}指对每个坐标
+$\varphi\colon U\to V$，$f\circ\varphi^{-1}\colon V\to\C$ 全纯。
+全纯函数全体记 $\Ocal(X)$。
+\end{definition}
+
+\begin{theorem}[Riemann 可去奇点]
+$U\subset X$ 开，$a\in U$。若 $f\in\Ocal(U\setminus\{a\})\cap L^\infty(U)$，
+则存在唯一 $\widetilde f\in\Ocal(U)$ 使 $\widetilde f|_{U\setminus\{a\}}=f$。
+\end{theorem}
+
+\begin{definition}[全纯/双全纯映射]
+$X,Y$ 为 Riemann 面，$f\in C(X,Y)$ \emph{全纯}指
+对所有局部坐标 $\varphi_1\colon U_1\to V_1, \varphi_2\colon U_2\to V_2$
+满足 $f(U_1)\subset U_2$，$\varphi_2\circ f\circ\varphi_1^{-1}$ 全纯。
+全纯映射全体记 $\Ocal(X,Y)$。$f$ 同胚且 $f, f^{-1}$ 都全纯则称\emph{双全纯}。
+\end{definition}
+
+\begin{proposition}[恒等原理]
+$f_1,f_2\in\Ocal(X,Y)$。若 $A:=\{x\colon f_1(x)=f_2(x)\}$ 有聚点，则 $f_1\equiv f_2$。
+\end{proposition}
+
+\begin{definition}[亚纯函数]
+$X$ 上的\emph{亚纯函数}指 $f\in\Ocal(X')$，其中 $X'\subset X$ 开，
+满足：(i) $X\setminus X'$ 离散；(ii) 任何 $p\in X\setminus X'$ 是 $f$ 的极点。
+亚纯函数全体记 $\Mscr(X)$。
+\end{definition}
+
+\begin{theorem}\label{thm:mero-to-P1}
+$f\in\Mscr(X)$ 在极点处补值 $\infty$ 后属于 $\Ocal(X,\PP^1)$；反之，
+$f\in\Ocal(X,\PP^1)$ 要么 $\equiv\infty$，要么属于 $\Mscr(X)$。
+\end{theorem}
+
+\begin{theorem}[全纯映射的局部行为]
+$f\in\Ocal(X,Y)$ 非常值，$a\in X$，$b=f(a)$。
+存在 $k\in\Z^+$ 与坐标 $\varphi, \psi$，$\varphi(a)=\psi(b)=0$，使
+$\psi\circ f\circ\varphi^{-1}(z)=z^k$。$k$ 称 $f$ 在 $a$ 处的\emph{重数}。
+\end{theorem}
+
+\begin{corollary}\label{cor:open-max}
+全纯非常值映射开映射；$f\in\Ocal(X,Y)$ 单 $\Rightarrow$ $f\colon X\to f(X)$ 双全纯；
+非常值 $f\in\Ocal(X)$ 不能在内部取最大模。
+\end{corollary}
+
+\begin{theorem}\label{thm:compact-image}
+$X$ 紧 Riemann 面，$f\in\Ocal(X,Y)$ 非常值，则 $f$ 满且 $Y$ 紧。
+\end{theorem}
+
+\begin{corollary}
+$X$ 紧 Riemann 面 $\Rightarrow$ $\Ocal(X)=\C$（全局全纯函数为常数）；
+$\Mscr(\PP^1)$ 中非常值元为有理函数；Liouville 定理；代数学基本定理。
+\end{corollary}
+
+\begin{definition}[双周期函数]
+$\Gamma=\Z\omega_1+\Z\omega_2\subset\C$ 是格。$f\in\Mscr(\C)$ \emph{$\Gamma$-双周期}指
+$f(z+\omega)=f(z), \forall\omega\in\Gamma$。等价地，$f$ 因子化为
+$F\in\Mscr(\C/\Gamma)$，$f=F\circ\pi$。
+\end{definition}
+
+\begin{theorem}\label{thm:doubly-periodic}
+$f\in\Ocal(\C)$ 双周期 $\Rightarrow$ $f$ 常数；$f\in\Mscr(\C)$ 双周期非常值 $\Rightarrow$
+$f(\C)=\PP^1$。
+\end{theorem}
+
+\begin{example}[Weierstrass $\wp$]
+$\wp(z):=\dfrac{1}{z^2}+\sum_{\omega\in\Gamma\setminus\{0\}}\!\!\!
+\Bigl[\dfrac{1}{(z-\omega)^2}-\dfrac{1}{\omega^2}\Bigr]$
+为 $\Gamma$-双周期亚纯函数。$[z]\mapsto[1:\wp(z):\wp'(z)]$ 给出
+$\C/\Gamma\hookrightarrow\PP^2$ 的全纯嵌入。
+\end{example}
+
+\section{Riemann 面上的微积分}
+
+\begin{definition}[Wirtinger 算子与微分形式]
+$U\subset\C$ 开，$z=x+iy$。
+\[\partial_z=\tfrac12(\partial_x-i\partial_y),\quad
+\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y).\]
+$f\in\Ocal(U)\iff\partial_{\bar z}f=0$。$U$ 上 $1$-形式可表为
+$\varphi\,dz+\psi\,d\bar z$。
+
+$X$ 上\emph{光滑函数} $\Ecal(X)$：$f\in\Ecal(X)$ 指对每坐标
+$z\colon U\to V$，存在 $\widetilde f\in\Ecal(V)$ 使 $f=\widetilde f\circ z$。
+
+$X$ 上\emph{光滑 $1$-形式} $\Ecal^1(X)$：相对复图表 $\scrU=\{(U,z_U)\}$
+给出 $f_U,g_U\in\Ecal(U)$ 使
+$f_U dz_U+g_U d\bar z_U=f_{U'}dz_{U'}+g_{U'}d\bar z_{U'}$ 在 $U\cap U'$ 上成立。
+若全部 $g_U\equiv 0$（resp.\ $f_U\equiv 0$），则称为\emph{$(1,0)$-形式}
+（resp.\ \emph{$(0,1)$-形式}），全体记 $\Ecal^{(1,0)}(X)$（resp.\ $\Ecal^{(0,1)}(X)$）。
+\end{definition}
+
+\begin{example}\label{ex:dprime}
+$f\in\Ecal(X)$ 时局部地
+\[df=\partial_z f\,dz+\partial_{\bar z}f\,d\bar z,\quad
+d'f=\partial_z f\,dz,\quad d''f=\partial_{\bar z}f\,d\bar z.\]
+$d=d'+d''$；$f\in\Ocal(X)\iff d''f=0$（Cauchy--Riemann）。$\Omega(X)$ 记
+$X$ 上\emph{全纯 $1$-形式}全体，局部表 $f\,dz, f\in\Ocal$。
+\end{example}
+
+\begin{definition}[留数]
+$a\in X$，$\omega\in\Omega(X\setminus\{a\})$。坐标 $(U,z)$，$z(a)=0$，
+$\omega=f(z)dz$。
+\[\Res_a\omega:=\frac{1}{2\pi i}\oint_{|z|=\varepsilon}f(z)\,dz=c_{-1},
+\quad f=\sum_n c_n z^n.\]
+\end{definition}
+
+\begin{lemma}
+$\Res_a\omega$ 与坐标选取无关。
+\end{lemma}
+
+\begin{definition}[亚纯 $1$-形式 / Abel 微分]
+$\omega$ 亚纯指 $\omega\in\Omega(X')$，$X\setminus X'$ 离散，
+$X\setminus X'$ 中点都是 $\omega$ 的极点。全体记 $\Mscr^1(X)$。
+\end{definition}
+
+\begin{definition}[$2$-形式与外微分]
+$\Ecal^2(X)$ 局部 $f(z)\,dz\wedge d\bar z$。
+$d\colon\Ecal^1\to\Ecal^2$，$fdz+gd\bar z\mapsto df\wedge dz+dg\wedge d\bar z$；
+$d', d''$ 类似。$d=d'+d''$。
+\end{definition}
+
+\begin{proposition}\label{prop:diff-properties}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $d^2=(d')^2=(d'')^2=0$；故 $d'd''=-d''d'$。
+\item Leibniz：$d(f\omega)=df\wedge\omega+f\,d\omega$（$d', d''$ 同理）。
+\item $\Ecal^{(1,0)}\cap\Ker d=\Omega$。
+\item 局部 $d'd''f=\partial_z\partial_{\bar z}f\,dz\wedge d\bar z$；$f$ 调和指 $d'd''f=0$。
+\end{enumerate}
+\end{proposition}
+
+\begin{definition}[拉回]
+$F\in\Ocal(X,Y)$。$F^*(fdz+gd\bar z):=(f\circ F)\,dF+(g\circ F)\,d\bar F$；
+$F^*$ 与 $d, d', d''$ 交换。
+\end{definition}
+
+\begin{definition}[积分]
+$X$ 上分段光滑曲线 $c\colon[0,1]\to X$，$\omega\in\Ecal^1(X)$，$\int_c\omega$ 局部坐标
+分段定义。仿紧时 $\int_X\omega:=\sum_k\int_X\chi_k\omega$，$\{\chi_k\}$ 单位分解。
+\end{definition}
+
+\begin{theorem}[Newton--Leibniz]
+$F\in\Ecal(X)$，$\int_c dF=F\circ c\big|_0^1$。
+\end{theorem}
+
+\begin{theorem}[留数定理]\label{thm:residue}
+$X$ 紧 Riemann 面，$a_1,\dots,a_n\in X$。
+$\forall\omega\in\Omega(X\setminus\{a_1,\dots,a_n\})$，$\sum_k\Res_{a_k}\omega=0$。
+\end{theorem}
+
+\begin{lemma}\label{lem:int-d-zero}
+$\omega\in\Ecal^1(X)$ 紧支集 $\Rightarrow$ $\int_X d\omega=0$。
+\end{lemma}
+
+\begin{corollary}\label{cor:zeros-poles}
+$X$ 紧 Riemann 面，$f\in\Mscr(X)$ 非常值，则 $\#f^{-1}(0)=\#f^{-1}(\infty)$
+（计重数）。
+\end{corollary}
+
+\begin{lemma}[Poincaré 引理]\label{lem:poincare}
+$U=\{|z|<R\}$，$0<R\le\infty$。$\omega\in\Ecal^1(U)$，$d\omega=0$ $\Rightarrow$
+$\exists F\in\Ecal(U)$，$dF=\omega$。
+\end{lemma}
+
+\begin{proposition}\label{prop:dbar-cpct}
+$g\in C^\infty_0(\C)$ $\Rightarrow$ $\exists f\in\Ecal(\C)$，$\partial_{\bar z}f=g$；
+显式地 $f(z)=\dfrac{1}{2\pi i}\int_\C\dfrac{g(\zeta)\,d\zeta\wedge d\bar\zeta}{\zeta-z}$。
+\end{proposition}
+
+\begin{lemma}[Dolbeault--Grothendieck]\label{lem:dolbeault}
+$U=\{|z|<R\}\subset\C$，$\omega\in\Ecal^{(0,1)}(U)$ $\Rightarrow$
+$\exists f\in\Ecal(U)$，$d''f=\omega$。
+\end{lemma}
+
+\begin{corollary}
+$U$ 上任意光滑 $g$，$\exists$ 光滑 $f$ 使 $g=\partial_z\partial_{\bar z}f$。
+\end{corollary}
+
+\section{层（Sheaf）}
+
+\begin{definition}[预层、层]
+$X$ 拓扑空间，$\mathscr T$ 为开集全体。$X$ 上一个\emph{预层}
+$(\scrF,\rho)$ 满足：(i) 每个 $\scrF(U)$ 是 Abel 群；(ii) $\rho^U_V\colon\scrF(U)\to\scrF(V)$
+（$V\subset U$）是群同态，$\rho^U_U=\id$，$\rho^V_W\circ\rho^U_V=\rho^U_W$。
+通常写 $\rho^U_V(f)=f|_V$。
+
+\emph{层}：在预层基础上额外满足，对每个开覆盖 $U=\bigcup_\alpha U_\alpha$：
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item 局部决定全局：$f|_{U_\alpha}=g|_{U_\alpha},\forall\alpha\Rightarrow f=g$；
+\item 拼接原理：相容的局部截面 $f_\alpha\in\scrF(U_\alpha)$，$f_\alpha|_{U_\alpha\cap U_\beta}=
+  f_\beta|_{U_\alpha\cap U_\beta}$，则存在 $f\in\scrF(U)$ 使 $f|_{U_\alpha}=f_\alpha$。
+\end{enumerate}
+\end{definition}
+
+\begin{example}\label{ex:sheaves}
+Riemann 面上常用层：连续函数 $\mathcal C$，光滑函数 $\Ecal$，
+$\Ecal^{(1,0)}, \Ecal^{(0,1)}$；全纯 $\Ocal$、亚纯 $\Mscr$、全纯 $1$-形式 $\Omega$、亚纯 $1$-形式
+$\Mscr^1$；$\Ocal^*=\Ocal(\,\cdot\,,\C^*)$，$\Mscr^*$。
+\end{example}
+
+\begin{example}[预层而非层]
+$X$ 上常值预层 $\scrG(U)=\Z$（$U\ne\varnothing$），$\rho^U_V=\id$ 但 $V\ne\varnothing$
+时；$X$ 含两不交非空开集时拼接失败。
+\end{example}
+
+\begin{definition}[茎与芽]
+$a\in X$。等价关系：$f\in\scrF(U), g\in\scrF(V), a\in U\cap V$，
+$f\sim_a g$ 指存在 $W\subset U\cap V$，$a\in W$，$f|_W=g|_W$。
+\emph{$\scrF$ 在 $a$ 处的茎} $\scrF_a:=\bigsqcup_{U\ni a}\scrF(U)/\!\sim_a$。
+$\rho_a\colon\scrF(U)\to\scrF_a$，$f\mapsto[f]$，称 $\rho_a(f)$ 为 $f$ 在 $a$ 处的\emph{芽}。
+\end{definition}
+
+\begin{example}
+$X\subset\C$ 区域，$\Ocal_a\cong\C\{z-a\}$（收敛幂级数环）。
+\end{example}
+
+\begin{definition}[层空间]
+$|\scrF|:=\bigsqcup_{a\in X}\scrF_a$。投射 $P\colon|\scrF|\to X$，
+$\varphi\in\scrF_a\mapsto a$。对 $f\in\scrF(U)$ 令 $[U,f]:=\{\rho_a(f)\colon a\in U\}\subset|\scrF|$。
+\end{definition}
+
+\begin{theorem}\label{thm:sheaf-space}
+$\{[U,f]\}$ 是 $|\scrF|$ 的拓扑基，$P\colon|\scrF|\to X$ 是局部同胚。
+\end{theorem}
+
+\begin{definition}[恒等原理]
+预层 $\scrF$ 满足\emph{恒等原理}：对任意区域 $Y\subset X$ 与 $f,g\in\scrF(Y)$，
+若 $\rho_a(f)=\rho_a(g)$ 在某点 $a\in Y$ 成立，则 $f\equiv g$。
+\end{definition}
+
+\begin{example}
+$\Ocal, \Omega$ 满足恒等原理；$\Ecal, \Ecal^1$ 不满足。
+\end{example}
+
+\begin{theorem}\label{thm:Hausdorff-sheaf-space}
+$X$ 局部连通 Hausdorff，$\scrF$ 满足恒等原理 $\Rightarrow$ $|\scrF|$ Hausdorff。
+\end{theorem}
+
+\begin{lemma}\label{lem:section-zero-iff-stalk-zero}
+$\scrF$ 是层，$f\in\scrF(U)$。$f=0\iff\rho_x(f)=0,\forall x\in U$。
+\end{lemma}
+
+\begin{remark}
+约定 $|\scrF(\varnothing)|=1$ 是为了使「不交并 $\Rightarrow$ 局部截面拼接成全局截面」
+这个层公理在不连通开集上一致。
+\end{remark}
+
+\end{document}

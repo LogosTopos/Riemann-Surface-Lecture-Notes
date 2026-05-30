@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\Dd}{\mathbb{D}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\scrH}{\mathscr{H}}
+\newcommand{\SH}{\operatorname{SH}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第十三章\quad 单值化定理}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+\textbf{单值化定理}（Koebe 1907；Poincaré 1907）：每个单连通 Riemann 面双全纯于
+$\PP^1$、$\C$ 或 $\Dd:=\{|z|<1\}$ 之一。这是 R-面理论的「\emph{结构定理}」——
+单连通情形下复结构只有三种，分别对应曲率 $+1, 0, -1$。
+
+原讲义到 §16.3 戛然而止（提示参看作者外部笔记）。本章按下列骨架做\emph{补全的概述}：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textbf{紧情形（亏格 0）}：第六章 R-R + Serre 已给 $\dim H^0(X,\Ocal_D)\ge 2$
+  当 $\deg D=1$，故 $\exists f\colon X\to\PP^1$ 一阶亚纯函数，是双全纯。
+\item \textbf{非紧情形（拓扑可数）}：用 Perron / Dirichlet 在 $X\setminus\{\text{点}\}$ 上
+  构造\emph{Green 函数} $G$。两情况：
+  \begin{itemize}[leftmargin=*]
+  \item $G$ 存在 $\Rightarrow$ \emph{hyperbolic}：$X\cong\Dd$。
+  \item $G$ 不存在 $\Rightarrow$ \emph{parabolic}：$X\cong\C$。
+  \end{itemize}
+\item \textbf{拓扑前提}：Radó 定理——R-面自动第二可数（紧或非紧情形都需要）。本章不证。
+\end{enumerate}
+
+替代路径（用户外部笔记的路线）：用\emph{等温坐标定理}（Beltrami 方程）+ 单连通 $\C$
+的 Riemann mapping，把局部 isothermal 整合为全局双全纯。本章 §6 对此简述。
+
+\textbf{读者建议}：本章重点是\emph{陈述与逻辑}，不是证细节。考试不考；但理解
+「Green 函数存在性 = parabolic/hyperbolic 的判别」是后续黎曼几何 / Teichmüller
+理论入门必备。
+\end{remark}
+
+\section{陈述与三种模型}
+
+\begin{theorem}[单值化定理]\label{thm:uniformization}
+$X$ 单连通 Riemann 面 $\Rightarrow$ $X$ 双全纯于 $\PP^1$, $\C$, 或 $\Dd$ 之一。
+\end{theorem}
+
+\begin{remark}[三种模型互不双全纯]
+\begin{itemize}[leftmargin=*]
+\item $\PP^1$ 紧，$\C$ 与 $\Dd$ 不紧 $\Rightarrow$ $\PP^1$ 与 $\C,\Dd$ 不同胚。
+\item $\Dd\not\cong\C$：Liouville——$f\colon\C\to\Dd$ 全纯有界 $\Rightarrow$ $f$ 常数。
+\end{itemize}
+故三个模型给\emph{真正不同的}复结构。
+\end{remark}
+
+\begin{proposition}[模型的自同构群]\label{prop:Aut}
+\begin{align*}
+\Aut(\PP^1)&=\mathrm{PSL}(2,\C)=\{z\mapsto\tfrac{az+b}{cz+d}\colon ad-bc\ne 0\},\\
+\Aut(\C)&=\{z\mapsto az+b\colon a\in\C^*,b\in\C\},\\
+\Aut(\Dd)&=\{e^{i\theta}\tfrac{z-a}{1-\bar a z}\colon\theta\in\R,a\in\Dd\}\cong\mathrm{PSU}(1,1).
+\end{align*}
+$\Aut(\Dd)\cong\Aut(\Hh)=\mathrm{PSL}(2,\R)$（$\Hh:=\{\Im z>0\}$ 通过 Cayley 变换 $z\mapsto\frac{z-i}{z+i}$ 双全纯于 $\Dd$）。
+\end{proposition}
+
+\section{紧情形：亏格 $0$ 的 R-面 $=\PP^1$}
+
+\paragraph{动机.}
+紧 R-面 $X$ 单连通 $\Leftrightarrow$ 亏格 $g=0$（由 \autoref{cor:b1-2g} $b_1=2g=0$ +
+紧曲面分类）。要造 $X\to\PP^1$ 双全纯，等价于造一个一阶亚纯函数（degree 1 覆盖必为同构）。
+
+\begin{theorem}[紧亏格 $0$ 的 $X=\PP^1$]\label{thm:compact-g0}
+$X$ 紧 R-面，$g=0$ $\Rightarrow$ $X\cong\PP^1$。
+\end{theorem}
+
+\begin{proof}
+$p\in X$。R-R 应用于 $D=p$：$\deg D=1$，
+\[\dim H^0(X,\Ocal_D)-\dim H^1(X,\Ocal_D)=1-g+\deg D=2.\]
+$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$（Serre）；$\deg(K-D)=2g-2-1=-3<0$
+$\Rightarrow H^0(X,\Omega_{-D})=0$。故 $\dim H^0(X,\Ocal_D)=2$。
+
+非常数 $f\in H^0(X,\Ocal_D)$（极点至多一阶在 $p$，其它处全纯）。$f$ 视作 $X\to\PP^1$
+亚纯映射。$p$ 处 $f$ 极点阶 $\le 1$；非常数 $f$ 故 $p$ 处恰一阶极点
+（否则 $f\in\Ocal(X)$，紧 + 全纯 $\Rightarrow$ 常数）。
+故 $f^{-1}(\infty)=\{p\}$ 单点重数 $1$ $\Rightarrow$ 覆盖度 $\deg f=1$ $\Rightarrow$ $f$ 双射。
+\end{proof}
+
+\section{非紧情形：Green 函数与分类}
+
+\paragraph{动机.}
+非紧 R-面 $X$ 单连通时由 Radó 第二可数 + 拓扑同胚于 $\R^2$。要把它装到 $\C$ 或 $\Dd$，
+策略：构造一个\emph{广义对数函数} $G(x;a)$（Green 函数），让 $G+iG^*$（$G^*$ 共轭调和）
+成为局部全纯坐标。
+
+具体地，固定 $a\in X$，理想的 $G$ 满足：
+\begin{itemize}[leftmargin=*]
+\item $X\setminus\{a\}$ 上调和；
+\item $a$ 附近 $G(x)=-\log|z-a|+u(x)$，$u$ 光滑（即在 $a$ 处有「对数极」）；
+\item $G\to 0$（或某种边界条件）于「$X$ 的无穷远」；
+\item $G\ge 0$ 于 $X\setminus\{a\}$。
+\end{itemize}
+这种 $G$ 存在 $\Leftrightarrow$ $X$ 是\emph{hyperbolic}；不存在 $\Leftrightarrow$ \emph{parabolic}。
+
+\begin{definition}[Green 函数]\label{def:green}
+$X$ 非紧 R-面，$a\in X$，坐标 $(U_a,z)$，$z(a)=0$。\emph{$a$ 点的 Green 函数}
+$G_a\in C(X\setminus\{a\},\R)$ 是满足下列条件的函数：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $G_a\in\scrH(X\setminus\{a\})$；
+\item $G_a(x)+\log|z(x)|$ 在 $a$ 附近有界（即 $G_a$ 在 $a$ 处为「$-\log|z|$ 型」奇异）；
+\item $G_a$ 是\emph{最小的}非负调和函数满足 (1), (2)（即 $G_a=\inf\{u\colon u$ 满足 (1),(2),(3)' $u\ge 0\}$）。
+\end{enumerate}
+
+\emph{$X$ hyperbolic}：$\exists a\in X$，$G_a$ 存在；\emph{parabolic}：否则。
+\end{definition}
+
+\begin{remark}[hyperbolic / parabolic 的等价描述]
+许多等价定义：
+\begin{itemize}[leftmargin=*]
+\item hyperbolic $\Leftrightarrow$ $X$ 上有非平凡有界次调和函数 $\Leftrightarrow$ 「无穷远」非可去；
+\item parabolic $\Leftrightarrow$ 有限测度 / 测度退化 / Brown 运动游历整个 $X$。
+\end{itemize}
+\autoref{def:green} 与 Perron 方法配合，是构造性最直接的版本。
+\end{remark}
+
+\begin{theorem}[Green 函数存在性的二分]\label{thm:green-exist}
+$X$ 非紧单连通 R-面。
+$X$ hyperbolic $\Leftrightarrow$ $\exists a\in X$, $G_a$ 存在 $\Leftrightarrow$ $\forall a$, $G_a$ 存在。
+\end{theorem}
+
+\begin{proof}[证明思路]
+$X=\bigcup_{n}Y_n$ 紧致穷竭（$Y_n\Subset Y_{n+1}\Subset X$，$\partial Y_n$ 光滑使
+\autoref{thm:perron} 适用）。在 $Y_n\setminus\{a\}$ 上解 Dirichlet 问题：边值
+$G_n|_{\partial Y_n}=0$，$a$ 处 $G_n+\log|z|$ 调和延拓。$G_n$ 单增（极大值原理），
+要么 $\sup_n G_n(x_0)=+\infty$ 于某 $x_0$（parabolic），要么 $G_n\to G_a\in\scrH(X\setminus\{a\})$
+（hyperbolic）。$a$ 与 $a'$ 之间的 Green 函数差是 $X$ 上调和函数，$\sup G_a$ 与 $\sup G_{a'}$
+同时有限或同时无穷。
+\end{proof}
+
+\section{Hyperbolic 情形：$X\cong\Dd$}
+
+\paragraph{动机.}
+Green 函数 $G_a$ 给「径向距离」式的对数；它共轭调和 $G_a^*$（局部存在；单连通 $\Rightarrow$
+全局存在）给「角度」。$f:=e^{-(G_a+iG_a^*)}\colon X\setminus\{a\}\to\Dd^*$ 是单值全纯映射，
+延拓到 $a$ 给 $f(a)=0$。证 $f$ 双全纯于 $\Dd$。
+
+\begin{theorem}[hyperbolic $\Rightarrow$ $X\cong\Dd$]\label{thm:hyp-D}
+$X$ 单连通 hyperbolic $\Rightarrow$ $\exists$ 双全纯 $f\colon X\to\Dd$。
+\end{theorem}
+
+\begin{proof}[证明骨架]
+\textbf{第 1 步：$f:=\exp(-(G_a+iG_a^*))$.} $G_a^*$ 是 $G_a$ 的共轭调和（局部
+$dG_a^*=*dG_a$，单连通 $X\setminus\{a\}$ 给路径无关 + 全局存在）。
+$f\in\Ocal(X\setminus\{a\})$ 因为 $G_a+iG_a^*$ 全纯（局部）。
+$|f|=e^{-G_a}\le 1$（$G_a\ge 0$），等号仅在「无穷远」。
+$f$ 在 $a$ 附近 $\sim e^{-(-\log|z|+\text{有界})}=|z|\cdot e^{-\text{有界}}\to 0$，故 $f$ 延拓到 $a$, $f(a)=0$, $f$ 在 $a$ 附近一阶零点。
+
+\textbf{第 2 步：$f$ 单射.} 反证 $f(x_1)=f(x_2)$, $x_1\ne x_2$。考虑 $\frac{f-f(x_1)}{1-\overline{f(x_1)}f}\in\Ocal(X)$
+（自映射 $\Dd$ 的「Möbius 拽零」），用 $G$ 的极小性（\autoref{def:green}(3)）+
+$x_1, x_2$ 处的零阶比较，得到 $G_a$ 不是最小，矛盾。
+
+\textbf{第 3 步：$f$ 满射.} $f(X)$ 开子集 $\subset\Dd$。要证 $=\Dd$。
+设 $w_0\in\partial f(X)\cap\Dd$，$\exists x_n$, $f(x_n)\to w_0$。由 $|f(x_n)|<1$
+紧致性 $x_n$ 收敛或跑到无穷。前者矛盾（$f$ 全纯，$f(x_n)\to f(\lim x_n)$ 应 $\in f(X)$）；
+后者用 Green 函数边界趋零：$|f(x_n)|=e^{-G_a(x_n)}\to 1$（$G_a\to 0$ 于「无穷远」）矛盾 $w_0\in\Dd$。
+
+\textbf{第 4 步：$f$ 双全纯.} 单射 + 满 + $f'(a)\ne 0$（$a$ 处一阶零）+ 一般理论给整体导数非零。
+\end{proof}
+
+\section{Parabolic 情形：$X\cong\C$}
+
+\paragraph{动机.}
+$G_a$ 不存在意味着 Perron 候选 $G_n\to+\infty$。换思路：解\emph{两点的 Green 差}
+$G_{a,b}:=$「在 $a$ 点 $-\log|z|$ 型奇异、$b$ 点 $+\log|z|$ 型奇异、其它处调和」的函数。
+$X$ parabolic 时 $G_{a,b}$ 仍存在，且全局有界（不像 $G_a$ 在 parabolic 下发散）。
+取共轭调和给全纯函数 $f\colon X\to\C$，单射 + 满射给 $X\cong\C$。
+
+\begin{theorem}[parabolic $\Rightarrow$ $X\cong\C$]\label{thm:par-C}
+$X$ 单连通 parabolic $\Rightarrow$ $\exists$ 双全纯 $f\colon X\to\C$。
+\end{theorem}
+
+\begin{proof}[证明骨架]
+固定 $a\ne b\in X$。
+\textbf{第 1 步：$X\setminus\{a,b\}$ 上的「两极调和」函数 $u_{a,b}$.}
+Perron 候选 $\mathcal F_{a,b}:=\{u\in\SH(X\setminus\{a,b\})\colon u\le 0$ 在 $a$ 邻域外，
+$u+\log|z_a|$ 上有界，$u-\log|z_b|$ 上有界$\}$。$u_{a,b}:=\sup\mathcal F_{a,b}\in\scrH(X\setminus\{a,b\})$，
+parabolic 给 $u_{a,b}$\emph{有界}（关键步骤：$X$ parabolic 时无非平凡正调和函数延拓到「无穷远」）。
+
+\textbf{第 2 步：取共轭调和.} $X\setminus\{a,b\}$ 单连通$\Rightarrow$ $u^*_{a,b}$ 全局存在。
+$h:=u_{a,b}+iu^*_{a,b}$ 全纯于 $X\setminus\{a,b\}$，$f:=e^h\in\Ocal(X\setminus\{a,b\})$。
+$f$ 在 $a$ 处一阶零、$b$ 处一阶极延拓到 $X$，$f\colon X\to\PP^1$ 亚纯。
+
+\textbf{第 3 步：$f^{-1}(\infty)=\{b\}$ 一阶 $\Rightarrow f\colon X\to\C$ 满全纯，单射类似 hyperbolic 情形.}
+
+\textbf{第 4 步：单射 + 满射 + $X$ 拓扑 $\R^2\Rightarrow X\cong\C$.}
+关键技术细节：单值化在 parabolic 情形需要更精细的极值原理论证保证 $f$ 双全纯。
+（详见 Forster, \emph{Lectures on Riemann Surfaces}, §27 或 Ahlfors, \emph{Conformal Invariants}, Ch.~III。）
+\end{proof}
+
+\section{替代路径：等温坐标 $\to$ 单值化}
+
+\paragraph{动机.}
+另一条经典路线：用\emph{准复结构 (almost complex structure)} $j$ 与
+\emph{Beltrami 方程}。给定 $\R^2$ 上的 $j$（$j^2=-\mathrm{id}$ 与定向相容），
+存在局部坐标 $\Psi$ 使 $\Psi$ 把 $j$ 化为标准 $\times i$，等价于解 Beltrami 方程：
+\[\frac{\partial f}{\partial\bar z}=\frac{\partial(f\nu)}{\partial z},\quad|\nu|<1.\]
+此即\emph{等温坐标定理}（Korn--Lichtenstein）。
+
+\begin{theorem}[等温坐标定理]\label{thm:isothermal}
+$U\subset\C$，$\nu\colon U\to\Dd$ 光滑（$|\nu|<1$）。$\exists$ 局部坐标 $\Psi\colon V\to\Psi(V)$
+（$V\subset U$）使 $d\Psi+\nu d\bar\Psi$ 是 $\C$-线性（即 $\Psi$ 把 $\nu$ 给的 $j$ 化为 $\times i$）。
+\end{theorem}
+
+证明用 Beltrami 方程的存在性 + 不消失性（\emph{technical lemma}）。在 $T^2=\R^2/\Z^2$ 上做
+（紧光滑），用同伦 $t\mapsto t\nu$ 把 $\nu=0$ 与 $\nu$ 通过参数化连接，沿同伦做连续延拓。
+关键技术：「$f(z,t)$ 不消失」是闭开论证。
+
+\begin{remark}[由等温坐标 $\to$ 单值化的逻辑]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Radó 给 $X$ 第二可数，故有可数紧致穷竭 $S_n\Subset S_{n+1}\Subset X$，$S_n$ 单连通；
+\item $S_n$ 上等温坐标定理 $\to$ 全纯坐标 $\Psi_n\colon S_n\to\Psi_n(S_n)\subset\C$ 单连通；
+\item Riemann mapping $\Psi_n(S_n)\cong\Dd$，归一化 $\tilde\Psi_n(0)=0,\tilde\Psi_n'(0)=1$；
+\item 紧致族 $\{\tilde\Psi_n\circ\Psi_k^{-1}\}$ 是 Montel 正规族 $\Rightarrow$ 收敛子列，对角抽取
+  得到 $\Psi_\infty\colon X\to\Omega\subset\C$，$\Omega$ 单连通；
+\item Riemann mapping 给 $\Omega\cong\Dd$ 或 $=\C$；区分两种情况由「面积积分」是否有限。
+\end{enumerate}
+此路线绕过 Green 函数的直接构造，但代价是要解 Beltrami（PDE 硬核）。
+\end{remark}
+
+\section{应用：R-面的分类}
+
+\begin{corollary}[R-面分类]\label{cor:RS-classification}
+$X$ 连通 R-面，$\widetilde X$ 万有覆盖，$\Gamma:=\pi_1(X)\subset\Aut(\widetilde X)$
+（自由不动点离散作用）。\autoref{thm:uniformization} 给三种情形：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\widetilde X=\PP^1$：$\Aut(\PP^1)$ 中元都有不动点（Möbius 总有$\ge 1$ 不动点）
+  $\Rightarrow\Gamma=\{1\}\Rightarrow X=\PP^1$。
+\item $\widetilde X=\C$：$\Aut(\C)$ 中无不动点元 = 平移；离散 $\Z^k$ 子群 $k=0,1,2$：
+  \begin{itemize}[leftmargin=*]
+  \item $k=0$: $X=\C$；
+  \item $k=1$: $X=\C/\Z\omega\cong\C^*$（$z\mapsto e^{2\pi iz/\omega}$）；
+  \item $k=2$: $X=\C/(\Z\omega_1+\Z\omega_2)$ 椭圆曲线。
+  \end{itemize}
+\item $\widetilde X=\Dd$：$X=\Dd/\Gamma$，$\Gamma\subset\mathrm{PSL}(2,\R)$ 离散无扭。
+  绝大多数 R-面属于这类——\emph{hyperbolic R-面}。
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[紧亏格 $\ge 2$ 的 R-面 hyperbolic]\label{cor:high-genus-hyp}
+$X$ 紧亏格 $g\ge 2$ $\Rightarrow$ $\widetilde X=\Dd$。$X$ 自动获得常曲率 $-1$ Riemann 度量。
+\end{corollary}
+
+\begin{proof}
+$g\ge 2$ $\Rightarrow$ $\pi_1(X)$ 非阿贝尔（拓扑事实，曲面群分类）。$\widetilde X\in\{\PP^1,\C,\Dd\}$；
+$\PP^1$ 给 $\pi_1=1$ 矛盾；$\C$ 给 $\pi_1\subset$ 平移群 阿贝尔，矛盾；故 $\widetilde X=\Dd$。
+$\Dd$ 上 Poincaré 度量 $\frac{|dz|^2}{(1-|z|^2)^2}$ $\Aut$-不变下降到 $X$。
+\end{proof}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 单值化：单连通 R-面 = $\PP^1$, $\C$, 或 $\Dd$（\autoref{thm:uniformization}）。
+\item 紧情形：$g=0\Rightarrow X=\PP^1$（R-R + Serre + 一阶亚纯函数, \autoref{thm:compact-g0}）。
+\item 非紧情形：构造 Green 函数 $G_a$ via Perron。
+  hyperbolic（$G_a$ 存在）$\Rightarrow$ $X=\Dd$（\autoref{thm:hyp-D}）；
+  parabolic（$G_a$ 不存在）$\Rightarrow$ $X=\C$（\autoref{thm:par-C}）。
+\item 替代路线：等温坐标 + Beltrami + Riemann mapping + Montel 正规族。
+\item 一般 R-面分类：$X=\widetilde X/\Gamma$，$\Gamma$ 自由作用（\autoref{cor:RS-classification}）；
+  紧 $g\ge 2$ 自动 hyperbolic（\autoref{cor:high-genus-hyp}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+单值化定理是 R-面理论的\emph{结构定理}：把所有可能的复结构压缩到三个模型。
+两条经典路线各有其优势：
+\begin{itemize}[leftmargin=*]
+\item \textbf{Green 函数路线}（Forster, Ahlfors）：扎根于 Dirichlet 问题与 Perron 方法，
+  与第十二章接续自然；分类 hyperbolic/parabolic 的概念性区分鲜明。
+\item \textbf{Beltrami 路线}（Ahlfors--Bers, Morrey）：与 Teichmüller 理论、
+  准复结构变形天然兼容；技术深度大但概念框架统一。
+\end{itemize}
+两条路都汇合到同一终点：复结构由「常曲率 $\pm 1$ 或 $0$ 的等距同构」实现。
+这是 R-面与 $2$ 维 Riemann 几何最深刻的交汇。
+
+\textbf{注}：本章证明只给骨架，详细技术细节可参考：
+\begin{itemize}[leftmargin=*]
+\item Forster, \emph{Lectures on Riemann Surfaces}, §26--27（Green 函数路线）；
+\item Ahlfors, \emph{Conformal Invariants}, Ch.~III；
+\item 课程作者外部笔记 \emph{Complex Geometry}, §2.5--2.6（Beltrami 路线）。
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,4797 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Riemann 面考试笔记 —— 统一整合版
+%  编译: xelatex RS_Notes_Unified.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[11pt,a4paper,openany]{ctexbook}
+
+% ===========================================================================
+%  宏包（保持原有基础，未做破坏性修改）
+% ===========================================================================
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{bm}
+\usepackage{enumitem}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,calc,decorations.pathmorphing,patterns,intersections,backgrounds}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins,theorems}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{microtype}
+
+% ===========================================================================
+%  颜色定义（封面与正文完美统一）
+% ===========================================================================
+% --- 封面复杂渐变色系 (Gemini 指定) ---
+\definecolor{bgDarkTop}{HTML}{0D1B2A}        % 极深星空蓝
+\definecolor{bgDarkMid}{HTML}{1B263B}        % 过渡深蓝
+\definecolor{bgLightMid}{HTML}{E0E1DD}       % 偏暖冷白
+\definecolor{bgLightBot}{HTML}{F8F9FA}       % 纯净象牙白
+\definecolor{goldDeep}{HTML}{997B66}         % 暗古铜
+\definecolor{goldMid}{HTML}{D4AF37}          % 亮雅金
+\definecolor{goldLight}{HTML}{F3E5AB}        % 浅香槟金
+
+% --- 正文用色 (保留原有命名，与封面色系协调) ---
+\definecolor{primary}{HTML}{1B263B}          % 对应 bgDarkMid
+\definecolor{accent}{HTML}{D4AF37}           % 对应 goldMid
+\definecolor{theoremborder}{HTML}{3b6f9e}
+\definecolor{definitionborder}{HTML}{2d7d46}
+\definecolor{corollaryborder}{HTML}{7b4ea3}
+\definecolor{remarkborder}{HTML}{777777}
+\definecolor{coverbg}{HTML}{F8F9FA}          % 对应 bgLightBot
+\definecolor{lightblue}{HTML}{e8f0f8}
+\definecolor{lightgreen}{HTML}{e8f4ec}
+\definecolor{lightpurple}{HTML}{f2ecf8}
+\definecolor{lightgray}{HTML}{f5f5f5}
+
+% ===========================================================================
+%  统一自定义记号
+% ===========================================================================
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Hh}{\mathbb{H}}
+\newcommand{\Dd}{\mathbb{D}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\scrV}{\mathscr{V}}
+\newcommand{\scrW}{\mathscr{W}}
+\newcommand{\scrF}{\mathscr{F}}
+\newcommand{\scrG}{\mathscr{G}}
+\newcommand{\scrH}{\mathscr{H}}
+\newcommand{\scrA}{\mathscr{A}}
+\newcommand{\scrB}{\mathscr{B}}
+
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Span}{\operatorname{span}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\SH}{\operatorname{SH}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\DeclareMathOperator{\dvol}{dV}
+
+% ===========================================================================
+%  定理环境设定
+% ===========================================================================
+\numberwithin{equation}{chapter}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem*{notation}{记号}
+
+% tcolorbox 包装
+\tcolorboxenvironment{theorem}{
+  enhanced, breakable,
+  colback=lightblue, colframe=theoremborder,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.4mm,
+  before skip=10pt, after skip=10pt,
+  drop fuzzy shadow=black!15,
+}
+
+\tcolorboxenvironment{proposition}{
+  enhanced, breakable,
+  colback=lightblue, colframe=theoremborder,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.4mm,
+  before skip=10pt, after skip=10pt,
+  drop fuzzy shadow=black!10,
+}
+
+\tcolorboxenvironment{lemma}{
+  enhanced, breakable,
+  colback=lightblue!50!white, colframe=theoremborder!80,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.35mm,
+  before skip=10pt, after skip=10pt,
+}
+
+\tcolorboxenvironment{corollary}{
+  enhanced, breakable,
+  colback=lightpurple, colframe=corollaryborder,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.4mm,
+  before skip=10pt, after skip=10pt,
+}
+
+\tcolorboxenvironment{definition}{
+  enhanced, breakable,
+  colback=lightgreen, colframe=definitionborder,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.4mm,
+  before skip=10pt, after skip=10pt,
+}
+
+\tcolorboxenvironment{remark}{
+  enhanced, breakable,
+  colback=lightgray, colframe=remarkborder,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.35mm,
+  before skip=10pt, after skip=10pt,
+}
+
+\tcolorboxenvironment{example}{
+  enhanced, breakable,
+  colback=white, colframe=accent,
+  left=2mm, right=2mm, top=1.5mm, bottom=1.5mm,
+  arc=2.5mm, boxrule=0.35mm,
+  before skip=10pt, after skip=10pt,
+}
+
+% ===========================================================================
+%  章标题样式设定
+% ===========================================================================
+\titleformat{\chapter}[display]
+  {\normalfont\Huge\bfseries\color{primary}}
+  {\filleft\fontsize{72}{72}\selectfont\color{primary!25}\thechapter}
+  {0pt}
+  {\filcenter\titlerule[1.5pt]\vspace{4pt}\titlerule[0.5pt]\vspace{8pt}}
+  []
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\Huge\bfseries\color{primary}}
+  {}
+  {0pt}
+  {\filcenter\titlerule[1.5pt]\vspace{4pt}\titlerule[0.5pt]\vspace{8pt}}
+  []
+
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{primary!90}}
+  {\thesection\quad}
+  {0pt}
+  {}
+  []
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{primary!80}}
+  {\thesubsection\quad}
+  {0pt}
+  {}
+  []
+
+% ===========================================================================
+%  页眉页脚
+% ===========================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\color{primary!60}\small\bfseries Riemann 面考试笔记}
+\fancyhead[RO]{\color{primary!60}\small\bfseries\leftmark}
+\fancyhead[LO,RE]{}
+\fancyfoot[LE,RO]{\color{primary!60}\small\thepage}
+\fancyfoot[LO,RE]{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\vskip 2pt{\color{primary!30}\hrule width\headwidth height\headrulewidth}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[LE,RO]{\color{primary!60}\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ===========================================================================
+%  超链接设置
+% ===========================================================================
+\hypersetup{
+  colorlinks=true,
+  linkcolor=theoremborder,
+  citecolor=corollaryborder,
+  urlcolor=definitionborder,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfauthor={},
+  pdftitle={Riemann 面考试笔记},
+}
+
+% ===========================================================================
+%  杂项设定
+% ===========================================================================
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\everymath{\displaystyle}
+
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+% ===========================================================================
+%  正文与封面开始
+% ===========================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------------
+%  首页封面 — 双极共形网格 + 透明几何体 + 精确引导线
+% ---------------------------------------------------------------------------
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+
+  % =========================================================================
+  %  1. 极简全屏渐变背景
+  % =========================================================================
+  \shade[top color=bgDarkTop, bottom color=bgLightBot]
+    (current page.south west) rectangle (current page.north east);
+
+  % =========================================================================
+  %  2. 双极共形网格 — 精密水印花纹 (等势线 + 流线正交)
+  % =========================================================================
+  \begin{scope}[shift={(current page.center)}, opacity=0.15]
+    \pgfmathsetmacro{\d}{4.5}
+    % 族 1：等势线（圆心在 Y 轴，过点 (+-d, 0)）
+    \foreach \y in {-20,-16,-12.5,-9.5,-7,-5,-3.5,-2.2,-1.2,-0.4, 0.4, 1.2, 2.2, 3.5, 5, 7, 9.5, 12.5, 16, 20} {
+       \pgfmathsetmacro{\r}{sqrt(\y*\y + \d*\d)}
+       \draw[goldMid, line width=0.1pt] (0,\y) circle (\r);
+    }
+    % 族 2：流线（圆心在 X 轴，与族 1 正交）
+    \foreach \xc in {4.6, 4.8, 5.1, 5.5, 6, 6.7, 7.6, 8.8, 10.5, 13, 16.5, 21} {
+       \pgfmathsetmacro{\rc}{sqrt(\xc*\xc - \d*\d)}
+       \draw[goldMid, line width=0.1pt] (\xc,0) circle (\rc);
+       \draw[goldMid, line width=0.1pt] (-\xc,0) circle (\rc);
+    }
+  \end{scope}
+
+  % =========================================================================
+  %  3. 标题区 — 顶部居中, 全白, 无底框
+  % =========================================================================
+  \begin{scope}[shift={($(current page.north)+(0,-4)$)}]
+    \node[align=center] at (0,0.6) {
+      \color{goldLight!70}\fontsize{10}{12}\selectfont\bfseries\scshape
+      Examination Notes on Riemann Surface Theory
+    };
+    \node[align=center] at (0,-0.9) {
+      \color{white}\fontsize{40}{44}\selectfont\bfseries
+      Riemann 面理论
+    };
+    \draw[goldMid, line width=1.0pt] (-4.5,-1.8) -- (4.5,-1.8);
+    \fill[goldLight] (0,-1.8) circle (1.5pt);
+    \node[align=center] at (0,-2.4) {
+      \color{goldLight!85}\fontsize{12}{14}\selectfont\bfseries
+      从层与上同调到单值化定理
+    };
+  \end{scope}
+
+  % =========================================================================
+  %  4. 元素 A: 局部坐标过渡图 — 左下, 完全透明, 仅 draw 无 fill
+  %     shift={($(current page.center)+(-4.5,-4)$)}
+  % =========================================================================
+  \begin{scope}[shift={($(current page.center)+(-4.5,-4)$)}, scale=0.8]
+
+    % 相交圆 U_i, U_j — 仅边框, 无填充, 背景网格可穿透
+    \draw[primary!80, line width=0.7pt] (-0.7,0.7) circle (0.75);
+    \draw[primary!80, line width=0.7pt] (0.7,0.6) circle (0.75);
+    \node[white!90, font=\tiny\bfseries] at (-1.05,0.8) {$U_i$};
+    \node[white!90, font=\tiny\bfseries] at (1.05,0.7) {$U_j$};
+    \node[goldLight!90, font=\fontsize{5}{6}\selectfont\bfseries] at (0,0.7) {$U_i\cap U_j$};
+
+    % 复平面虚线圆
+    \draw[white!55, line width=0.5pt, dashed] (-1.3,-1.4) circle (0.55);
+    \node[white!75, font=\tiny\bfseries] at (-1.3,-1.4) {$\mathbb{C}$};
+    \draw[white!55, line width=0.5pt, dashed] (1.3,-1.4) circle (0.55);
+    \node[white!75, font=\tiny\bfseries] at (1.3,-1.4) {$\mathbb{C}$};
+
+    % 投影箭头
+    \draw[->, >=stealth, goldMid!70!black, line width=0.5pt]
+      (-0.75,0.05) to[out=-105,in=65] (-1.25,-0.82);
+    \node[goldMid!80!black, font=\tiny\bfseries, left] at (-1.05,-0.38) {$\phi_i$};
+    \draw[->, >=stealth, goldMid!70!black, line width=0.5pt]
+      (0.65,0.0) to[out=-75,in=115] (1.25,-0.82);
+    \node[goldMid!80!black, font=\tiny\bfseries, right] at (1.05,-0.38) {$\phi_j$};
+
+    % 过渡函数箭头
+    \draw[->, >=stealth, goldMid!90!black, line width=0.8pt]
+      (-0.65,-1.4) to[out=15,in=165] (0.65,-1.4);
+    \node[goldMid!90!black, font=\small\bfseries] at (0,-1.2) {$g_{ij}$};
+
+  \end{scope}
+
+  % =========================================================================
+  %  5. 元素 B: 亏格 2 曲面 — 中心稍偏下, 透明无白影
+  %     仅用 primary 描边, 不用 fill
+  %     shift={($(current page.center)+(0.5,-1)$)}, scale=1.4
+  % =========================================================================
+  \begin{scope}[shift={($(current page.center)+(0.5,-1)$)}, scale=1.4]
+
+    % 曲面主体 — 仅描边, 无填充, 背景穿透
+    \draw[primary!85, line width=1.0pt]
+      (-2.8,0) to[out=90,in=180] (-1.4,0.95)
+               to[out=0,in=180] (0,0.25)
+               to[out=0,in=180] (1.4,0.95)
+               to[out=0,in=90] (2.8,0)
+               to[out=-90,in=0] (1.4,-0.95)
+               to[out=180,in=0] (0,-0.25)
+               to[out=180,in=0] (-1.4,-0.95)
+               to[out=180,in=-90] (-2.8,0) -- cycle;
+
+    % 左孔洞
+    \begin{scope}[shift={(-1.4,0)}]
+      \draw[primary!80, line width=0.55pt] (-0.5,0.08) to[out=-30,in=-150] (0.5,0.08);
+      \draw[primary!80, line width=0.55pt] (-0.5,-0.05) to[out=35,in=145] (0.5,-0.05);
+    \end{scope}
+
+    % 右孔洞
+    \begin{scope}[shift={(1.4,0)}]
+      \draw[primary!80, line width=0.55pt] (-0.5,0.08) to[out=-30,in=-150] (0.5,0.08);
+      \draw[primary!80, line width=0.55pt] (-0.5,-0.05) to[out=35,in=145] (0.5,-0.05);
+    \end{scope}
+
+    % 同调圈 alpha_1 (左)
+    \draw[goldMid, line width=0.7pt]
+      (-1.85,-0.35) arc[start angle=-90, end angle=90, x radius=0.16, y radius=0.45];
+    \node[goldMid, font=\scriptsize\bfseries] at (-1.85,0.65) {$\alpha_1$};
+
+    % 同调圈 beta_1 (左)
+    \draw[goldMid!80, line width=0.45pt, dashed]
+      (-1.85,0.05) to[out=170,in=90] (-2.55,-0.05) to[out=-90,in=170] (-1.85,-0.55);
+    \draw[goldMid!80, line width=0.5pt]
+      (-1.85,-0.55) to[out=10,in=-90] (-1.3,-0.3) to[out=90,in=-10] (-1.85,0.05);
+    \node[goldMid!80, font=\tiny\bfseries, left] at (-2.6,-0.1) {$\beta_1$};
+
+    % 同调圈 alpha_2 (右)
+    \draw[goldMid, line width=0.7pt]
+      (1.85,-0.35) arc[start angle=-90, end angle=90, x radius=0.16, y radius=0.45];
+    \node[goldMid, font=\scriptsize\bfseries] at (1.85,0.65) {$\alpha_2$};
+
+    % 同调圈 beta_2 (右)
+    \draw[goldMid!80, line width=0.45pt, dashed]
+      (1.85,0.05) to[out=10,in=90] (2.55,-0.05) to[out=-90,in=10] (1.85,-0.55);
+    \draw[goldMid!80, line width=0.5pt]
+      (1.85,-0.55) to[out=170,in=-90] (1.3,-0.3) to[out=90,in=170] (1.85,0.05);
+    \node[goldMid!80, font=\tiny\bfseries, right] at (2.6,-0.1) {$\beta_2$};
+
+    \node[primary!75, font=\small\bfseries] at (0,-0.55) {$\Sigma_2$};
+
+  \end{scope}
+
+  % =========================================================================
+  %  6. 元素 C: Hodge 钻石 — 右上, 完全透明, 无外框
+  %     shift={($(current page.center)+(4.5,3.5)$)}, scale=0.9
+  % =========================================================================
+  \begin{scope}[shift={($(current page.center)+(4.5,3.5)$)}, scale=0.9]
+
+    % 仅菱形本身
+    \draw[goldMid, line width=0.8pt]
+      (0,2.3) -- (2.0,0) -- (0,-2.3) -- (-2.0,0) -- cycle;
+    \draw[goldMid!35, dashed, line width=0.3pt] (0,2.3) -- (0,-2.3);
+    \draw[goldMid!35, dashed, line width=0.3pt] (-2.0,0) -- (2.0,0);
+
+    % 维度值 — 用 \mathbf 加强字重
+    \node[primary!95, font=\large\bfseries] at (0,1.35) {$\mathbf{1}$};
+    \node[primary!95, font=\large\bfseries] at (-1.05,0) {$\mathbf{g}$};
+    \node[primary!95, font=\large\bfseries] at (1.05,0) {$\mathbf{g}$};
+    \node[primary!95, font=\large\bfseries] at (0,-1.35) {$\mathbf{1}$};
+
+    % Hodge 标记
+    \node[goldMid!85, font=\tiny\bfseries] at (0,2.6)  {$h^{0,0}$};
+    \node[goldMid!85, font=\tiny\bfseries] at (2.3,0)  {$h^{0,1}$};
+    \node[goldMid!85, font=\tiny\bfseries] at (-2.3,0) {$h^{1,0}$};
+    \node[goldMid!85, font=\tiny\bfseries] at (0,-2.6) {$h^{1,1}$};
+
+  \end{scope}
+
+  % =========================================================================
+  %  7. 金色引导线 (精确贝塞尔 + 图层穿插)
+  %     底层段 → 孔洞下, 顶层段 → Hodge 钻石
+  % =========================================================================
+  % 底层段
+  \draw[accent, line width=1.5pt, opacity=0.55]
+    ($(current page.center)+(-3.5,-4)$)
+    .. controls ($(current page.center)+(-1,-1)$) and ($(current page.center)+(-2,-1)$)
+    .. ($(current page.center)+(-1.2,-1)$);
+
+  % 顶层段
+  \draw[accent, line width=1.5pt]
+    ($(current page.center)+(-1.2,-1)$)
+    .. controls ($(current page.center)+(1,-1)$) and ($(current page.center)+(1.5,2)$)
+    .. ($(current page.center)+(4.5,2.5)$);
+
+  % 标注 — pos=0.62 在线上的位置(用节点定位近似)
+  \node[white!85, font=\fontsize{5.5}{6.5}\selectfont\scshape, rotate=20]
+    at ($(current page.center)+(2.8,1.3)$) {Local to Global via Cohomology};
+
+  % =========================================================================
+  %  8. 底部元数据
+  % =========================================================================
+  \begin{scope}[shift={($(current page.south)+(0,1.2)$)}]
+    \draw[primary!40, line width=0.3pt] (-6,0) -- (6,0);
+    \node[align=center] at (0,-0.6) {
+      \color{primary!50}\fontsize{8}{10}\selectfont
+      \textsc{Compiled from Lecture Notes
+               \quad\textperiodcentered\quad
+               Fourteen Chapters
+               \quad\textperiodcentered\quad
+               2026}
+    };
+  \end{scope}
+
+\end{tikzpicture}
+
+\clearpage
+
+% ---------------------------------------------------------------------------
+%  前言说明页
+% ---------------------------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+  \begin{minipage}{0.8\textwidth}
+    \centering
+    \color{primary!90}\fontsize{11}{18}\selectfont
+    本笔记整合原课程讲义第一章至第十四章，\\
+    并将紧 Riemann 面上 $H^1(X, \mathcal{O})$ 的有限性定理独立成章。\\[0.6em]
+    各章间通过统一的交叉引用系统相互连接，\\
+    构成从层论基础到单值化定理的完整叙事。
+  \end{minipage}
+\end{center}
+\vspace*{\fill}
+\clearpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% ===========================================================================
+%  目录
+% ===========================================================================
+\pagestyle{empty}
+{\color{primary}\tableofcontents}
+\newpage
+\pagestyle{fancy}
+
+\mainmatter
+
+
+% ====== ch01_preliminaries.tex ======
+\chapter{前置陈述}
+
+\begin{remark}[关于本章]
+本章只列原讲义「准备知识」到「层」之间的定义、命题与定理\emph{陈述}，
+不复述证明。这一段内容相对简单，但定义记号偏古典；列在这里是为了让后续
+关于上同调群、长正合列与有限性定理的整理章节有一份明确的引用清单。
+\end{remark}
+
+\section{Riemann 面}
+
+\begin{definition}[坐标、复图表、复结构、Riemann 面]
+设 $X$ 是 $2$ 维连通流形。$X$ 上一个\emph{坐标}是同胚
+$\varphi\colon U\subset X\to V\subset\C$。两个坐标
+$\varphi_i\colon U_i\to V_i$（$i=1,2$）\emph{全纯相容}指
+$\varphi_2\circ\varphi_1^{-1}\colon\varphi_1(U_1\cap U_2)\to\varphi_2(U_1\cap U_2)$
+双全纯。$X$ 上一个\emph{复图表}指一族两两全纯相容的坐标
+$\scrU=\{\varphi_j\colon U_j\to V_j\}_{j\in J}$，且
+$X=\bigcup_j U_j$。两个复图表 $\scrU\sim\scrU'$ 等价于其中任意两个坐标
+全纯相容。等价类 $\Sigma=[\scrU]$ 称为 $X$ 上的\emph{复结构}。
+$(X,\Sigma)$ 称为一个\emph{Riemann 面}。
+\end{definition}
+
+\begin{example}\label{ex:basic-rs}
+基本例子：(i) $\C$ 中区域；(ii) Riemann 球面 $\PP^1$，坐标
+$U_1=\C$、$U_2=\C^*\cup\{\infty\}$，转换 $z\mapsto 1/z$；
+(iii) 环面 $\C/\Gamma$，$\Gamma=\Z\omega_1+\Z\omega_2$。
+\end{example}
+
+\begin{theorem}[Gauss; Korn--Lichtenstein]
+任何可定向光滑曲面均存在复结构使其成为 Riemann 面。
+\end{theorem}
+
+\section{Riemann 面上的全纯与亚纯函数}
+
+\begin{definition}
+$X$ 是 Riemann 面。$f\colon X\to\C$ \emph{全纯}指对每个坐标
+$\varphi\colon U\to V$，$f\circ\varphi^{-1}\colon V\to\C$ 全纯。
+全纯函数全体记 $\Ocal(X)$。
+\end{definition}
+
+\begin{theorem}[Riemann 可去奇点]
+$U\subset X$ 开，$a\in U$。若 $f\in\Ocal(U\setminus\{a\})\cap L^\infty(U)$，
+则存在唯一 $\widetilde f\in\Ocal(U)$ 使 $\widetilde f|_{U\setminus\{a\}}=f$。
+\end{theorem}
+
+\begin{definition}[全纯/双全纯映射]
+$X,Y$ 为 Riemann 面，$f\in C(X,Y)$ \emph{全纯}指
+对所有局部坐标 $\varphi_1\colon U_1\to V_1, \varphi_2\colon U_2\to V_2$
+满足 $f(U_1)\subset U_2$，$\varphi_2\circ f\circ\varphi_1^{-1}$ 全纯。
+全纯映射全体记 $\Ocal(X,Y)$。$f$ 同胚且 $f, f^{-1}$ 都全纯则称\emph{双全纯}。
+\end{definition}
+
+\begin{proposition}[恒等原理]
+$f_1,f_2\in\Ocal(X,Y)$。若 $A:=\{x\colon f_1(x)=f_2(x)\}$ 有聚点，则 $f_1\equiv f_2$。
+\end{proposition}
+
+\begin{definition}[亚纯函数]
+$X$ 上的\emph{亚纯函数}指 $f\in\Ocal(X')$，其中 $X'\subset X$ 开，
+满足：(i) $X\setminus X'$ 离散；(ii) 任何 $p\in X\setminus X'$ 是 $f$ 的极点。
+亚纯函数全体记 $\Mscr(X)$。
+\end{definition}
+
+\begin{theorem}\label{thm:mero-to-P1}
+$f\in\Mscr(X)$ 在极点处补值 $\infty$ 后属于 $\Ocal(X,\PP^1)$；反之，
+$f\in\Ocal(X,\PP^1)$ 要么 $\equiv\infty$，要么属于 $\Mscr(X)$。
+\end{theorem}
+
+\begin{theorem}[全纯映射的局部行为]
+$f\in\Ocal(X,Y)$ 非常值，$a\in X$，$b=f(a)$。
+存在 $k\in\Z^+$ 与坐标 $\varphi, \psi$，$\varphi(a)=\psi(b)=0$，使
+$\psi\circ f\circ\varphi^{-1}(z)=z^k$。$k$ 称 $f$ 在 $a$ 处的\emph{重数}。
+\end{theorem}
+
+\begin{corollary}\label{cor:open-max}
+全纯非常值映射开映射；$f\in\Ocal(X,Y)$ 单 $\Rightarrow$ $f\colon X\to f(X)$ 双全纯；
+非常值 $f\in\Ocal(X)$ 不能在内部取最大模。
+\end{corollary}
+
+\begin{theorem}\label{thm:compact-image}
+$X$ 紧 Riemann 面，$f\in\Ocal(X,Y)$ 非常值，则 $f$ 满且 $Y$ 紧。
+\end{theorem}
+
+\begin{corollary}
+$X$ 紧 Riemann 面 $\Rightarrow$ $\Ocal(X)=\C$（全局全纯函数为常数）；
+$\Mscr(\PP^1)$ 中非常值元为有理函数；Liouville 定理；代数学基本定理。
+\end{corollary}
+
+\begin{definition}[双周期函数]
+$\Gamma=\Z\omega_1+\Z\omega_2\subset\C$ 是格。$f\in\Mscr(\C)$ \emph{$\Gamma$-双周期}指
+$f(z+\omega)=f(z), \forall\omega\in\Gamma$。等价地，$f$ 因子化为
+$F\in\Mscr(\C/\Gamma)$，$f=F\circ\pi$。
+\end{definition}
+
+\begin{theorem}\label{thm:doubly-periodic}
+$f\in\Ocal(\C)$ 双周期 $\Rightarrow$ $f$ 常数；$f\in\Mscr(\C)$ 双周期非常值 $\Rightarrow$
+$f(\C)=\PP^1$。
+\end{theorem}
+
+\begin{example}[Weierstrass $\wp$]
+$\wp(z):=\dfrac{1}{z^2}+\sum_{\omega\in\Gamma\setminus\{0\}}\!\!\!
+\Bigl[\dfrac{1}{(z-\omega)^2}-\dfrac{1}{\omega^2}\Bigr]$
+为 $\Gamma$-双周期亚纯函数。$[z]\mapsto[1:\wp(z):\wp'(z)]$ 给出
+$\C/\Gamma\hookrightarrow\PP^2$ 的全纯嵌入。
+\end{example}
+
+\section{Riemann 面上的微积分}
+
+\begin{definition}[Wirtinger 算子与微分形式]
+$U\subset\C$ 开，$z=x+iy$。
+\[\partial_z=\tfrac12(\partial_x-i\partial_y),\quad
+\partial_{\bar z}=\tfrac12(\partial_x+i\partial_y).\]
+$f\in\Ocal(U)\iff\partial_{\bar z}f=0$。$U$ 上 $1$-形式可表为
+$\varphi\,dz+\psi\,d\bar z$。
+
+$X$ 上\emph{光滑函数} $\Ecal(X)$：$f\in\Ecal(X)$ 指对每坐标
+$z\colon U\to V$，存在 $\widetilde f\in\Ecal(V)$ 使 $f=\widetilde f\circ z$。
+
+$X$ 上\emph{光滑 $1$-形式} $\Ecal^1(X)$：相对复图表 $\scrU=\{(U,z_U)\}$
+给出 $f_U,g_U\in\Ecal(U)$ 使
+$f_U dz_U+g_U d\bar z_U=f_{U'}dz_{U'}+g_{U'}d\bar z_{U'}$ 在 $U\cap U'$ 上成立。
+若全部 $g_U\equiv 0$（resp.\ $f_U\equiv 0$），则称为\emph{$(1,0)$-形式}
+（resp.\ \emph{$(0,1)$-形式}），全体记 $\Ecal^{(1,0)}(X)$（resp.\ $\Ecal^{(0,1)}(X)$）。
+\end{definition}
+
+\begin{example}\label{ex:dprime}
+$f\in\Ecal(X)$ 时局部地
+\[df=\partial_z f\,dz+\partial_{\bar z}f\,d\bar z,\quad
+d'f=\partial_z f\,dz,\quad d''f=\partial_{\bar z}f\,d\bar z.\]
+$d=d'+d''$；$f\in\Ocal(X)\iff d''f=0$（Cauchy--Riemann）。$\Omega(X)$ 记
+$X$ 上\emph{全纯 $1$-形式}全体，局部表 $f\,dz, f\in\Ocal$。
+\end{example}
+
+\begin{definition}[留数]
+$a\in X$，$\omega\in\Omega(X\setminus\{a\})$。坐标 $(U,z)$，$z(a)=0$，
+$\omega=f(z)dz$。
+\[\Res_a\omega:=\frac{1}{2\pi i}\oint_{|z|=\varepsilon}f(z)\,dz=c_{-1},
+\quad f=\sum_n c_n z^n.\]
+\end{definition}
+
+\begin{lemma}
+$\Res_a\omega$ 与坐标选取无关。
+\end{lemma}
+
+\begin{definition}[亚纯 $1$-形式 / Abel 微分]
+$\omega$ 亚纯指 $\omega\in\Omega(X')$，$X\setminus X'$ 离散，
+$X\setminus X'$ 中点都是 $\omega$ 的极点。全体记 $\Mscr^1(X)$。
+\end{definition}
+
+\begin{definition}[$2$-形式与外微分]
+$\Ecal^2(X)$ 局部 $f(z)\,dz\wedge d\bar z$。
+$d\colon\Ecal^1\to\Ecal^2$，$fdz+gd\bar z\mapsto df\wedge dz+dg\wedge d\bar z$；
+$d', d''$ 类似。$d=d'+d''$。
+\end{definition}
+
+\begin{proposition}\label{prop:diff-properties}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $d^2=(d')^2=(d'')^2=0$；故 $d'd''=-d''d'$。
+\item Leibniz：$d(f\omega)=df\wedge\omega+f\,d\omega$（$d', d''$ 同理）。
+\item $\Ecal^{(1,0)}\cap\Ker d=\Omega$。
+\item 局部 $d'd''f=\partial_z\partial_{\bar z}f\,dz\wedge d\bar z$；$f$ 调和指 $d'd''f=0$。
+\end{enumerate}
+\end{proposition}
+
+\begin{definition}[拉回]
+$F\in\Ocal(X,Y)$。$F^*(fdz+gd\bar z):=(f\circ F)\,dF+(g\circ F)\,d\bar F$；
+$F^*$ 与 $d, d', d''$ 交换。
+\end{definition}
+
+\begin{definition}[积分]
+$X$ 上分段光滑曲线 $c\colon[0,1]\to X$，$\omega\in\Ecal^1(X)$，$\int_c\omega$ 局部坐标
+分段定义。仿紧时 $\int_X\omega:=\sum_k\int_X\chi_k\omega$，$\{\chi_k\}$ 单位分解。
+\end{definition}
+
+\begin{theorem}[Newton--Leibniz]
+$F\in\Ecal(X)$，$\int_c dF=F\circ c\big|_0^1$。
+\end{theorem}
+
+\begin{theorem}[留数定理]\label{thm:residue}
+$X$ 紧 Riemann 面，$a_1,\dots,a_n\in X$。
+$\forall\omega\in\Omega(X\setminus\{a_1,\dots,a_n\})$，$\sum_k\Res_{a_k}\omega=0$。
+\end{theorem}
+
+\begin{lemma}\label{lem:int-d-zero}
+$\omega\in\Ecal^1(X)$ 紧支集 $\Rightarrow$ $\int_X d\omega=0$。
+\end{lemma}
+
+\begin{corollary}\label{cor:zeros-poles}
+$X$ 紧 Riemann 面，$f\in\Mscr(X)$ 非常值，则 $\#f^{-1}(0)=\#f^{-1}(\infty)$
+（计重数）。
+\end{corollary}
+
+\begin{lemma}[Poincaré 引理]\label{lem:poincare}
+$U=\{|z|<R\}$，$0<R\le\infty$。$\omega\in\Ecal^1(U)$，$d\omega=0$ $\Rightarrow$
+$\exists F\in\Ecal(U)$，$dF=\omega$。
+\end{lemma}
+
+\begin{proposition}\label{prop:dbar-cpct}
+$g\in C^\infty_0(\C)$ $\Rightarrow$ $\exists f\in\Ecal(\C)$，$\partial_{\bar z}f=g$；
+显式地 $f(z)=\dfrac{1}{2\pi i}\int_\C\dfrac{g(\zeta)\,d\zeta\wedge d\bar\zeta}{\zeta-z}$。
+\end{proposition}
+
+\begin{lemma}[Dolbeault--Grothendieck]\label{lem:dolbeault}
+$U=\{|z|<R\}\subset\C$，$\omega\in\Ecal^{(0,1)}(U)$ $\Rightarrow$
+$\exists f\in\Ecal(U)$，$d''f=\omega$。
+\end{lemma}
+
+\begin{corollary}
+$U$ 上任意光滑 $g$，$\exists$ 光滑 $f$ 使 $g=\partial_z\partial_{\bar z}f$。
+\end{corollary}
+
+\section{层（Sheaf）}
+
+\begin{definition}[预层、层]
+$X$ 拓扑空间，$\mathscr T$ 为开集全体。$X$ 上一个\emph{预层}
+$(\scrF,\rho)$ 满足：(i) 每个 $\scrF(U)$ 是 Abel 群；(ii) $\rho^U_V\colon\scrF(U)\to\scrF(V)$
+（$V\subset U$）是群同态，$\rho^U_U=\id$，$\rho^V_W\circ\rho^U_V=\rho^U_W$。
+通常写 $\rho^U_V(f)=f|_V$。
+
+\emph{层}：在预层基础上额外满足，对每个开覆盖 $U=\bigcup_\alpha U_\alpha$：
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item 局部决定全局：$f|_{U_\alpha}=g|_{U_\alpha},\forall\alpha\Rightarrow f=g$；
+\item 拼接原理：相容的局部截面 $f_\alpha\in\scrF(U_\alpha)$，$f_\alpha|_{U_\alpha\cap U_\beta}=
+  f_\beta|_{U_\alpha\cap U_\beta}$，则存在 $f\in\scrF(U)$ 使 $f|_{U_\alpha}=f_\alpha$。
+\end{enumerate}
+\end{definition}
+
+\begin{example}\label{ex:sheaves}
+Riemann 面上常用层：连续函数 $\mathcal C$，光滑函数 $\Ecal$，
+$\Ecal^{(1,0)}, \Ecal^{(0,1)}$；全纯 $\Ocal$、亚纯 $\Mscr$、全纯 $1$-形式 $\Omega$、亚纯 $1$-形式
+$\Mscr^1$；$\Ocal^*=\Ocal(\,\cdot\,,\C^*)$，$\Mscr^*$。
+\end{example}
+
+\begin{example}[预层而非层]
+$X$ 上常值预层 $\scrG(U)=\Z$（$U\ne\varnothing$），$\rho^U_V=\id$ 但 $V\ne\varnothing$
+时；$X$ 含两不交非空开集时拼接失败。
+\end{example}
+
+\begin{definition}[茎与芽]
+$a\in X$。等价关系：$f\in\scrF(U), g\in\scrF(V), a\in U\cap V$，
+$f\sim_a g$ 指存在 $W\subset U\cap V$，$a\in W$，$f|_W=g|_W$。
+\emph{$\scrF$ 在 $a$ 处的茎} $\scrF_a:=\bigsqcup_{U\ni a}\scrF(U)/\!\sim_a$。
+$\rho_a\colon\scrF(U)\to\scrF_a$，$f\mapsto[f]$，称 $\rho_a(f)$ 为 $f$ 在 $a$ 处的\emph{芽}。
+\end{definition}
+
+\begin{example}
+$X\subset\C$ 区域，$\Ocal_a\cong\C\{z-a\}$（收敛幂级数环）。
+\end{example}
+
+\begin{definition}[层空间]
+$|\scrF|:=\bigsqcup_{a\in X}\scrF_a$。投射 $P\colon|\scrF|\to X$，
+$\varphi\in\scrF_a\mapsto a$。对 $f\in\scrF(U)$ 令 $[U,f]:=\{\rho_a(f)\colon a\in U\}\subset|\scrF|$。
+\end{definition}
+
+\begin{theorem}\label{thm:sheaf-space}
+$\{[U,f]\}$ 是 $|\scrF|$ 的拓扑基，$P\colon|\scrF|\to X$ 是局部同胚。
+\end{theorem}
+
+\begin{definition}[恒等原理]
+预层 $\scrF$ 满足\emph{恒等原理}：对任意区域 $Y\subset X$ 与 $f,g\in\scrF(Y)$，
+若 $\rho_a(f)=\rho_a(g)$ 在某点 $a\in Y$ 成立，则 $f\equiv g$。
+\end{definition}
+
+\begin{example}
+$\Ocal, \Omega$ 满足恒等原理；$\Ecal, \Ecal^1$ 不满足。
+\end{example}
+
+\begin{theorem}\label{thm:Hausdorff-sheaf-space}
+$X$ 局部连通 Hausdorff，$\scrF$ 满足恒等原理 $\Rightarrow$ $|\scrF|$ Hausdorff。
+\end{theorem}
+
+\begin{lemma}\label{lem:section-zero-iff-stalk-zero}
+$\scrF$ 是层，$f\in\scrF(U)$。$f=0\iff\rho_x(f)=0,\forall x\in U$。
+\end{lemma}
+
+\begin{remark}
+约定 $|\scrF(\varnothing)|=1$ 是为了使「不交并 $\Rightarrow$ 局部截面拼接成全局截面」
+这个层公理在不连通开集上一致。
+\end{remark}
+
+
+% ====== ch02_cohomology_classical.tex ======
+\chapter{Čech 上同调群（经典版本）}
+
+\begin{remark}[关于本章]
+本章把原讲义「上同调群」一节用与原文契合的初等记号整理。
+所有概念均通过开覆盖、加细、显式上链来呈现，等到第三章再换成
+更现代的层化语言。
+
+讲义在这一节有两个 \emph{隐含动机} 值得提一下，否则定义看起来突兀：
+$H^1(\scrU,\scrF)$ 度量「在覆盖 $\scrU$ 上层 $\scrF$ 的局部相容数据
+是否一定来自一个全局截面」；当所有覆盖的 $H^1$ 一致消失时，
+全局拼接总能完成。把覆盖换得更细只会增多约束，所以应当向加细方向取
+正向极限以得到不依赖于覆盖的对象 $H^1(X,\scrF)$。
+\end{remark}
+
+\section{上链群与一阶上同调}
+
+\begin{definition}[上链群]\label{def:cochain}
+设 $X$ 为拓扑空间，$\scrF$ 为 $X$ 上一个层，$\scrU=\{U_i\}_{i\in I}$
+为开覆盖。对整数 $q\ge 0$，
+\[C^q(\scrU,\scrF):=\prod_{(i_0,\dots,i_q)\in I^{q+1}}
+\scrF(U_{i_0}\cap\cdots\cap U_{i_q}).\]
+其元素 $(f_{i_0\cdots i_q})$ 称为 $q$-\emph{上链}。
+\end{definition}
+
+\begin{definition}[上边缘算子，$q=0,1$]\label{def:coboundary}
+$\delta\colon C^0\to C^1$：
+\[\delta(f_i)_{i\in I}:=(f_i-f_j)_{(i,j)\in I^2},\quad f_i\in\scrF(U_i).\]
+$\delta\colon C^1\to C^2$：
+\[\delta(f_{ij})_{i,j\in I}:=(f_{ij}+f_{jk}-f_{ik})_{(i,j,k)\in I^3}.\]
+（$\delta\circ\delta=0$，请直接展开核对。）
+\end{definition}
+
+\begin{definition}[闭上链、上边缘、上同调]\label{def:H1U}
+\begin{align*}
+Z^1(\scrU,\scrF)&:=\Ker\bigl(\delta\colon C^1\to C^2\bigr),\\
+B^1(\scrU,\scrF)&:=\Im \bigl(\delta\colon C^0\to C^1\bigr),\\
+H^1(\scrU,\scrF)&:=Z^1(\scrU,\scrF)\big/B^1(\scrU,\scrF).
+\end{align*}
+\end{definition}
+
+\begin{remark}\label{rem:cocycle-conventions}
+$(f_{ij})\in Z^1$ 等价于 $f_{ij}+f_{jk}=f_{ik}$ 于 $U_i\cap U_j\cap U_k$。
+特别地令 $i=j=k$ 推出 $f_{ii}=0$；令 $k=i$ 推出 $f_{ij}=-f_{ji}$。
+$(f_{ij})\in B^1$ 当且仅当存在 $(f_i)\in C^0$ 使 $f_{ij}=f_i-f_j$。
+直接验证 $B^1\subset Z^1$。
+\end{remark}
+
+\section{加细与覆盖间的诱导映射}
+
+\begin{remark}[动机]
+$H^1(\scrU,\scrF)$ 表面上依赖于覆盖 $\scrU$。粗的覆盖看不清局部，细的
+覆盖会引入更多三重交、更多 cocycle 条件。为此引入加细，并在加细
+方向取正向极限，定义不依赖于具体覆盖的 $H^1(X,\scrF)$。
+\end{remark}
+
+\begin{definition}[加细]\label{def:refinement}
+$X$ 的开覆盖 $\scrV=\{V_k\}_{k\in K}$ 是 $\scrU=\{U_i\}_{i\in I}$ 的
+\emph{加细}（$\scrV<\scrU$）：每个 $k\in K$ 对应某个 $i=\tau(k)\in I$
+使 $V_k\subset U_{\tau(k)}$。$\tau\colon K\to I$ 称\emph{加细映射}。
+\end{definition}
+
+\begin{definition}[加细诱导的上链映射]\label{def:tauUV}
+固定加细映射 $\tau\colon K\to I$。定义
+\[\tau^\scrU_\scrV\colon C^1(\scrU,\scrF)\to C^1(\scrV,\scrF),\quad
+(f_{ij})\mapsto \bigl(f_{\tau(k)\tau(l)}\big|_{V_k\cap V_l}\bigr).\]
+直接计算：它把 $Z^1$ 映入 $Z^1$、$B^1$ 映入 $B^1$，故诱导
+\[\tau^\scrU_\scrV\colon H^1(\scrU,\scrF)\to H^1(\scrV,\scrF).\]
+\end{definition}
+
+\begin{lemma}[与加细映射选取无关]\label{lem:refinement-indep}
+$\tau^\scrU_\scrV\colon H^1(\scrU,\scrF)\to H^1(\scrV,\scrF)$
+不依赖于 $\tau$ 的选取。
+\end{lemma}
+
+\begin{proof}
+设 $\tilde\tau$ 是另一加细映射。对 $(f_{ij})\in Z^1(\scrU,\scrF)$ 得到的
+两个 $1$-上链 $(g_{kl}), (\tilde g_{kl})$。在 $V_k\subset U_{\tau(k)}\cap U_{\tilde\tau(k)}$
+上定义 $h_k:=f_{\tau(k)\tilde\tau(k)}\in\scrF(V_k)$。在 $V_k\cap V_l$ 上由
+cocycle 关系（\autoref{rem:cocycle-conventions}）展开
+\begin{align*}
+g_{kl}-\tilde g_{kl}
+&=f_{\tau(k)\tau(l)}-f_{\tilde\tau(k)\tilde\tau(l)}\\
+&=f_{\tau(k)\tilde\tau(k)}-f_{\tau(l)\tilde\tau(l)}=h_k-h_l.
+\end{align*}
+故两者相差 $\delta(h_k)\in B^1(\scrV,\scrF)$，模 $B^1$ 后等同。
+\end{proof}
+
+\begin{lemma}[加细映射在上同调上单射]\label{lem:tau-injective}
+$\tau^\scrU_\scrV\colon H^1(\scrU,\scrF)\to H^1(\scrV,\scrF)$ 是单射。
+\end{lemma}
+
+\begin{proof}
+设 $(f_{ij})\in Z^1(\scrU,\scrF)$ 经 $\tau$ 后落入 $B^1(\scrV,\scrF)$，即存在
+$(g_k)\in C^0(\scrV,\scrF)$，$f_{\tau(k)\tau(l)}=g_k-g_l$ 于 $V_k\cap V_l$。
+要证 $(f_{ij})\in B^1(\scrU,\scrF)$。
+
+在 $U_i\cap V_k\cap V_l$ 上，由
+$g_k-g_l=f_{\tau(k)\tau(l)}=f_{\tau(k),i}+f_{i,\tau(l)}=f_{i,\tau(l)}-f_{i,\tau(k)}$
+（cocycle 反对称性），得
+\[g_k+f_{i,\tau(k)}=g_l+f_{i,\tau(l)}.\]
+两边在 $V_k$ 与 $V_l$ 上一致，故由层的拼接原理，存在
+$h_i\in\scrF(U_i)$，$h_i|_{V_k}=g_k+f_{i,\tau(k)}$。
+在 $U_i\cap U_j\cap V_k$ 上，
+\[h_i-h_j=(g_k+f_{i,\tau(k)})-(g_k+f_{j,\tau(k)})=f_{i,\tau(k)}-f_{j,\tau(k)}=f_{ij}.\]
+$k$ 任意 $\Rightarrow$ $f_{ij}=h_i-h_j$ 于 $U_i\cap U_j$，即 $[(f_{ij})]=0$。
+\end{proof}
+
+\section{$H^1(X,\scrF)$ 的定义}
+
+\begin{definition}[正向极限定义]\label{def:H1X}
+在不交并 $\bigsqcup_\scrU H^1(\scrU,\scrF)$ 上引入等价关系：
+$\xi\in H^1(\scrU,\scrF)\sim\eta\in H^1(\scrU',\scrF)$ 当且仅当
+存在共同加细 $\scrV$（$\scrV<\scrU,\scrU'$）使
+$\tau^\scrU_\scrV(\xi)=\tau^{\scrU'}_\scrV(\eta)$。
+
+\[H^1(X,\scrF):=\bigsqcup_\scrU H^1(\scrU,\scrF)\big/\!\sim.\]
+\end{definition}
+
+\begin{remark}[加法良定]
+$x=[\xi], y=[\eta]\in H^1(X,\scrF)$，取共同加细 $\scrV<\scrU,\scrU'$，
+定义 $x+y:=[\tau^\scrU_\scrV(\xi)+\tau^{\scrU'}_\scrV(\eta)]$；
+独立于代表元与共同加细的选取（直接验证）。
+\end{remark}
+
+\begin{proposition}[典则映射单射]\label{prop:H1U-into-H1X}
+$H^1(\scrU,\scrF)\to H^1(X,\scrF), \xi\mapsto[\xi]$ 是单射。
+\end{proposition}
+
+\begin{proof}
+$[\xi]=[\eta]$ 给出共同加细 $\scrV$ 使 $\tau^\scrU_\scrV(\xi)=\tau^\scrU_\scrV(\eta)$；
+由 \autoref{lem:tau-injective}，$\tau^\scrU_\scrV$ 单射，故 $\xi=\eta$。
+\end{proof}
+
+\begin{proposition}\label{prop:H1X-zero-iff}
+$H^1(X,\scrF)=0\iff H^1(\scrU,\scrF)=0$ 对每个开覆盖 $\scrU$ 都成立。
+\end{proposition}
+
+\section{光滑函数层与圆盘上的消失}
+
+\begin{theorem}[$\Ecal$ 是细层]\label{thm:H1E-zero}
+$X$ 是 Riemann 面，$\Ecal$ 是光滑函数层，则 $H^1(X,\Ecal)=0$。
+\end{theorem}
+
+\begin{proof}
+取局部有限开覆盖 $\scrU=\{U_i\}$ 和从属于它的单位分解 $\{\chi_i\}$。
+对 $(f_{ij})\in Z^1(\scrU,\Ecal)$ 定义
+\[g_i:=\sum_j\chi_j f_{ij}\in\Ecal(U_i).\]
+（$\chi_j f_{ij}\in\Ecal(U_i)$ 因为 $\chi_j$ 在 $\overline{U_j}$ 外为零，
+所以可以零延拓。）在 $U_i\cap U_j$ 上：
+\[g_i-g_j=\sum_k\chi_k(f_{ik}-f_{jk})=\sum_k\chi_k f_{ij}=f_{ij}.\]
+故 $(f_{ij})\in B^1$，$H^1(\scrU,\Ecal)=0$。
+由 \autoref{prop:H1X-zero-iff} 即得。
+\end{proof}
+
+\begin{theorem}[圆盘消失]\label{thm:disc-vanish}
+$X=\{|z|<R\}$，$0<R\le\infty$。则
+\[H^1(X,\C)=0,\quad H^1(X,\Z)=0,\quad H^1(X,\Ocal)=0.\]
+\end{theorem}
+
+\begin{proof}
+取 $\scrU=\{U_i\}$ 开覆盖。
+
+\textbf{($\C$).} $(C_{ij})\in Z^1(\scrU,\C)\subset Z^1(\scrU,\Ecal)$。
+由 \autoref{thm:H1E-zero}，$C_{ij}=f_i-f_j$，$f_i\in\Ecal(U_i)$。
+$0=dC_{ij}=df_i-df_j$ 给出全局 $1$-形式 $\omega|_{U_i}=df_i\in\Ecal^1(X)$，
+$d\omega=0$。Poincar\'e 引理 $\Rightarrow\omega=df, f\in\Ecal(X)$。
+令 $C_i:=f_i-f$，$dC_i=0$ 于 $U_i$（$U_i$ 连通时即 $C_i\in\C$；
+若不连通在每分支上独立讨论），$C_{ij}=C_i-C_j$。
+
+\textbf{($\Z$).} $(a_{jk})\in Z^1(\scrU,\Z)\subset Z^1(\scrU,\C)$。
+由 ($\C$)，$a_{jk}=C_j-C_k$。$1=e^{2\pi i a_{jk}}=e^{2\pi i(C_j-C_k)}$
+推出 $e^{2\pi iC_j}\equiv b\ne 0$。取 $C\in\C$ 使 $b=e^{2\pi iC}$，
+$a_j:=C_j-C$。$e^{2\pi i a_j}=1\Rightarrow a_j\in\Z$；$a_{jk}=a_j-a_k$。
+
+\textbf{($\Ocal$).} $(f_{ij})\in Z^1(\scrU,\Ocal)\subset Z^1(\scrU,\Ecal)$。
+由 \autoref{thm:H1E-zero}，$f_{ij}=f_i-f_j$，$f_i\in\Ecal(U_i)$。
+$d''f_{ij}=0$ 给出 $\omega|_{U_i}=d''f_i\in\Ecal^{(0,1)}(X)$。
+Dolbeault 引理 $\Rightarrow\omega=d''f, f\in\Ecal(X)$。
+令 $g_i:=f_i-f\in\Ocal(U_i)$（因 $d''g_i=0$），$f_{ij}=g_i-g_j\in B^1(\scrU,\Ocal)$。
+\end{proof}
+
+\section{Leray 定理}
+
+\begin{remark}[动机]
+\autoref{def:H1X} 把 $H^1(X,\scrF)$ 定义成在所有开覆盖上的正向极限，
+计算时不实用。Leray 定理把这个极限缩到\emph{一个}「足够好」的覆盖上：
+若每个 $U_i$ 单独看 $H^1(U_i,\scrF)$ 已经消失，那么 $H^1(\scrU,\scrF)$
+就计算了 $H^1(X,\scrF)$。这给了 $\PP^1$ 上 $H^1(\PP^1,\Ocal)=0$ 的实算路径。
+\end{remark}
+
+\begin{theorem}[Leray]\label{thm:leray}
+$X$ 拓扑空间，$\scrF$ 层，$\scrU=\{U_i\}_{i\in I}$ 开覆盖。若
+$H^1(U_i,\scrF)=0$ 对每个 $i$ 成立，则
+\[H^1(X,\scrF)\cong H^1(\scrU,\scrF).\]
+\end{theorem}
+
+\begin{proof}
+由 \autoref{prop:H1U-into-H1X}，$H^1(\scrU,\scrF)\to H^1(X,\scrF)$ 单射。
+余下证：对任何加细 $\scrV<\scrU$，$\tau^\scrU_\scrV$ 满（再结合
+\autoref{lem:tau-injective} 给出同构）。
+
+设 $(f_{\alpha\beta})\in Z^1(\scrV,\scrF)$，要找 $(F_{ij})\in Z^1(\scrU,\scrF)$
+与 $\tau$ 使 $(F_{\tau(\alpha)\tau(\beta)})-(f_{\alpha\beta})\in B^1(\scrV,\scrF)$。
+
+\textbf{(a) 局部解.}
+对每个 $i$，开覆盖 $U_i\cap\scrV:=\{U_i\cap V_\alpha\}_\alpha$ 给出
+$U_i$ 的开覆盖。$(f_{\alpha\beta}|_{U_i\cap V_\alpha\cap V_\beta})$ 落入
+$Z^1(U_i\cap\scrV,\scrF)$。由 $H^1(U_i,\scrF)=0$ 与
+\autoref{prop:H1X-zero-iff}，存在 $g_{i\alpha}\in\scrF(U_i\cap V_\alpha)$
+使 $f_{\alpha\beta}=g_{i\alpha}-g_{i\beta}$ 于 $U_i\cap V_\alpha\cap V_\beta$。
+
+\textbf{(b) 拼接 $F_{ij}$.} 在 $U_i\cap U_j\cap V_\alpha\cap V_\beta$ 上，
+$g_{j\alpha}-g_{i\alpha}=g_{j\beta}-g_{i\beta}$（差等于 $f_{\alpha\beta}-f_{\alpha\beta}=0$）。
+故由层的拼接原理可定义
+\[F_{ij}|_{U_i\cap U_j\cap V_\alpha}:=g_{j\alpha}-g_{i\alpha}\in\scrF(U_i\cap U_j).\]
+直接核对 $(F_{ij})\in Z^1(\scrU,\scrF)$。
+
+\textbf{(c) 联接到 $(f_{\alpha\beta})$.}
+取任意加细映射 $\tau\colon$（即 $V_\alpha\subset U_{\tau(\alpha)}$）。
+令 $h_\alpha:=g_{\tau(\alpha),\alpha}\in\scrF(V_\alpha)$。在 $V_\alpha\cap V_\beta$ 上：
+\begin{align*}
+F_{\tau(\alpha)\tau(\beta)}-f_{\alpha\beta}
+&=(g_{\tau(\beta),\alpha}-g_{\tau(\alpha),\alpha})-(g_{\tau(\beta),\alpha}-g_{\tau(\beta),\beta})\\
+&=g_{\tau(\beta),\beta}-g_{\tau(\alpha),\alpha}=h_\beta-h_\alpha,
+\end{align*}
+即模 $B^1(\scrV,\scrF)$ 后两者相同。
+\end{proof}
+
+\begin{theorem}\label{thm:H1P1O}
+$H^1(\PP^1,\Ocal)=0$。
+\end{theorem}
+
+\begin{proof}
+$U_1=\PP^1\setminus\{\infty\}\cong\C$，$U_2=\PP^1\setminus\{0\}\cong\C$。
+由 \autoref{thm:disc-vanish}，$H^1(U_i,\Ocal)=0$。
+由 \autoref{thm:leray}，$H^1(\PP^1,\Ocal)\cong H^1(\scrU,\Ocal)$，$\scrU=\{U_1,U_2\}$。
+$U_1\cap U_2=\C^*$。任意 $f_{12}\in\Ocal(\C^*)$ 有 Laurent 展开
+$f_{12}(z)=\sum_{n\in\Z}a_n z^n$；分裂
+\[f_1(z):=\sum_{n\ge 0}a_n z^n\in\Ocal(U_1),\quad
+f_2(z):=-\sum_{n\le -1}a_n z^n\in\Ocal(U_2),\]
+则 $f_{12}=f_1-f_2\in B^1(\scrU,\Ocal)$，故 $H^1(\scrU,\Ocal)=0$。
+\end{proof}
+
+\begin{proposition}\label{prop:H0}
+对任意层 $\scrF$，$H^0(X,\scrF)\cong\scrF(X)$。
+\end{proposition}
+
+\begin{proof}
+$(f_i)\in Z^0(\scrU,\scrF)\iff f_i-f_j=0\iff f_i=f_j$ 于 $U_i\cap U_j$。
+由层的局部决定性与拼接原理，等同于 $\scrF(X)$。
+\end{proof}
+
+
+% ====== ch03_cohomology_modern.tex ======
+\chapter{Čech 上同调群（现代版本）}
+
+\begin{remark}[关于本章]
+本章给出第二章的现代化重写。两点不同：
+\begin{enumerate}[label=(\arabic*)]
+\item 把所有「在某点附近成立」的论证统一通过\emph{茎}与\emph{芽}书写，
+  避免每条引理重复使用 $V_\alpha$ 的反复展开。
+\item 用「层的 acyclic 分解」一次性证明 $H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$，
+  不再走加细--Leray--$\PP^1$ 的折路。
+\end{enumerate}
+所有结论与第二章相同；本章不重复任何已经被精简掉的细节。
+\end{remark}
+
+\section{茎层面的形式化}
+
+\begin{definition}[层同态在茎上的诱导]\label{def:stalk-hom}
+层同态 $\alpha\colon\scrF\to\scrG$ 给出茎层面的群同态
+$\alpha_x\colon\scrF_x\to\scrG_x$，$[s]\mapsto[\alpha(s)]$。
+$\alpha$ 称\emph{单射}（resp.\ \emph{满射}）若每个 $\alpha_x$ 单
+（resp.\ 满）。短列 $0\to\scrF\to\scrG\to\scrH\to 0$ 称\emph{正合}指
+对每个 $x$ 茎序列正合。
+\end{definition}
+
+\begin{remark}[重要的不对称]
+$\alpha\colon\scrF\to\scrG$ 满（茎层面）不蕴含
+$\alpha_U\colon\scrF(U)\to\scrG(U)$ 满。这是因为「局部解」可以在每个
+小邻域上找到，但不一定能拼接成一个全局截面。这一不对称正是
+$H^1$ 不消失的来源。
+\end{remark}
+
+\begin{lemma}[左正合]\label{lem:left-exact}
+设 $0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH$
+正合。对每个开集 $U$，
+\[0\to\scrF(U)\xrightarrow{\alpha_U}\scrG(U)\xrightarrow{\beta_U}\scrH(U)\]
+正合。
+\end{lemma}
+
+\begin{proof}
+\textbf{$\alpha_U$ 单.} $\alpha_U(f)=0\Rightarrow\alpha_x(f_x)=0,\forall x\Rightarrow f_x=0$（茎单），
+即每点附近 $f|_{V_x}=0$，由层公理 $f=0$。
+
+\textbf{$\Im\alpha_U\subset\Ker\beta_U$.} $\beta_U\alpha_U(f)$ 在每点茎上 $=0$，
+故每点附近 $=0$，由层公理 $=0$。
+
+\textbf{$\Ker\beta_U\subset\Im\alpha_U$.} $\beta_U(g)=0$。每点 $x$ 茎上有
+$g_x\in\Ker\beta_x=\Im\alpha_x$，故存在 $V_x\ni x$ 与 $f_x\in\scrF(V_x)$，
+$\alpha(f_x)=g|_{V_x}$。在 $V_x\cap V_y$ 上 $\alpha(f_x-f_y)=0$，由茎单
+$f_x=f_y$；用层的拼接原理得到全局 $f$，$\alpha(f)=g$。
+\end{proof}
+
+\section{细层与 acyclic 分解}
+
+\begin{definition}[细层]\label{def:fine}
+$X$ 上的层 $\scrF$ 称\emph{细的}：对任意局部有限开覆盖
+$\scrU=\{U_i\}$，存在层同态族 $\eta_i\colon\scrF\to\scrF$ 使
+$\sum_i\eta_i=\id$ 且 $\supp\eta_i\subset U_i$。
+\end{definition}
+
+\begin{example}\label{ex:E-fine}
+$\Ecal, \Ecal^{(1,0)}, \Ecal^{(0,1)}, \Ecal^2$ 都是细层：取从属于 $\scrU$
+的单位分解 $\{\chi_i\}$，$\eta_i\colon f\mapsto\chi_i f$。$\Ocal, \Omega$
+\emph{不}是细层（乘以光滑函数破坏全纯性）。
+\end{example}
+
+\begin{theorem}[细层 $H^1$ 消失]\label{thm:fine-acyclic}
+$\scrF$ 细 $\Rightarrow$ $H^1(X,\scrF)=0$。
+\end{theorem}
+
+\begin{proof}
+取局部有限覆盖 $\scrU=\{U_i\}$ 与对应的 $\eta_i$。对
+$(f_{ij})\in Z^1(\scrU,\scrF)$ 令 $g_i:=\sum_j\eta_j(f_{ij})\in\scrF(U_i)$
+（$\eta_j(f_{ij})$ 在 $\supp\eta_j$ 之外可零延拓）。
+\[g_i-g_j=\sum_k\eta_k(f_{ik}-f_{jk})=\sum_k\eta_k(f_{ij})=f_{ij}.\]
+故 $H^1(\scrU,\scrF)=0$。任意覆盖均可加细到局部有限覆盖，故
+$H^1(X,\scrF)=0$。
+\end{proof}
+
+\begin{remark}
+此即第二章 \autoref{thm:H1E-zero}（$H^1(X,\Ecal)=0$）的概念性版本：
+关键不是 $\Ecal$ 本身，而是「带单位分解结构」。
+\end{remark}
+
+\section{长正合列与 acyclic 分解原理}
+
+下面这条结果只用 \autoref{lem:left-exact} 与 $H^1$ 的定义。
+
+\begin{theorem}[acyclic 分解]\label{thm:acyclic-resolution}
+设 $0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合，
+$H^1(X,\scrG)=0$。则
+\[H^1(X,\scrF)\cong \scrH(X)\big/\beta\bigl(\scrG(X)\bigr).\]
+\end{theorem}
+
+（本定理的连接同态 $\delta^*$ 与正合列证明放到第四章 \autoref{ch:long-exact}；
+此处仅引用结论。）
+
+\begin{theorem}[Dolbeault]\label{thm:dolbeault-iso}
+$X$ 是 Riemann 面。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)\big/d''\Ecal(X)$。
+\item $H^1(X,\Omega)\cong\Ecal^2(X)\big/d\Ecal^{(1,0)}(X)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 短正合列 $0\to\Ocal\hookrightarrow\Ecal\xrightarrow{d''}\Ecal^{(0,1)}\to 0$
+（茎正合：每点局部由 Dolbeault 引理 \autoref{lem:dolbeault} 给 $d''$ 满）。
+$\Ecal$ 细，$H^1(X,\Ecal)=0$（\autoref{thm:fine-acyclic}）。代入
+\autoref{thm:acyclic-resolution}。
+
+(2) 同理对 $0\to\Omega\hookrightarrow\Ecal^{(1,0)}\xrightarrow{d}\Ecal^2\to 0$；
+此处 $d$ 茎正合也由 Dolbeault 引理（设 $\Phi=g\,dz\wedge d\bar z$，
+要解 $df=\Phi$，$f=h\,dz$，$\partial_{\bar z}h=g$）。$\Ecal^{(1,0)}$ 细。
+\end{proof}
+
+\begin{corollary}\label{cor:disc-O-vanish}
+$X=\{|z|<R\}$ $\Rightarrow$ $H^1(X,\Ocal)=0$。
+\end{corollary}
+
+\begin{proof}
+\autoref{lem:dolbeault} $\Rightarrow$ $d''\Ecal(X)=\Ecal^{(0,1)}(X)$。
+代入 \autoref{thm:dolbeault-iso} (1)。
+\end{proof}
+
+\begin{theorem}[de Rham]\label{thm:deRham}
+$\operatorname{Rh}^1(X):=\Ker(d\colon\Ecal^1\to\Ecal^2)\big/d\Ecal(X)$。
+\[H^1(X,\C)\cong\operatorname{Rh}^1(X).\]
+\end{theorem}
+
+\begin{proof}
+$0\to\C\hookrightarrow\Ecal\xrightarrow{d}\Ker(d\colon\Ecal^1\to\Ecal^2)\to 0$ 茎
+正合（局部 Poincaré 引理 \autoref{lem:poincare}），$\Ecal$ 细。
+代入 \autoref{thm:acyclic-resolution}。
+\end{proof}
+
+\section{$\PP^1$ 上的消失}
+
+\begin{theorem}\label{thm:H1P1O-modern}
+$H^1(\PP^1,\Ocal)=0$。
+\end{theorem}
+
+\begin{proof}
+由 \autoref{thm:dolbeault-iso} (1)，要证
+$d''\colon\Ecal(\PP^1)\to\Ecal^{(0,1)}(\PP^1)$ 满。
+设 $\omega\in\Ecal^{(0,1)}(\PP^1)$。$\PP^1=U_1\cup U_2$（
+\autoref{ex:basic-rs}），每个 $U_j\cong\C$ 是圆盘。
+
+由 \autoref{lem:dolbeault}，存在 $f_j\in\Ecal(U_j)$，$d''f_j=\omega|_{U_j}$。
+$d''(f_1-f_2)=0$ 于 $U_1\cap U_2=\C^*$，故 $f_1-f_2\in\Ocal(\C^*)$；
+Laurent 展开 $f_1-f_2=\sum_{n\in\Z}a_n z^n$，分裂
+\[g_1:=\sum_{n\ge 0}a_n z^n\in\Ocal(U_1),\quad
+g_2:=-\sum_{n\le -1}a_n z^n\in\Ocal(U_2),\]
+$f_1-f_2=g_1-g_2$ 于 $\C^*$。令 $\widetilde f_j:=f_j-g_j$，则
+$\widetilde f_1=\widetilde f_2$ 于 $U_1\cap U_2$，由层的拼接原理得
+$\widetilde f\in\Ecal(\PP^1)$，$d''\widetilde f=\omega$。
+\end{proof}
+
+\begin{remark}[与第二章方法对比]
+第二章证 $H^1(\PP^1,\Ocal)=0$ 走「Leray + Laurent 分裂」，需要证
+$H^1(\scrU,\Ocal)$ 与 $H^1(\PP^1,\Ocal)$ 通过 Leray 同构再化归。
+本章直接走 Dolbeault 同构，证明的核心还是 Laurent 分裂，但被搬到
+$d''$ 求解的这一步——逻辑上更短，但本质内容（Laurent 分裂）相同。
+\end{remark}
+
+\section{比较 \v{C}ech 与导出函子}
+
+\begin{remark}[本章未触及但值得知道]
+现代代数几何把 $H^q(X,\scrF)$ 定义为「$\scrF$ 经过\emph{内射分解}后取
+$\Gamma(X,\cdot)$ 的导出函子」。在仿紧 Hausdorff 拓扑空间（特别是 Riemann 面）上，
+\v{C}ech 上同调与导出函子上同调对每个 \emph{abelian} 层都重合
+（这在更高 $q$ 上需要 $X$ 仿紧 Hausdorff；$q=0,1$ 总是无条件成立）。
+本笔记不需要这层抽象，仅提及作为后续读 Hartshorne / Godement 时的接口。
+\end{remark}
+
+\begin{remark}[$H^1(X,\Ocal^*)$ 与线丛]
+原讲义没展开但值得记住的事实：$H^1(X,\Ocal^*)$ 上的元素与 $X$ 上的
+全纯线丛同构类一一对应。指数序列
+$0\to\Z\to\Ocal\xrightarrow{\exp(2\pi i\cdot)}\Ocal^*\to 0$ 给出
+\[\cdots\to H^1(X,\Z)\to H^1(X,\Ocal)\to H^1(X,\Ocal^*)\xrightarrow{c_1}
+H^2(X,\Z)\to\cdots\]
+其中 $c_1$ 即第一陈类。这条正合列把后续的 Riemann--Roch 与亚纯函数
+存在性问题推到一个非常具象的框架。
+\end{remark}
+
+
+% ====== ch04_long_exact.tex ======
+\chapter{正合上同调列}
+\label{ch:long-exact}
+
+\begin{remark}[关于本章]
+本章给出层短正合列 $0\to\scrF\to\scrG\to\scrH\to 0$ 诱导的六项长正合列
+\[0\to\scrF(X)\to\scrG(X)\to\scrH(X)\xrightarrow{\delta^*}
+H^1(X,\scrF)\to H^1(X,\scrG)\to H^1(X,\scrH).\]
+原讲义把每处正合性单独证明，记号偏散；这里的整理：
+\begin{itemize}[leftmargin=*]
+\item 把所有要用的层论引理（茎正合 $\Rightarrow$ 截面层左正合）单列在 §1，
+  不在长正合列证明中重复展开。
+\item 连接同态 $\delta^*$ 的良定证明，单独成 §3 一段，避免和正合性证明
+  搅在一起。
+\item 把 6 处正合性按「$\delta^*$ 处」「$\alpha^1$ 处」「$\beta^1$ 处」三组写。
+\end{itemize}
+\end{remark}
+
+\section{层同态、核与像}
+
+\begin{definition}[层同态]
+设 $\scrF, \scrG$ 是 $X$ 上的层。\emph{层同态} $\alpha\colon\scrF\to\scrG$
+指一族群同态 $\alpha_U\colon\scrF(U)\to\scrG(U)$，与限制相容：
+$\forall V\subset U$，
+\[\begin{tikzcd}
+\scrF(U)\arrow[r,"\alpha_U"]\arrow[d,"\rho^U_V"'] & \scrG(U)\arrow[d,"\rho^U_V"]\\
+\scrF(V)\arrow[r,"\alpha_V"] & \scrG(V)
+\end{tikzcd}\]
+交换。$\alpha$ 诱导茎层面的群同态 $\alpha_x\colon\scrF_x\to\scrG_x$。
+\end{definition}
+
+\begin{example}\label{ex:morphisms}
+常用的层同态：
+$d\colon\Ecal\to\Ecal^1$，$d''\colon\Ecal\to\Ecal^{(0,1)}$；
+包含 $\Ocal\hookrightarrow\Ecal$，$\C\hookrightarrow\Ecal$，$\Z\hookrightarrow\Ocal$；
+指数 $\exp\colon\Ocal\to\Ocal^*$，$f\mapsto e^{2\pi i f}$。
+\end{example}
+
+\begin{definition}[核与像]
+$\alpha\colon\scrF\to\scrG$ 层同态。
+\[\Ker\alpha(U):=\Ker\alpha_U,\quad
+(\Im\alpha)^{\mathrm{pre}}(U):=\Im\alpha_U.\]
+$\Ker\alpha$ 是层。$\Im\alpha$ 一般只是预层（拼接原理可能失败）；
+当语境需要它是层时取层化。
+\end{definition}
+
+\begin{example}
+$\Ocal=\Ker(\Ecal\xrightarrow{d''}\Ecal^{(0,1)})$；
+$\Omega=\Ker(\Ecal^{(1,0)}\xrightarrow{d}\Ecal^2)$；
+$\Z=\Ker(\Ocal\xrightarrow{\exp}\Ocal^*)$。
+
+$\exp\colon\Ocal\to\Ocal^*$ 在 $\C^*$ 上的预层像 $(\Im\exp)^{\mathrm{pre}}(\C^*)$
+不含 $z\in\Ocal^*(\C^*)$，因为 $\log$ 在 $\C^*$ 全局没有单值分支；
+但是 $z|_{U_+}, z|_{U_-}$（$U_\pm:=\C^*\setminus\R_\mp$）都在像中。
+拼接失败 $\Rightarrow$ 像不是层。
+\end{example}
+
+\section{茎正合与截面层左正合}
+
+\begin{definition}[正合层序列]
+$\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH$ \emph{正合}指
+对每个 $x\in X$，茎序列
+\[\scrF_x\xrightarrow{\alpha_x}\scrG_x\xrightarrow{\beta_x}\scrH_x\]
+正合（$\Im\alpha_x=\Ker\beta_x$）。
+\emph{短正合列} $0\to\scrF\to\scrG\to\scrH\to 0$ 指 $\alpha$ 单射、
+$\beta$ 满射、$\Im\alpha=\Ker\beta$（均在茎上）。
+\end{definition}
+
+\begin{example}\label{ex:ses}
+本笔记重要的短正合列：
+\begin{itemize}[leftmargin=*]
+\item $0\to\Ocal\to\Ecal\xrightarrow{d''}\Ecal^{(0,1)}\to 0$（茎正合 = 局部 Dolbeault）；
+\item $0\to\C\to\Ecal\xrightarrow{d}\Ker(d\colon\Ecal^1\to\Ecal^2)\to 0$（局部 Poincaré）；
+\item $0\to\Omega\to\Ecal^{(1,0)}\xrightarrow{d}\Ecal^2\to 0$；
+\item $0\to\Z\to\Ocal\xrightarrow{\exp}\Ocal^*\to 0$（指数序列；茎正合 = 局部 $\log$ 存在）。
+\end{itemize}
+\end{example}
+
+\begin{lemma}\label{lem:section-injective}
+$\alpha\colon\scrF\to\scrG$ 单射 $\Rightarrow$ 每个 $\alpha_U$ 单射。
+\end{lemma}
+
+\begin{proof}
+$\alpha_U(f)=0$ 给出每点 $\alpha_x(f_x)=0\Rightarrow f_x=0$，
+即每点附近 $f$ 为零，由层公理 $f=0$。
+\end{proof}
+
+\begin{lemma}[左正合]\label{lem:left-exact-section}
+$0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH$ 正合 $\Rightarrow$
+$0\to\scrF(U)\xrightarrow{\alpha_U}\scrG(U)\xrightarrow{\beta_U}\scrH(U)$ 正合。
+\end{lemma}
+
+\begin{proof}
+\autoref{lem:section-injective} 给第一处。
+$\Im\alpha_U\subset\Ker\beta_U$ 因为茎层面已经如此。
+反向：$g\in\scrG(U)$，$\beta_U(g)=0$。每点 $x$ 茎 $g_x\in\Ker\beta_x=\Im\alpha_x$
+给出 $V_x\ni x$ 与 $f^{(x)}\in\scrF(V_x)$，$\alpha(f^{(x)})=g|_{V_x}$。
+两点 $x, y$：$\alpha(f^{(x)}-f^{(y)})=0$ 于 $V_x\cap V_y$，由
+\autoref{lem:section-injective} $f^{(x)}=f^{(y)}$ 于交集；由层的拼接得到
+全局 $f\in\scrF(U)$，$\alpha(f)=g$。
+\end{proof}
+
+\begin{remark}\label{rem:H1-measures-failure}
+$\beta\colon\scrG\to\scrH$ 茎满\emph{不蕴含} $\beta_X$ 满。
+$H^1(X,\scrF)$ 度量的正是 $\beta_X$ 满射的失败程度——这就是
+连接同态 $\delta^*$ 的几何意义。
+\end{remark}
+
+\section{$\alpha$ 在 \v{C}ech 上的诱导}
+
+\begin{definition}[$\alpha^1$]
+$\alpha\colon\scrF\to\scrG$ 与开覆盖 $\scrU$ 给出
+$\alpha_\scrU\colon C^q(\scrU,\scrF)\to C^q(\scrU,\scrG)$，
+$(f_{i_0\cdots i_q})\mapsto(\alpha(f_{i_0\cdots i_q}))$。
+$\alpha_\scrU$ 与 $\delta$ 交换，故诱导
+$\widetilde\alpha_\scrU\colon H^1(\scrU,\scrF)\to H^1(\scrU,\scrG)$，
+继而
+\[\alpha^1\colon H^1(X,\scrF)\to H^1(X,\scrG).\]
+$\alpha^0\colon H^0(X,\scrF)=\scrF(X)\to H^0(X,\scrG)=\scrG(X)$
+就是 $\alpha_X$ 自身（\autoref{prop:H0}）。
+\end{definition}
+
+\section{连接同态 $\delta^*$}
+
+\begin{definition}[连接同态]\label{def:delta-star}
+设 $0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合。
+对 $h\in\scrH(X)$ 构造 $\delta^*h\in H^1(X,\scrF)$ 如下：
+
+\textbf{第 1 步：局部解.} $\beta$ 茎满 $\Rightarrow$ 存在开覆盖
+$\scrU=\{U_i\}$ 与 $g_i\in\scrG(U_i)$ 使 $\beta(g_i)=h|_{U_i}$。
+
+\textbf{第 2 步：差分落入 $\scrF$.} 在 $U_i\cap U_j$ 上
+$\beta(g_i-g_j)=h-h=0$，由 \autoref{lem:left-exact-section} 存在
+唯一的 $f_{ij}\in\scrF(U_i\cap U_j)$ 使 $\alpha(f_{ij})=g_i-g_j$。
+
+\textbf{第 3 步：cocycle.} 在三重交 $U_i\cap U_j\cap U_k$ 上
+$\alpha(f_{ij}+f_{jk}-f_{ik})=(g_i-g_j)+(g_j-g_k)-(g_i-g_k)=0$；
+$\alpha$ 单 $\Rightarrow$ $f_{ij}+f_{jk}-f_{ik}=0$，即
+$(f_{ij})\in Z^1(\scrU,\scrF)$。
+
+定义 $\delta^*h:=[(f_{ij})]\in H^1(X,\scrF)$。
+\end{definition}
+
+\begin{lemma}[$\delta^*$ 良定]\label{lem:delta-well-defined}
+$\delta^*h$ 不依赖 $\scrU$ 与 $\{g_i\}$ 的选取。
+\end{lemma}
+
+\begin{proof}
+（与 $g_i$ 选取无关）固定 $\scrU$，设 $g_i'$ 是另一组选择，
+$f_{ij}'$ 相应。$\beta(g_i-g_i')=0\Rightarrow$ 由
+\autoref{lem:left-exact-section} 存在 $f_i\in\scrF(U_i)$，$\alpha(f_i)=g_i-g_i'$。
+则
+\[\alpha(f_{ij}-f_{ij}')=(g_i-g_j)-(g_i'-g_j')=\alpha(f_i-f_j),\]
+$\alpha$ 单 $\Rightarrow$ $f_{ij}-f_{ij}'=f_i-f_j$，故
+$[(f_{ij})]=[(f_{ij}')]$。
+
+（与 $\scrU$ 选取无关）取 $\scrU, \scrU'$ 的共同加细 $\scrV<\scrU,\scrU'$，
+两边在 $\scrV$ 上的 cocycle 模 $B^1(\scrV,\scrF)$ 相同——同上。
+\end{proof}
+
+\section{长正合列}
+
+\begin{theorem}[六项长正合列]\label{thm:long-exact-six}
+$0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合 $\Rightarrow$
+\[0\to\scrF(X)\xrightarrow{\alpha^0}\scrG(X)\xrightarrow{\beta^0}\scrH(X)
+\xrightarrow{\delta^*}H^1(X,\scrF)\xrightarrow{\alpha^1}H^1(X,\scrG)
+\xrightarrow{\beta^1}H^1(X,\scrH).\]
+\end{theorem}
+
+\begin{proof}
+前三项的正合性是 \autoref{lem:left-exact-section}。下面验证三处新正合性，
+分别记作 \textbf{(A)} $\delta^*$ 处、\textbf{(B)} $\alpha^1$ 处、\textbf{(C)} $\beta^1$ 处。
+
+\medskip
+\textbf{(A) $\Im\beta^0=\Ker\delta^*$.}
+
+$(\subset)$ $h=\beta(g)$，$g\in\scrG(X)$。在 \autoref{def:delta-star} 中
+取 $g_i:=g|_{U_i}$，则 $g_i-g_j=0$，故 $\alpha(f_{ij})=0$，$\alpha$ 单 $\Rightarrow$
+$f_{ij}=0$，$\delta^*h=0$。
+
+$(\supset)$ $\delta^*h=[(f_{ij})]=0$。即存在 $(f_i)\in C^0(\scrU,\scrF)$，
+$f_{ij}=f_i-f_j$。由 $\alpha(f_{ij})=g_i-g_j$ 得
+$g_i-\alpha(f_i)=g_j-\alpha(f_j)$ 在 $U_i\cap U_j$ 上一致；
+由层的拼接原理存在 $g\in\scrG(X)$，$g|_{U_i}=g_i-\alpha(f_i)$。
+$\beta(g)=\beta(g_i)=h$。
+
+\medskip
+\textbf{(B) $\Im\delta^*=\Ker\alpha^1$.}
+
+$(\subset)$ $\delta^*h=[(f_{ij})]$。$\alpha^1[(f_{ij})]=[(\alpha(f_{ij}))]=[(g_i-g_j)]=0$
+（这就是 $B^1(\scrU,\scrG)$）。
+
+$(\supset)$ $\xi\in\Ker\alpha^1$。取代表 $(f_{ij})\in Z^1(\scrU,\scrF)$
+（必要时加细），$\alpha^1\xi=0$ 给出
+$(\alpha(f_{ij}))=(g_i-g_j)\in B^1(\scrU,\scrG)$，$g_i\in\scrG(U_i)$。
+则 $\beta(g_i)-\beta(g_j)=\beta\alpha(f_{ij})=0$，由层的拼接得
+$h\in\scrH(X)$，$h|_{U_i}=\beta(g_i)$。直接核对：用此 $\{g_i\}$ 计算
+$\delta^*h$ 给出 $\xi$ 本身。
+
+\medskip
+\textbf{(C) $\Im\alpha^1=\Ker\beta^1$.}
+
+$(\subset)$ 在 cocycle 上 $\beta\alpha=0$ 在每个 $\scrF(U_i\cap U_j)$ 上为零
+（茎正合 + \autoref{lem:left-exact-section}）。
+
+$(\supset)$ 设 $\eta\in\Ker\beta^1$，代表 $(g_{ij})\in Z^1(\scrU,\scrG)$，
+$\beta^1\eta=0$ 给出 $(\beta(g_{ij}))=(h_i-h_j)\in B^1(\scrU,\scrH)$，
+$h_i\in\scrH(U_i)$。
+
+接下来\emph{加细}：每个 $x\in X$ 落在某个 $U_{\tau(x)}$。$\beta$ 茎满 $\Rightarrow$
+存在 $V_x\subset U_{\tau(x)}$（$x$ 的开邻域）与 $\widehat g_x\in\scrG(V_x)$
+使 $\beta(\widehat g_x)=h_{\tau(x)}|_{V_x}$。令 $\scrV:=\{V_x\}_{x\in X}$，
+这是 $\scrU$ 的加细。
+
+定义 $\widetilde g_{xy}:=g_{\tau(x)\tau(y)}|_{V_x\cap V_y}$；$\eta=[(\widetilde g_{xy})]$
+在 $H^1(\scrV,\scrG)$ 中。修正
+\[\psi_{xy}:=\widetilde g_{xy}-\widehat g_x+\widehat g_y\in\scrG(V_x\cap V_y).\]
+（在 $H^1$ 上仍然代表 $\eta$，因为加了 $-\widehat g_x+\widehat g_y$ 等于
+减去 $\delta(\widehat g_\cdot)\in B^1$。）
+
+核对 $\beta(\psi_{xy})=0$：
+\[\beta(\psi_{xy})=(h_{\tau(x)}-h_{\tau(y)})-h_{\tau(x)}+h_{\tau(y)}=0.\]
+由 \autoref{lem:left-exact-section}，$\psi_{xy}=\alpha(f_{xy})$，
+$f_{xy}\in\scrF(V_x\cap V_y)$。$(\psi_{xy})$ 是 cocycle，$\alpha$ 单 $\Rightarrow$
+$(f_{xy})\in Z^1(\scrV,\scrF)$。故 $\alpha^1[(f_{xy})]=\eta$。
+\end{proof}
+
+\section{推论}
+
+\begin{theorem}[acyclic 中间项]\label{thm:acyclic-mid}
+$0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合，
+$H^1(X,\scrG)=0$ $\Rightarrow$
+\[H^1(X,\scrF)\cong\scrH(X)\big/\beta\bigl(\scrG(X)\bigr).\]
+\end{theorem}
+
+\begin{proof}
+\autoref{thm:long-exact-six} 给
+$\scrG(X)\xrightarrow{\beta_X}\scrH(X)\xrightarrow{\delta^*}H^1(X,\scrF)\to 0$。
+$\delta^*$ 满射 + $\Ker\delta^*=\Im\beta_X$ $\Rightarrow$ 同构性结论。
+\end{proof}
+
+\begin{corollary}[Dolbeault 同构]
+$H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)/d''\Ecal(X)$；
+$H^1(X,\Omega)\cong\Ecal^2(X)/d\Ecal^{(1,0)}(X)$。
+\end{corollary}
+
+\begin{corollary}[de Rham 同构]
+$H^1(X,\C)\cong\operatorname{Rh}^1(X)$。
+\end{corollary}
+
+\begin{remark}
+推论的形式证明在第三章 \autoref{thm:dolbeault-iso}, \autoref{thm:deRham} 中已给出，
+依赖的就是本章的 \autoref{thm:acyclic-mid} 与「细层 acyclic」事实。
+\end{remark}
+
+
+% ====== Finiteness_Rewrite.tex ======
+\chapter{附：紧 Riemann 面上 \texorpdfstring{$H^1(X,\mathcal{O})$}{H¹(X,O)} 的有限性}
+\label{ch:finiteness}
+
+\begin{tcolorbox}[
+  enhanced, breakable,
+  colback=primary!5, colframe=primary!30,
+  left=4mm, right=4mm, top=2mm, bottom=2mm,
+  arc=3mm, boxrule=0.3mm,
+  before skip=10pt, after skip=10pt,
+  fontupper=\small,
+]
+\textbf{摘要.}\quad
+本笔记重写《Riemann Surface I》中关于紧Riemann面上
+$\dim_\C H^1(X,\Ocal)<\infty$ 的有限性定理。第一部分整理 Cartan--Serre 风格的
+\v{C}ech--$L^2$ 经典证明：从 Banach 开映射定理出发，经 Bergman 不等式与
+$L^2$-Schwarz 引理，证明紧 Riemann 面的第一上同调维数有限。第二部分补充
+一个偏 PDE 的现代证明：把 $H^1(X,\Ocal)$ 表示成 $\dbar$ 上同调
+$\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$，再用 Hodge--Kodaira 分解将其等同于
+$\dbar^*$-调和 $(0,1)$-形式空间 $\mathcal{H}^{0,1}$，最后由 G\r{a}rding
+椭圆估计与 Rellich--Kondrachov 紧嵌入推得 $\dim\mathcal{H}^{0,1}<\infty$。
+\end{tcolorbox}
+
+\section{准备与目标}\label{sec:setup}
+
+设 $X$ 是 Riemann 面，$\Ocal$ 表示其上的全纯函数层，$\Ecal$ 表示光滑函数层，
+$\Ecal^{(p,q)}$ 表示 $(p,q)$-型光滑微分形式层。本节固定记号并陈述目标。
+
+\begin{notation}
+对 $X$ 的开覆盖 $\scrU=\{U_i\}_{i\in I}$ 与层 $\scrF$，用
+$Z^1(\scrU,\scrF), B^1(\scrU,\scrF), H^1(\scrU,\scrF)$ 记 \v{C}ech 的
+1-闭链、1-上边缘、1-上同调。\v{C}ech 上同调
+$H^1(X,\scrF):=\varinjlim_{\scrU}H^1(\scrU,\scrF)$ 取所有开覆盖的正向极限。
+$\delta\colon C^0\to C^1$ 是上边界算子 $\delta(f_i)_i=(f_i-f_j)_{i,j}$。
+对开集 $V,U$ 写 $V\Subset U$ 表示 $\overline V$ 紧含于 $U$；对覆盖
+$\scrV=\{V_i\}, \scrU=\{U_i\}$（同指标集），写 $\scrV\Subset\scrU$ 表示
+$V_i\Subset U_i$ 对每个 $i$ 成立。
+\end{notation}
+
+\begin{theorem}[有限性定理]\label{thm:main}\label{thm:H1-finite}
+设 $X$ 是紧 Riemann 面。则
+\[\dim_\C H^1(X,\Ocal)<\infty.\]
+此维数即 $X$ 的（解析）亏格 $g$。
+\end{theorem}
+
+\paragraph{证明的逻辑骨架（经典版）.}
+原文献的证明走如下三层结构。整理的关键是把它们彻底解耦：
+\begin{enumerate}[label=(L\arabic*)]
+\item \emph{分析层.} Banach 开映射定理 + Bergman 不等式 + $L^2$-Schwarz
+  引理。这一层只关心 $\C$ 中圆盘上的全纯 $L^2$ 函数。
+\item \emph{覆盖层.} 对四层嵌套坐标圆盘覆盖
+  $\scrW\Subset\scrV\Subset\scrU\Subset\scrU^*$，证明限制
+  $H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)$ 的像有限维。
+\item \emph{几何层.} 由 Leray + Dolbeault，把 (L2) 的有限维结论从覆盖
+  转到开集对 $Y_1\Subset Y_2$。取 $Y_1=Y_2=X$ 即得 \autoref{thm:main}。
+\end{enumerate}
+
+\paragraph{原文记号上的几处混乱与本文的处理.}
+为方便读者对照原讲义，澄清如下：
+\begin{itemize}[leftmargin=*]
+\item 原文在范数 $\|\cdot\|_{L^2(\scrB)}$ 中混用了未定义的 $\scrB$；该处实际
+  应当是已经引入的 $\scrV$。本文统一为 $\scrV$。
+\item 原文 Hilbert 空间 $H$ 的范数定义把 $\xi$ 的指标写成 $\scrB$、把
+  $\eta$ 的范数写成 $L^2(B)$。前者应为 $\scrV$，后者应为 $\scrW$。
+\item 原文核心迭代引理同时使用 $\xi_\nu\in A$ 与 $\xi\in Z^1$ 两个相同字母，
+  极易混淆。本文把迭代变量改记为 $\alpha_\nu\in A$、整体输入记为
+  $\xi\in Z^1$。
+\item 原文对 Hilbert 子空间的闭性、$A^\perp$ 的有限维性、几何级数的
+  收敛性等步骤一笔带过；本文按需补足，但坚持不把这些步骤膨胀成主线。
+\end{itemize}
+
+\section{经典证明：从开映射定理到 $\dim H^1(X,\Ocal)<\infty$}\label{sec:classical}
+
+\subsection{分析层：Bergman 不等式与 $L^2$-Schwarz 引理}
+
+\begin{proposition}[开映射定理的标准推论]\label{prop:open}
+设 $E,F$ 是 Banach 空间，$T\colon E\to F$ 连续线性满射。存在常数
+$C>0$ 使得对每个 $y\in F$ 都存在 $x\in E$ 满足 $Tx=y$ 且 $\|x\|\le C\|y\|$。
+\end{proposition}
+
+\begin{proof}
+由 Banach 开映射定理，$T$ 是开映射，故存在 $\varepsilon>0$ 使
+$T(B_E(0,1))\supset B_F(0,\varepsilon)$。对 $y\ne 0$，
+$y':=\tfrac{\varepsilon}{2}\tfrac{y}{\|y\|}\in B_F(0,\varepsilon)$，
+取 $x'\in B_E(0,1)$ 使 $Tx'=y'$，令 $x:=\tfrac{2\|y\|}{\varepsilon}x'$，
+即得 $Tx=y$ 与 $\|x\|\le \tfrac{2}{\varepsilon}\|y\|$。
+\end{proof}
+
+\begin{definition}\label{def:bergman}
+设 $D\subset\C$ 是开集，$L^2(D):=\{f\colon\int_D|f|^2<\infty\}$，
+\emph{Bergman 空间} $A^2(D):=\Ocal(D)\cap L^2(D)$。对 $r>0$ 记
+$D_r:=\{z\in D\colon d(z,\partial D)>r\}$。
+\end{definition}
+
+\begin{lemma}[Bergman 不等式]\label{lem:bergman}
+$\forall f\in A^2(D), \forall r>0$，
+\[\|f\|_{L^\infty(D_r)}\le \frac{1}{\sqrt{\pi}\,r}\|f\|_{L^2(D)}.\]
+\end{lemma}
+
+\begin{proof}
+对 $a\in D_r$，圆盘 $\Delta(a,r)\subset D$。$|f|^2$ 次调和，故由次调和函数
+均值不等式 $|f(a)|^2\le \tfrac{1}{\pi r^2}\int_{\Delta(a,r)}|f|^2\le
+\tfrac{1}{\pi r^2}\|f\|_{L^2(D)}^2$。
+\end{proof}
+
+\begin{corollary}\label{cor:bergman-closed}
+$A^2(D)$ 是 $L^2(D)$ 的闭子空间，因此本身是 Hilbert 空间。
+\end{corollary}
+
+\begin{proof}
+设 $f_n\in A^2(D)$，$f_n\to f$ 于 $L^2(D)$。由 \autoref{lem:bergman}，
+$\{f_n\}$ 在每个 $D_r$ 上一致 Cauchy，故内闭一致收敛到一全纯函数 $g$。
+由 $L^2$ 极限唯一性 $f=g$ a.e.，故 $f\in A^2(D)$。
+\end{proof}
+
+\begin{lemma}[$L^2$-Schwarz 引理]\label{lem:l2schwarz}
+设 $D'\Subset D\subset\C$ 是开集。$\forall \varepsilon>0$，存在余维有限
+的闭子空间 $A\subset A^2(D)$ 使得
+\[\|f\|_{L^2(D')}\le \varepsilon\,\|f\|_{L^2(D)},\qquad \forall f\in A.\]
+\end{lemma}
+
+\begin{proof}
+$\overline{D'}\subset D$ 紧，由 Heine--Borel 取 $a_1,\dots,a_k\in
+\overline{D'}$ 与 $r>0$ 使得：
+(i) $\Delta(a_j,r)\Subset D, 1\le j\le k$；
+(ii) $\overline{D'}\subset\bigcup_{j=1}^k\Delta(a_j,r/2)$。
+
+取整数 $n$ 使 $k/2^{n+1}<\varepsilon$，定义闭子空间
+\[A:=\bigl\{f\in A^2(D)\colon \ord_{a_j}f\ge n,\ 1\le j\le k\bigr\}.\]
+$A^\perp$ 包含于 $\bigcup_j\{f\colon\ord_{a_j}f<n\}$ 张成的有限维空间，
+故 $\dim A^\perp\le kn<\infty$。
+
+对 $f\in A$，在 $a_j$ 处 Taylor 展开 $f(z)=\sum_{\nu\ge n}c_\nu(z-a_j)^\nu$。
+极坐标计算给出
+\[\int_{\Delta(a_j,\rho)}|f|^2 = \pi\sum_{\nu\ge n}|c_\nu|^2\frac{\rho^{2\nu+2}}{\nu+1},\]
+所以 $\|f\|_{L^2(\Delta(a_j,r/2))}\le \tfrac{1}{2^{n+1}}
+\|f\|_{L^2(\Delta(a_j,r))}$。求和并用 (ii)：
+\[\|f\|_{L^2(D')}\le \sum_j \|f\|_{L^2(\Delta(a_j,r/2))}
+\le \tfrac{1}{2^{n+1}}\sum_j\|f\|_{L^2(\Delta(a_j,r))}
+\le \tfrac{k}{2^{n+1}}\|f\|_{L^2(D)}<\varepsilon\|f\|_{L^2(D)}.\qedhere\]
+\end{proof}
+
+\subsection{覆盖层：$L^2$-上同调与有限维像}
+
+\begin{definition}[$L^2$ \v{C}ech 复形]\label{def:l2cech}
+设 $\scrU^*=\{U_i^*\}_{i=1}^n$ 为 $X$ 上有限个坐标圆盘覆盖（$z_i(U_i^*)\subset\C$
+为圆盘），$\scrU=\{U_i\}_{i=1}^n$ 满足 $U_i\subset U_i^*$。
+对 $\eta=(f_i)\in C^0(\scrU,\Ocal)$ 与 $\xi=(f_{ij})\in C^1(\scrU,\Ocal)$，
+通过坐标 $z_i$ 把 $f_i, f_{ij}$ 拉回到 $\C$ 上的开集后，定义
+\[\|\eta\|_{L^2(\scrU)}^2:=\sum_i\|f_i\|^2_{L^2(U_i)},\quad
+\|\xi\|_{L^2(\scrU)}^2:=\sum_{i,j}\|f_{ij}\|^2_{L^2(U_i\cap U_j)}.\]
+记 $C^q_{(2)}(\scrU,\Ocal):=C^q(\scrU,\Ocal)\cap L^2$，
+$Z^1_{(2)}(\scrU,\Ocal):=Z^1(\scrU,\Ocal)\cap L^2$。它们是 Hilbert 空间
+（由 \autoref{cor:bergman-closed}）。
+\end{definition}
+
+\begin{remark}[$L^2$-Schwarz 在覆盖层的版本]\label{rem:l2schwarz-cover}
+设 $\scrV\Subset\scrU$。对每个 $i$ 与每对 $(i,j)$，把 \autoref{lem:l2schwarz}
+应用于嵌入 $V_i\cap V_j\Subset U_i\cap U_j$，再做有限直和，立得：
+$\forall\varepsilon>0$ 存在余维有限的闭子空间 $A\subset Z^1_{(2)}(\scrU,\Ocal)$
+使得 $\|\zeta\|_{L^2(\scrV)}\le \varepsilon\|\zeta\|_{L^2(\scrU)},
+\forall\zeta\in A$。
+\end{remark}
+
+\begin{lemma}[一步估计]\label{lem:one-step}
+设 $\scrW\Subset\scrV\Subset\scrU\Subset\scrU^*$（同指标四层嵌套，
+$\scrU^*$ 各 $U_i^*$ 是坐标圆盘）。存在常数 $C>0$ 使得对
+任何 $\xi\in Z^1_{(2)}(\scrV,\Ocal)$，存在
+$\zeta\in Z^1_{(2)}(\scrU,\Ocal)$ 与 $\eta\in C^0_{(2)}(\scrW,\Ocal)$，
+满足 $\zeta|_\scrW=\xi|_\scrW+\delta\eta$ 以及
+\[\max\bigl\{\|\zeta\|_{L^2(\scrU)},\|\eta\|_{L^2(\scrW)}\bigr\}
+\le C\,\|\xi\|_{L^2(\scrV)}.\]
+\end{lemma}
+
+\begin{proof}
+\textbf{(i) 存在性（用光滑分割 + Dolbeault）}.
+$\xi=(f_{ij})\in Z^1(\scrV,\Ocal)\subset Z^1(\scrV,\Ecal)$。由 $H^1(\scrV,\Ecal)=0$，
+存在 $g_i\in\Ecal(V_i)$ 使 $f_{ij}=g_i-g_j$。由 $\dbar f_{ij}=0$ 得
+$\dbar g_i=\dbar g_j$ 于 $V_i\cap V_j$，故粘合得到光滑 $(0,1)$-形式
+$\omega\in\Ecal^{(0,1)}(|\scrV|)$，$|\scrV|:=\bigcup V_i$。
+
+取截断 $\psi\in\Ecal(|\scrU^*|)$，$\supp\psi\subset|\scrV|$，
+$\psi\equiv 1$ 于某邻域 $\supset|\scrW|$。则 $\psi\omega\in
+\Ecal^{(0,1)}(|\scrU^*|)$，且 $\psi\omega=\omega$ 于 $|\scrW|$ 的某邻域。
+
+每个 $U_i^*$ 是坐标圆盘，由 Dolbeault 引理存在 $h_i\in\Ecal(U_i^*)$ 使
+$\dbar h_i=\psi\omega$ 于 $U_i^*$。在 $U_i^*\cap U_j^*$ 上
+$\dbar(h_i-h_j)=0$，故 $F_{ij}:=h_i-h_j\in\Ocal(U_i^*\cap U_j^*)$。
+取 $\zeta:=(F_{ij}|_{U_i\cap U_j})\in Z^1(\scrU,\Ocal)$。
+在 $W_i$ 上 $\dbar h_i=\omega=\dbar g_i$，故 $h_i-g_i\in\Ocal(W_i)$；
+定义 $\eta:=((g_i-h_i)|_{W_i})\in C^0(\scrW,\Ocal)$。直接验算：
+\[F_{ij}-f_{ij}=(h_i-h_j)-(g_i-g_j)=(h_i-g_i)-(h_j-g_j),\]
+即 $\zeta|_\scrW-\xi|_\scrW=-\delta\eta$。换号即得需要的等式
+$\zeta=\xi+\delta\eta$ 于 $\scrW$（吸收 $\eta\mapsto -\eta$）。
+
+注意 $L^2$ 性：$\xi\in L^2$，$\zeta$ 由 $h_i-h_j\in\Ocal(U_i^*\cap U_j^*)$
+限制到 $U_i\cap U_j\Subset U_i^*\cap U_j^*$，由 \autoref{lem:bergman}
+得到 $L^2$；类似地 $\eta=g_i-h_i\in\Ocal(W_i)\cap L^2(W_i)$。
+
+\textbf{(ii) 模长估计（用开映射定理）}. 考虑 Hilbert 空间
+\[H:=Z^1_{(2)}(\scrU,\Ocal)\times Z^1_{(2)}(\scrV,\Ocal)\times C^0_{(2)}(\scrW,\Ocal)\]
+配以范数 $\|(\zeta,\xi,\eta)\|_H^2:=\|\zeta\|_{L^2(\scrU)}^2
++\|\xi\|_{L^2(\scrV)}^2+\|\eta\|_{L^2(\scrW)}^2$，以及子集
+\[L:=\bigl\{(\zeta,\xi,\eta)\in H\colon \zeta|_\scrW=\xi|_\scrW+\delta\eta\bigr\}.\]
+$L$ 是 $H$ 的闭子空间：等式 $\zeta|_\scrW-\xi|_\scrW=\delta\eta$ 中
+两侧均为 $L^2(W_i\cap W_j)$ 的连续线性投影，由 Bergman 不等式
+\autoref{lem:bergman} 这些投影连续，故 $L$ 闭。$L$ 配子空间范数
+仍是 Hilbert 空间。
+
+投影 $\pi\colon L\to Z^1_{(2)}(\scrV,\Ocal),\,(\zeta,\xi,\eta)\mapsto\xi$
+连续线性。由 (i)，$\pi$ 满。由 \autoref{prop:open}，存在 $C>0$ 使得
+对每个 $\xi\in Z^1_{(2)}(\scrV,\Ocal)$ 都存在
+$(\zeta,\xi,\eta)\in L$ 满足 $\|(\zeta,\xi,\eta)\|_H\le C\|\xi\|_{L^2(\scrV)}$。
+此即所求估计。
+\end{proof}
+
+\begin{lemma}[迭代有限维引理]\label{lem:iter}
+在 \autoref{lem:one-step} 的条件下，存在有限维子空间
+$S\subset Z^1_{(2)}(\scrU,\Ocal)$ 使得对任何 $\xi\in Z^1(\scrU,\Ocal)$，
+存在 $\sigma\in S$ 与 $\eta\in C^0_{(2)}(\scrW,\Ocal)$ 满足
+$\sigma=\xi+\delta\eta$ 于 $\scrW$。换言之，限制映射
+$H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)$ 的像维数不超过 $\dim S$，特别有限。
+\end{lemma}
+
+\begin{proof}
+设 $C$ 为 \autoref{lem:one-step} 的常数。由 \autoref{rem:l2schwarz-cover}，
+对 $\varepsilon:=\tfrac{1}{2C}$ 取余维有限闭子空间
+$A\subset Z^1_{(2)}(\scrU,\Ocal)$，使
+\[\|\alpha\|_{L^2(\scrV)}\le \varepsilon\|\alpha\|_{L^2(\scrU)},
+\quad\forall\alpha\in A.\]
+令 $S:=A^\perp\subset Z^1_{(2)}(\scrU,\Ocal)$；$\dim S=\codim A<\infty$。
+
+\textbf{迭代构造}. 给定 $\xi\in Z^1(\scrU,\Ocal)$。由
+$\scrV\Subset\scrU$ 与 \autoref{lem:bergman}，$M:=\|\xi\|_{L^2(\scrV)}<\infty$。
+
+由 \autoref{lem:one-step} 应用于 $\xi|_\scrV$：取
+$\zeta_0\in Z^1_{(2)}(\scrU,\Ocal)$，$\eta_0\in C^0_{(2)}(\scrW,\Ocal)$，
+$\zeta_0=\xi+\delta\eta_0$ 于 $\scrW$，$\|\zeta_0\|_{L^2(\scrU)}\le CM$，
+$\|\eta_0\|_{L^2(\scrW)}\le CM$。正交分解
+$\zeta_0=\alpha_0+\sigma_0\in A\oplus A^\perp$。
+
+归纳地，假设已造出 $\zeta_\nu, \alpha_\nu, \sigma_\nu, \eta_\nu$ 满足
+\begin{align*}
+& \zeta_\nu = \alpha_{\nu-1}+\delta\eta_\nu\ \text{于}\ \scrW,\quad
+  \zeta_\nu=\alpha_\nu\oplus\sigma_\nu,\\
+& \|\zeta_\nu\|_{L^2(\scrU)}\le CM/2^\nu,\quad
+  \|\eta_\nu\|_{L^2(\scrW)}\le CM/2^\nu.
+\end{align*}
+由 $\alpha_\nu\in A$ 及 $\|\alpha_\nu\|_{L^2(\scrU)}\le\|\zeta_\nu\|\le CM/2^\nu$，
+\[\|\alpha_\nu\|_{L^2(\scrV)}\le\varepsilon\|\alpha_\nu\|_{L^2(\scrU)}
+\le \tfrac{M}{2^{\nu+1}}.\]
+对 $\alpha_\nu|_\scrV$ 再用 \autoref{lem:one-step}：得
+$\zeta_{\nu+1}\in Z^1_{(2)}(\scrU,\Ocal)$，
+$\eta_{\nu+1}\in C^0_{(2)}(\scrW,\Ocal)$，
+$\zeta_{\nu+1}=\alpha_\nu+\delta\eta_{\nu+1}$ 于 $\scrW$，
+$\|\zeta_{\nu+1}\|_{L^2(\scrU)},\|\eta_{\nu+1}\|_{L^2(\scrW)}
+\le C\|\alpha_\nu\|_{L^2(\scrV)}\le CM/2^{\nu+1}$。
+正交分解 $\zeta_{\nu+1}=\alpha_{\nu+1}\oplus\sigma_{\nu+1}$ 闭合归纳。
+
+\textbf{求和取极限}. 把递推式相加：
+\[\sum_{\nu=0}^N(\alpha_\nu+\sigma_\nu)=\xi
++\delta\Bigl(\sum_{\nu=0}^N\eta_\nu\Bigr)+\sum_{\nu=1}^N\alpha_{\nu-1}
+\quad(\text{均于}\ \scrW),\]
+即 $\zeta_N+\sum_{\nu=0}^{N-1}\sigma_\nu=\xi
++\delta\bigl(\sum_{\nu=0}^N\eta_\nu\bigr)$ 于 $\scrW$（将
+$\zeta_\nu$ 拆为 $\alpha_\nu+\sigma_\nu$ 后相消）。
+当 $N\to\infty$，$\zeta_N\to 0$ 于 $L^2(\scrU)$；几何级数
+$\sum\|\sigma_\nu\|\le\sum CM/2^\nu<\infty$ 与
+$\sum\|\eta_\nu\|<\infty$ 给出 $L^2$ 收敛极限
+\[\sigma:=\sum_{\nu\ge 0}\sigma_\nu\in S,\quad
+\eta:=\sum_{\nu\ge 0}\eta_\nu\in C^0_{(2)}(\scrW,\Ocal),\]
+满足 $\sigma=\xi+\delta\eta$ 于 $\scrW$。
+
+\textbf{结论}. 限制映射 $H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)$，
+$[\xi]\mapsto[\xi|_\scrW]=[\sigma|_\scrW]$，其像被 $S$ 的像所张成。
+故 $\dim\im\le\dim S<\infty$。
+\end{proof}
+
+\subsection{几何层：从覆盖到开集，再到 $X$}
+
+\begin{theorem}\label{thm:Y1Y2}
+$X$ 为 Riemann 面，$Y_1\Subset Y_2\subset X$ 是开集。则限制映射
+$H^1(Y_2,\Ocal)\to H^1(Y_1,\Ocal)$ 的像维数有限。
+\end{theorem}
+
+\begin{proof}
+取有限个坐标圆盘 $U_1^*,\dots,U_n^*\Subset Y_2$，及更精的圆盘
+$W_i\Subset V_i\Subset U_i\Subset U_i^*$，使
+$Y_1\subset\bigcup_i W_i=:Y'\subset Y'':=\bigcup_i U_i\Subset Y_2$。
+令 $\scrW=\{W_i\}, \scrV=\{V_i\}, \scrU=\{U_i\}, \scrU^*=\{U_i^*\}$，
+满足 $\scrW\Subset\scrV\Subset\scrU\Subset\scrU^*$。
+
+由 \autoref{lem:iter}，$\im\bigl(H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)\bigr)$
+有限维。每个 $U_i, W_i$ 解析同构于 $\C$ 中圆盘，故
+$H^1(U_i,\Ocal)=H^1(W_i,\Ocal)=0$（详见原讲义关于圆盘上 $\dbar$ 可解的
+Dolbeault 结果）。由 Leray 定理，
+$H^1(Y'',\Ocal)\cong H^1(\scrU,\Ocal)$，
+$H^1(Y',\Ocal)\cong H^1(\scrW,\Ocal)$。故
+$\im\bigl(H^1(Y'',\Ocal)\to H^1(Y',\Ocal)\bigr)$ 有限维。
+
+限制映射有交换图
+\[H^1(Y_2,\Ocal)\to H^1(Y'',\Ocal)\to H^1(Y',\Ocal)\to H^1(Y_1,\Ocal),\]
+中间一步像有限维，故全合成像也有限维。
+\end{proof}
+
+\begin{corollary}\label{cor:main}
+$X$ 紧 Riemann 面，则 $\dim_\C H^1(X,\Ocal)<\infty$。
+\end{corollary}
+
+\begin{proof}
+$X$ 紧，故 $X\Subset X$。在 \autoref{thm:Y1Y2} 中取 $Y_1=Y_2=X$，限制
+为恒同，故像 $=H^1(X,\Ocal)$ 有限维。
+\end{proof}
+
+\paragraph{评注.}
+经典证明的关键结构很短：
+(1) Bergman 不等式把 $L^2$ 全纯函数关进 Hilbert 框架；
+(2) $L^2$-Schwarz 引理给出一个余维有限的“吸收子空间” $A$，使得在 $A$ 上
+范数从 $\scrU$ 到 $\scrV$ 几何收缩；
+(3) 一步估计（开映射定理 + Dolbeault）允许把闭链改写成 $\scrU$ 上更大
+的代表加上一个 0-上链；
+(4) 几何收缩 + 一步估计 $\Rightarrow$ 几何级数收敛 $\Rightarrow$ 像被
+$A^\perp$（有限维）吸收。其余只是 Leray + Dolbeault 的形式化。
+
+\section{现代视角：$\dbar$ 椭圆理论与 Hodge--Kodaira 分解}\label{sec:modern}
+
+第二个证明的策略：
+\begin{enumerate}[label=(M\arabic*)]
+\item 由 Dolbeault 同构把 $H^1(X,\Ocal)$ 表示成微分形式的商
+  $\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$。
+\item 选 Hermite 度量与共轭算子 $\dbar^*$，引入 Kodaira--Laplace
+  $\Box=\dbar\dbar^*+\dbar^*\dbar$。
+\item 用椭圆正则与 G\r{a}rding 不等式，配 Rellich--Kondrachov 紧嵌入，
+  推出 $\Box$ 在 $L^2_{(0,1)}$ 上的核（即调和形式空间 $\mathcal{H}^{0,1}$）
+  有限维。
+\item Hodge--Kodaira 分解证明 $H^1(X,\Ocal)\cong\mathcal{H}^{0,1}$，
+  从而有限维。
+\end{enumerate}
+
+\subsection{(M1) Dolbeault 同构}
+
+\begin{proposition}[Dolbeault 同构 $p=0,q=1$]\label{prop:dolbeault-iso}
+对任意 Riemann 面 $X$，
+\[H^1(X,\Ocal)\cong \Ecal^{(0,1)}(X)\big/\dbar\Ecal(X).\]
+\end{proposition}
+
+\begin{proof}[证明思路]
+关键的层短正合列为
+\[0\to\Ocal\hookrightarrow\Ecal\xrightarrow{\dbar}\Ecal^{(0,1)}\to 0,\]
+其正合性等价于局部 $\dbar$-Poincar\'e（Dolbeault 引理）。由 $\Ecal$
+是细层（带单位分解），$H^1(X,\Ecal)=0$。把长正合列
+\[\Ecal(X)\xrightarrow{\dbar}\Ecal^{(0,1)}(X)\to H^1(X,\Ocal)\to H^1(X,\Ecal)=0\]
+读出即得。这是原讲义 §正合上同调列的标准结论。
+\end{proof}
+
+故 \autoref{thm:main} 等价于：紧 $X$ 上 $\dim\Ecal^{(0,1)}(X)/\dbar\Ecal(X)<\infty$。
+
+\subsection{(M2) Hermite 度量与 Kodaira--Laplace}
+
+设 $X$ 紧 Riemann 面。取 $X$ 上一个 Hermite 度量 $h$（即 $TX$ 上的
+Hermite 内积，存在性由 $\Ecal$-单位分解给出）。它诱导
+$T^{(1,0)*}X$ 上 Hermite 内积，进而诱导 $(p,q)$-形式束 $\Lambda^{p,q}$
+上的内积。$X$ 紧，配 Riemann 体积形式 $\dvol$，定义 $L^2$ 内积
+\[\langle\alpha,\beta\rangle:=\int_X \langle\alpha,\beta\rangle_h\,\dvol,
+\quad \alpha,\beta\in\Ecal^{(p,q)}(X).\]
+完备化得到 Hilbert 空间 $L^2_{(p,q)}(X)$。
+
+记 $\dbar\colon\Ecal^{(p,q)}\to\Ecal^{(p,q+1)}$，$\dbar^*$ 为它在 $L^2$
+内积下的形式伴随（在光滑形式上由 Hodge $*$ 算子表出）。Kodaira--Laplace
+\[\Box:=\dbar\dbar^*+\dbar^*\dbar\colon\Ecal^{(p,q)}\to\Ecal^{(p,q)}\]
+是二阶线性微分算子。
+
+\begin{proposition}\label{prop:elliptic}
+$\Box$ 是椭圆算子，其主象 $\sigma_2(\Box)(x,\xi)=|\xi|_h^2\cdot\mathrm{Id}$
+对每个非零 $\xi$ 可逆。
+\end{proposition}
+
+\begin{proof}[证明思路]
+局部坐标 $(z=x+iy)$ 下 $\dbar=\tfrac12(\partial_x+i\partial_y)d\bar z\wedge\cdot$。
+直接计算 $\Box$ 主部为 $-\tfrac14\Delta\cdot\mathrm{Id}$（$\Delta$ 为
+通常 Laplace），故椭圆。一般 Hermite 度量下用一阶项扰动不改变主象正定性。
+\end{proof}
+
+\subsection{(M3) 调和空间有限维}
+
+\begin{definition}\label{def:harmonic}
+$\mathcal{H}^{p,q}:=\ker\bigl(\Box\colon\Ecal^{(p,q)}(X)\to\Ecal^{(p,q)}(X)\bigr)$，
+即 $\Box$-调和 $(p,q)$-形式空间。等价地（$X$ 紧，分部积分）：
+$\mathcal{H}^{p,q}=\{\alpha\in\Ecal^{(p,q)}\colon\dbar\alpha=0,\dbar^*\alpha=0\}$。
+\end{definition}
+
+\begin{theorem}[椭圆有限维定理]\label{thm:elliptic-finite}
+$\dim\mathcal{H}^{p,q}<\infty$。
+\end{theorem}
+
+\begin{proof}
+关键三步：椭圆正则、G\r{a}rding 不等式、Rellich 紧嵌入。
+
+\textbf{(a) 椭圆正则.} $\Box$ 椭圆 $+$ $X$ 紧无边 $\Rightarrow$ 任何
+$\alpha\in L^2_{(p,q)}(X)$ 满足 $\Box\alpha=0$（弱解）必属于
+$\Ecal^{(p,q)}(X)$。由 Sobolev 估计：若 $\Box\alpha\in H^s$ 则
+$\alpha\in H^{s+2}$。这把 $L^2$ 解 bootstrap 到 $C^\infty$。
+
+\textbf{(b) G\r{a}rding 不等式.} 椭圆算子 $\Box$ 满足：存在常数
+$c, C>0$ 使
+\[\|\alpha\|_{H^2}^2\le C\bigl(\|\Box\alpha\|_{L^2}^2+\|\alpha\|_{L^2}^2\bigr),
+\quad\forall\alpha\in\Ecal^{(p,q)}.\]
+（这是椭圆 a priori 估计；$X$ 紧使得边界项消失。）
+
+\textbf{(c) Rellich--Kondrachov.} $X$ 紧 Riemann 流形上嵌入
+$H^2\hookrightarrow L^2$ 紧。
+
+\textbf{合成：} 设 $\alpha_n\in\mathcal{H}^{p,q}$ 满足 $\|\alpha_n\|_{L^2}\le 1$
+（即取调和空间中 $L^2$ 单位球的序列）。由 (b) 配 $\Box\alpha_n=0$，
+$\|\alpha_n\|_{H^2}\le \sqrt{C}$。由 (c) 经过子序列在 $L^2$ 中收敛。
+故 $\mathcal{H}^{p,q}$ 上 $L^2$ 闭单位球紧 $\Rightarrow$ $\dim\mathcal{H}^{p,q}<\infty$。
+\end{proof}
+
+\subsection{(M4) Hodge--Kodaira 分解 $\Rightarrow$ 主定理}
+
+\begin{theorem}[Hodge--Kodaira 分解]\label{thm:hodge}
+$X$ 紧 Hermite Riemann 面。$L^2_{(p,q)}(X)$ 有正交分解
+\[\Ecal^{(p,q)}(X)=\mathcal{H}^{p,q}\oplus\dbar\Ecal^{(p,q-1)}(X)
+\oplus\dbar^*\Ecal^{(p,q+1)}(X),\]
+诸分量在 $L^2$ 内积下两两正交。
+\end{theorem}
+
+\begin{proof}[证明纲要]
+$\dbar^2=0$ 与 $(\dbar^*)^2=0$ 给出 $\dbar\Ecal^{(p,q-1)}\perp
+\dbar^*\Ecal^{(p,q+1)}$；调和形式由定义同时垂直于 $\dbar\alpha$ 与
+$\dbar^*\beta$。剩下要证生成性：即 $\mathcal{H}^{p,q}+\im\Box=\Ecal^{(p,q)}$。
+设 $\beta\in\Ecal^{(p,q)}$，$\beta\perp\mathcal{H}^{p,q}$。在 $(\mathcal{H}^{p,q})^\perp$ 上
+$\Box$ 注入。由 \autoref{thm:elliptic-finite} 的相同椭圆估计 +
+Riesz 表示（关键：$\Box$ 在 $(\mathcal{H}^{p,q})^\perp$ 上的逆 $G$，称为 Green
+算子，是 $L^2$-紧自伴算子），$\beta=\Box(G\beta)=\dbar\dbar^*G\beta
++\dbar^*\dbar G\beta$。
+\end{proof}
+
+\begin{corollary}\label{cor:main2}
+$X$ 紧 Riemann 面，则 $H^1(X,\Ocal)\cong\mathcal{H}^{0,1}$，从而维数有限。
+\end{corollary}
+
+\begin{proof}
+由 \autoref{prop:dolbeault-iso}，$H^1(X,\Ocal)\cong
+\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$。
+
+\textbf{满射性.} 设 $\alpha\in\Ecal^{(0,1)}(X)$。由 \autoref{thm:hodge}，
+$\alpha=\alpha_h+\dbar u+\dbar^*v$，$\alpha_h\in\mathcal{H}^{0,1}$，
+$u\in\Ecal(X), v\in\Ecal^{(0,2)}(X)$。Riemann 面上 $(0,2)$-形式自动为
+$0$，故 $v=0$。于是 $\alpha-\alpha_h=\dbar u\in\dbar\Ecal(X)$，
+即 $[\alpha]=[\alpha_h]$。映射 $\mathcal{H}^{0,1}\to H^1(X,\Ocal),
+\alpha_h\mapsto[\alpha_h]$ 满。
+
+\textbf{单射性.} 设 $\alpha_h\in\mathcal{H}^{0,1}$ 且 $\alpha_h=\dbar u$。
+则 $\langle\alpha_h,\alpha_h\rangle=\langle\dbar u,\alpha_h\rangle
+=\langle u,\dbar^*\alpha_h\rangle=0$（用 $\dbar^*\alpha_h=0$），
+故 $\alpha_h=0$。
+
+合并：$H^1(X,\Ocal)\cong\mathcal{H}^{0,1}$。由 \autoref{thm:elliptic-finite}
+其维数有限。
+\end{proof}
+
+\paragraph{对比.}
+经典证明只用了 Banach 开映射 + Bergman 不等式 + Dolbeault 引理 +
+有限覆盖紧性，避免了任何全局椭圆理论；其代价是迭代构造与 Leray
+归约。现代证明把全部分析负担集中到一条椭圆估计 + 一条紧嵌入，结构
+上更对称：调和空间、Dolbeault 上同调与 \v{C}ech 上同调三者天然同构。
+两者都给出同一个亏格 $g=\dim H^1(X,\Ocal)=\dim\mathcal{H}^{0,1}$。
+
+\paragraph{所用 PDE 工具的最小集.}
+现代证明仅依赖：(i) 椭圆算子的 G\r{a}rding 不等式
+$\|\alpha\|_{H^2}\lesssim\|\Box\alpha\|_{L^2}+\|\alpha\|_{L^2}$；
+(ii) 椭圆正则 $\Box\alpha\in C^\infty\Rightarrow\alpha\in C^\infty$
+(局部 hypoellipticity)；(iii) Rellich 紧嵌入 $H^2\Subset L^2$
+（在紧无边流形上）；(iv) Riesz 表示与 Lax--Milgram 风格的 Green
+算子构造。这些都是标准 PDE 课程内容，不需要更深的复几何技术。
+
+
+% ====== ch05_interpolation.tex ======
+\chapter{插值问题：极点的存在性与亚纯函数指定值}
+
+\begin{remark}[关于本章]
+本章把原讲义有限性定理\emph{之后}的几条推论独立出来：在指定点造出
+带预设极点的亚纯函数，及其插值版本。这一段在原文中夹在 §有限性定理
+末尾，逻辑上其实自成一节——它说明「$H^1(X,\Ocal)$ 有限维」
+有一个具体的存在性产物：紧 Riemann 面上亚纯函数充分多。
+篇幅控制在 5 页内。
+\end{remark}
+
+\section{极点存在性定理}
+
+\paragraph{动机.}
+在紧 Riemann 面 $X$ 上，全局全纯函数都是常数（\autoref{thm:compact-image}
+的推论）。若想得到非平凡的全局函数，必须容忍极点。最基本的问题：
+\emph{给定 $a\in X$，能否找到 $f\in\Mscr(X)$ 在 $a$ 处有极点而在别处全纯？}
+紧情形答案是肯定的，证明的核心是把「构造极点」翻译成
+$H^1(X,\Ocal)$ 的有限维性，再用线性相关性把无穷多候选压缩成一个解。
+
+\begin{theorem}[极点存在性]\label{thm:pole-existence}
+$X$ 是 Riemann 面，$Y\Subset X$ 开。$\forall a\in Y$，$\exists f\in\Mscr(Y)$ 使
+$f\in\Ocal(Y\setminus\{a\})$ 且 $a$ 为 $f$ 的极点。
+\end{theorem}
+
+\begin{proof}
+由有限性定理推论
+\[k:=\dim_\C\Im\bigl(H^1(X,\Ocal)\to H^1(Y,\Ocal)\bigr)<\infty.\]
+（紧 $X$ 直接取 $X=Y$ 即得 $k=g$。$X$ 非紧则用相对版本，本书已证。）
+
+取 $a$ 处坐标邻域 $(U_1,z)$，$z(a)=0$。令 $U_2:=X\setminus\{a\}$，
+$\scrU=\{U_1, U_2\}$ 为 $X$ 的开覆盖。$U_1\cap U_2=U_1\setminus\{a\}$，故
+$z^{-j}\in\Ocal(U_1\cap U_2)$ 对 $1\le j\le k+1$ 都有意义。
+
+把 $z^{-j}$ 视作 $1$-上链：定义 $\zeta_j\in Z^1(\scrU,\Ocal)$ 由
+$(\zeta_j)_{12}:=z^{-j}, (\zeta_j)_{21}:=-z^{-j}$。
+限制 $\zeta_j|_Y\in Z^1(\scrU\cap Y,\Ocal)$。
+
+\textbf{线性相关性.} $k+1$ 个元素 $\zeta_1|_Y,\dots,\zeta_{k+1}|_Y$ 在
+$\Im(H^1(X,\Ocal)\to H^1(Y,\Ocal))$（维数 $k$）中必线性相关：存在
+不全为零的 $c_1,\dots,c_{k+1}\in\C$ 与 $\eta=(f_1,f_2)\in C^0(\scrU\cap Y,\Ocal)$，
+\[\sum_{j=1}^{k+1}c_j\zeta_j=\delta\eta\quad\text{于}\ Y.\]
+即 $\sum_j c_j z^{-j}=f_2-f_1$ 在 $U_1\cap U_2\cap Y$ 上成立。
+
+\textbf{拼接.}
+\[f:=\begin{cases}
+f_1+\sum_{j=1}^{k+1}c_j z^{-j}, & \text{在 } U_1\cap Y \text{ 上},\\
+f_2, & \text{在 } U_2\cap Y \text{ 上}.
+\end{cases}\]
+两定义在 $U_1\cap U_2\cap Y$ 上一致（即上面的等式），故
+$f\in\Mscr(Y)$，在 $Y\setminus\{a\}$ 全纯，在 $a$ 处主部
+$\sum_j c_j z^{-j}\ne 0$（系数不全零），故 $a$ 是极点。
+\end{proof}
+
+\begin{remark}[为什么需要 $k+1$？]
+关键步骤是「$k+1$ 个候选在 $k$ 维空间里必线性相关」。这是让有限性
+$\dim H^1\le k$ 与具体构造接上的唯一通道：用 $k+1$ 个 $z^{-j}$ 制造出
+有非平凡线性关系，关系系数即所求亚纯函数主部的系数。
+\end{remark}
+
+\section{插值定理}
+
+\paragraph{动机.}
+极点存在性给的是「在某点有极点」，进一步要回答：能否在多个点
+\emph{独立地}指定亚纯函数取值？这就是 Lagrange 插值的紧 Riemann 面版本。
+
+\begin{corollary}[紧 Riemann 面上的插值]\label{cor:interpolation}
+$X$ 紧 Riemann 面，$a_1,\dots,a_n\in X$ 两两不同。$\forall c_1,\dots,c_n\in\C$，
+$\exists f\in\Mscr(X)$，$f(a_j)=c_j, 1\le j\le n$。
+\end{corollary}
+
+\begin{proof}
+\textbf{第 1 步：分离亚纯函数.} 由 \autoref{thm:pole-existence}（取 $X$ 自身），
+对每对 $(i,j), i\ne j$，存在 $f_{ij}\in\Mscr(X)$ 使 $a_i$ 是 $f_{ij}$ 的极点
+而 $f_{ij}\in\Ocal_{a_j}$（$f_{ij}$ 在 $a_j$ 处全纯）。
+
+注：原文允许 $f_{ij}$ 在其它 $a_k$ 处行为任意，下面用代数手段把它修正成
+有限值。
+
+\textbf{第 2 步：归一化为 $\delta_{ij}$.}
+对每对 $(i,j)$，注意 $f_{ij}$ 在 $a_i$ 处发散，在 $a_j$ 处取有限值
+$f_{ij}(a_j)\in\C$。挑 $\lambda_{ij}\in\C^*$ 使
+\[f_{ij}(a_k)\ne f_{ij}(a_j)-\lambda_{ij},\quad\forall k\ne i.\]
+（$\lambda_{ij}$ 只需避开有限多个值，故存在。）
+
+定义
+\[g_{ij}:=\frac{f_{ij}-f_{ij}(a_j)}{f_{ij}-f_{ij}(a_j)+\lambda_{ij}}\in\Mscr(X).\]
+直接核对：
+\begin{itemize}[leftmargin=*]
+\item $g_{ij}(a_i)=1$（分子分母都被 $a_i$ 处的极点同阶发散主导）；
+\item $g_{ij}(a_j)=0/(\lambda_{ij})=0$；
+\item $g_{ij}\in\Ocal_{a_k}$ 因为分母在 $a_k$ 不为零（由 $\lambda_{ij}$ 选取）。
+\end{itemize}
+
+\textbf{第 3 步：组装 $h_i$.}
+\[h_i:=\prod_{k\ne i}g_{ik}\in\Mscr(X).\]
+$h_i(a_j)=\prod_{k\ne i}g_{ik}(a_j)$。
+若 $j=i$：每个因子在 $a_i$ 取值 $g_{ik}(a_i)=1$，乘积为 $1$。
+若 $j\ne i$：因子 $k=j$ 给出 $g_{ij}(a_j)=0$，乘积为 $0$。
+故 $h_i(a_j)=\delta_{ij}$。
+
+\textbf{第 4 步：插值.}
+\[f:=\sum_{i=1}^n c_i h_i\in\Mscr(X),\quad f(a_j)=\sum_i c_i\delta_{ij}=c_j.\qedhere\]
+\end{proof}
+
+\begin{remark}[与 Lagrange 插值的对应]
+$h_i$ 扮演 Lagrange 基本多项式 $L_i(z)=\prod_{k\ne i}\frac{z-a_k}{a_i-a_k}$
+的角色：在 $a_i$ 取 $1$，在其它 $a_j$ 取 $0$。$\PP^1$ 上 $\Mscr(\PP^1)=\C(z)$，
+此构造退化为通常的 Lagrange 插值。
+\end{remark}
+
+\section{非紧情形：连通分支上的非平凡解}
+
+\begin{corollary}[非紧时的局部充足性]\label{cor:noncompact-nonconst}
+$X$ 非紧 Riemann 面，$Y\Subset X$ 开。$\exists f\in\Ocal(Y)$ 在 $Y$ 的每个
+连通分支上非常值。
+\end{corollary}
+
+\begin{proof}
+取区域 $Y'$，$Y\Subset Y'\Subset X$（$X$ 非紧 + 仿紧，存在）。
+取 $a\in Y'\setminus Y$，把 \autoref{thm:pole-existence} 应用于 $(Y',a)$
+得到 $f\in\Mscr(Y')$，$f\in\Ocal(Y'\setminus\{a\})$，$a$ 是极点。
+$Y\subset Y'\setminus\{a\}$，故 $f|_Y\in\Ocal(Y)$。
+
+它在 $Y$ 每个连通分支上非常值：若有分支 $Y_0$ 上 $f\equiv c$，由恒等原理
+$f$ 在 $Y'$ 包含 $Y_0$ 的连通分支上恒为 $c$；但该分支也含 $a$（因为 $a$
+靠近 $Y_0$ 且 $Y'$ 连通展开包含 $Y_0$ 的连通分支），$a$ 是极点 $\Rightarrow$
+$f(a)=\infty\ne c$，矛盾。
+\end{proof}
+
+\paragraph{动机.}
+\autoref{cor:noncompact-nonconst} 只是一种「局部产物」。下面的定理是
+非紧情形的\emph{真正核心}：把「$\Im(H^1(X,\Ocal)\to H^1(Y,\Ocal))$ 维数有限」
+直接强化为\emph{零}。这条结果的力量在于推出非紧 Riemann 面上 $\dbar$
+方程的全局可解性（\autoref{cor:noncompact-dbar}），这正是
+Behnke--Stein「非紧 Riemann 面是 Stein」的入口。
+
+\begin{theorem}[非紧消失]\label{thm:noncompact-vanish}
+$X$ 非紧 Riemann 面，$Y\Subset Y'\Subset X$ 开。则
+\[\Im\bigl(H^1(Y',\Ocal)\to H^1(Y,\Ocal)\bigr)=0.\]
+\end{theorem}
+
+\begin{proof}
+记 $L:=\Im(H^1(Y',\Ocal)\to H^1(Y,\Ocal))$，$n:=\dim_\C L<\infty$
+（有限性定理）。取 $\xi_1,\dots,\xi_n\in H^1(Y',\Ocal)$ 使
+$\xi_1|_Y,\dots,\xi_n|_Y$ 为 $L$ 的一组基。
+
+\textbf{第 1 步：用乘子方程造行列式.}
+由 \autoref{cor:noncompact-nonconst}（应用到 $Y'\Subset Y''\Subset X$ 后限制
+到 $Y'$）取 $f\in\Ocal(Y')$ 在 $Y'$ 每分支上非常值。
+$f\xi_\nu|_Y\in L$，故存在 $C_{\mu\nu}\in\C$ 使
+\[f\xi_\nu=\sum_{\mu=1}^n C_{\mu\nu}\xi_\mu\quad\text{于}\ Y,\ 1\le\nu\le n.\]
+令 $A:=(f\delta_{\mu\nu}-C_{\mu\nu})_{n\times n}\in M_n(\Ocal(Y'))$，
+$F:=\det A\in\Ocal(Y')$。$F$ 在 $Y'$ 每个连通分支上不恒为零：
+首项 $f^n$ 在每分支上非常值，故 $F=f^n+\text{低阶}$ 在每分支上不为常值
+$0$（恒等原理）。
+
+\textbf{第 2 步：$F$ 杀死 $L$.}
+矩阵关系 $A\cdot(\xi_1,\dots,\xi_n)^T=0$ 于 $Y$。$A^*A=F\cdot I_n$
+（伴随矩阵公式）给出
+\[F\xi_\nu=0\quad\text{于}\ Y,\ 1\le\nu\le n.\]
+$\xi_\nu$ 是 $L$ 的基 $\Rightarrow$ $FL=0$ 于 $Y$。
+
+\textbf{第 3 步：除以 $F$ 得到 $L$ 中元素皆为零.}
+任取 $\zeta\in H^1(Y',\Ocal)$，要证 $\zeta|_Y=0\in L$。
+$F$ 在 $Y'$ 上零点离散：取 $Y'$ 的开覆盖 $\scrU=\{U_i\}$ 使每个 $U_i$
+至多包含 $F$ 的一个零点。则 $F|_{U_i\cap U_j}\in\Ocal^*(U_i\cap U_j)$
+（$U_i\cap U_j$ 上 $F$ 无零点：两个 $U_i$ 共同的零点至多一个，但定义在
+\emph{交集}$\Rightarrow$ 不含零点）。
+
+取代表 $(f_{ij})\in Z^1(\scrU,\Ocal)$ 表示 $\zeta$。令
+\[g_{ij}:=f_{ij}/F\in\Ocal(U_i\cap U_j),\quad\eta:=[(g_{ij})]\in H^1(Y',\Ocal).\]
+$F\eta=\zeta$ 于 $Y'$，限制到 $Y$ 得 $\zeta|_Y=F\eta|_Y\in F\cdot L=0$。
+\end{proof}
+
+\begin{remark}[与紧情形的反差]
+紧 $X$ 时 $\dim H^1(X,\Ocal)=g\ge 0$ 一般非零（亏格 $g$）。非紧时
+\autoref{thm:noncompact-vanish} 把「相对像」直接打成零——核心机制是
+存在非平凡的 $\Ocal(Y')$ 函数（\autoref{cor:noncompact-nonconst}），
+紧情形 $\Ocal(X)=\C$，没有这种乘子可用。
+\end{remark}
+
+\begin{corollary}[非紧 Dolbeault 可解]\label{cor:noncompact-dbar}
+$X$ 非紧 Riemann 面，$Y\Subset Y'\Subset X$ 开。$\forall\omega\in\Ecal^{(0,1)}(Y')$，
+$\exists f\in\Ecal(Y)$，$\dbar f=\omega$ 于 $Y$。
+\end{corollary}
+
+\begin{proof}
+取 $Y'$ 的坐标圆盘覆盖 $\scrU=\{U_i\}$。Dolbeault 引理给 $f_i\in\Ecal(U_i)$，
+$\dbar f_i=\omega|_{U_i}$。$\dbar(f_i-f_j)=0$ 于 $U_i\cap U_j$，故
+$f_i-f_j\in\Ocal(U_i\cap U_j)$，且 $(f_i-f_j)\in Z^1(\scrU,\Ocal)$
+（直接核对 $\delta=0$）。
+
+由 \autoref{thm:noncompact-vanish}，$[(f_i-f_j)|_Y]=0$ 于 $H^1(Y,\Ocal)$：
+存在 $g_i\in\Ocal(Y\cap U_i)$ 使 $f_i-f_j=g_i-g_j$ 于 $Y\cap U_i\cap U_j$。
+等价地 $f_i-g_i=f_j-g_j$ 于交集，由层的拼接得 $f\in\Ecal(Y)$，
+$f|_{Y\cap U_i}=f_i-g_i$。$g_i$ 全纯 $\Rightarrow\dbar g_i=0\Rightarrow$
+$\dbar f|_{Y\cap U_i}=\dbar f_i=\omega$。
+\end{proof}
+
+\begin{remark}[Behnke--Stein 路径预告]
+\autoref{cor:noncompact-dbar} 给的是「$\dbar$ 在 $Y\Subset Y'$ 上可解」
+的相对版本。非紧 Riemann 面 $X$ 总能用紧穷竭 $X=\bigcup_n Y_n$，
+$Y_n\Subset Y_{n+1}$。在此基础上做\emph{逼近}（Runge 型论证）即可把
+局部解粘成全局解，得到完整的 $\dbar\colon\Ecal(X)\to\Ecal^{(0,1)}(X)$
+满射，进而 $H^1(X,\Ocal)=0$（非紧情形）。这就是 Behnke--Stein 定理
+的标准框架。本笔记不追到那一步。
+\end{remark}
+
+\section{陈述链条总结}
+
+\paragraph{逻辑次序.}
+\begin{enumerate}[leftmargin=*]
+\item 有限性定理：$\dim_\C\Im(H^1(X,\Ocal)\to H^1(Y,\Ocal))<\infty$（紧时
+  此 $\Im$ 即 $H^1(X,\Ocal)$ 本身）。
+\item 极点存在性 \autoref{thm:pole-existence}：把 $\zeta_j=z^{-j}$ 在
+  $\Im(\dots)$ 中找线性相关关系。
+\item 插值定理 \autoref{cor:interpolation}（紧情形）：用极点存在性独立地造
+  分离器 $h_i$，再线性组合。
+\item 非紧局部充足 \autoref{cor:noncompact-nonconst}：在 $Y'\setminus Y$
+  里塞个点用 \autoref{thm:pole-existence}。
+\item 非紧消失 \autoref{thm:noncompact-vanish}：用 \autoref{cor:noncompact-nonconst}
+  造乘子 $f$ 与行列式 $F$，把维数有限榨成「相对像 $=0$」。
+\item 非紧 $\dbar$ 可解 \autoref{cor:noncompact-dbar}：直接代入消失结果。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+有限性给出的是「线性维数有限」，纯抽象信息。极点存在性把它转换成
+\emph{具体的亚纯函数}：用 $z^{-j}$ 的可数族 + 鸽笼原理把维数有限榨成
+一个非平凡关系。从这里再分两路：
+\begin{itemize}[leftmargin=*]
+\item \emph{紧情形}走代数：除以 $f_{ij}-f_{ij}(a_j)+\lambda_{ij}$
+  把发散调成 $1$，得到 $\delta_{ij}$ 分离器与插值。
+\item \emph{非紧情形}走线性代数：用非平凡 $\Ocal(Y')$ 函数 $f$ 当乘子，
+  特征多项式的行列式 $F$ 把整个 $L$ 一次性杀死。
+\end{itemize}
+两条路都没有用到额外的分析工具——这一段在原讲义中容易被读作纯计算，
+但它正是 $H^1$ 维数有限的可见体现。
+
+
+% ====== ch06_riemann_roch.tex ======
+\chapter{Riemann--Roch 定理}
+
+\begin{remark}[关于本章]
+本章的目标是把第三、四章建立的层上同调机制应用到一个具体而中心的问题：
+\emph{紧 Riemann 面 $X$ 上指定零点/极点阶数的亚纯函数空间维数是多少？}
+答案就是 Riemann--Roch 定理。
+
+证明本身只是「点点加除子 $\Rightarrow$ 短正合列 $\Rightarrow$ 长正合列归纳」。
+原讲义的论证已经充分简洁，不需要技术上的重写；本章主要补三件事：
+\begin{itemize}[leftmargin=*]
+\item 第 §1 把除子语言与已熟悉的零点/极点配上对照表，说明 $\ord_x f, \deg D$ 的几何意义；
+\item 第 §3 把摩天大楼层短正合列写成「阶差账户」的样子，让长正合列的代数操作有一目了然的几何意义；
+\item 第 §4--§5 给两条直接应用：$g=0\Rightarrow X\cong\PP^1$ 与 Riemann--Hurwitz 公式。
+\end{itemize}
+\end{remark}
+
+\section{除子}
+
+\paragraph{动机.}
+在 $\C$ 上，亚纯函数被它的零点-极点列表（带阶数）决定到差一个非零常数。在紧
+Riemann 面上想做同样的会计：用一个整数值函数 $D\colon X\to\Z$，在每个点写下「我希望
+亚纯函数在这里至少是几阶零点（正值）或者最多几阶极点（负值）」。这样的整数值函数
+就是\emph{除子}。
+
+\begin{definition}[除子]
+$X$ 是 Riemann 面。\emph{除子} $D\colon X\to\Z$ 满足：对任意紧 $K\subset X$，
+$\{x\in K\colon D(x)\ne 0\}$ 有限。$\Div(X)$ 记除子全体（按点点加法构成 Abel 群）。
+偏序：$D\le D'\iff D(x)\le D'(x),\forall x$。
+\end{definition}
+
+\begin{example}[亚纯函数与亚纯 $1$-形式诱导的除子]
+$0\ne f\in\Mscr(X)$。$\ord_x f$ 取 $0/k/-k$ 视 $f$ 在 $x$ 处为正常值/$k$ 阶零点/$k$ 阶极点。
+则 $(f):=\ord_\bullet f\in\Div(X)$。
+
+$0\ne\omega\in\Mscr^1(X)$。坐标 $(U,z)$，$z(x)=0$，$\omega=f\,dz$，定义
+$\ord_x\omega:=\ord_0 f$（坐标无关）。$(\omega)\in\Div(X)$ 称\emph{典范除子}。
+
+容易核对：$(fg)=(f)+(g)$，$(f\omega)=(f)+(\omega)$，$(1/f)=-(f)$。
+\end{example}
+
+\begin{definition}[主除子；线性等价]
+$D\in\Div(X)$ 称\emph{主除子}若 $D=(f)$, $0\ne f\in\Mscr(X)$。
+\emph{线性等价} $D\sim D'\iff D-D'$ 主。
+\end{definition}
+
+\begin{example}[典范除子的等价类是同一个]
+$\omega_1,\omega_2\in\Mscr^1(X)\setminus\{0\}$。$f:=\omega_1/\omega_2\in\Mscr(X)\setminus\{0\}$，
+$(\omega_1)-(\omega_2)=(f)$，故 $(\omega_1)\sim(\omega_2)$。「典范除子 $K$」其实是一个等价类。
+\end{example}
+
+\begin{definition}[阶]
+$X$ 紧。$\deg\colon\Div(X)\to\Z$，$\deg D:=\sum_{x\in X}D(x)$（有限和）。
+\end{definition}
+
+由「紧 Riemann 面上非常值亚纯函数零点数 = 极点数」（第一章 \autoref{cor:zeros-poles}），
+$\deg(f)=0$。故 $\deg$ 在线性等价类上良定。
+
+\section{除子诱导的层 $\Ocal_D$}
+
+\paragraph{动机.}
+要让「亚纯函数在 $x$ 处极点不超过 $D(x)$ 阶」这个条件层化，自然的层是：
+\[\Ocal_D(U):=\{f\in\Mscr(U)\colon\ord_x f\ge -D(x),\forall x\in U\}.\]
+正负号读法：$D(x)=k>0$ 允许 $k$ 阶极点；$D(x)=-k<0$ 强制 $k$ 阶零点。
+\autoref{cor:interpolation}（紧 R-R 面上插值）保证 $\Ocal_D$ 截面充分多。
+
+\begin{proposition}[基本性质]\label{prop:OD-basic}
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\Ocal_0=\Ocal$。
+\item $D\sim D'\Rightarrow\Ocal_D\cong\Ocal_{D'}$（层同构）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(2) $\psi\in\Mscr(X)\setminus\{0\}$，$(\psi)=D-D'$。乘 $\psi$：$\Ocal_D(U)\to\Ocal_{D'}(U)$，
+$(f\psi)=(f)+(\psi)\ge -D+(D-D')=-D'$。除 $\psi$ 给反向。
+\end{proof}
+
+\begin{theorem}[负阶除子无非平凡截面]\label{thm:neg-deg-vanish}
+$X$ 紧，$\deg D<0\Rightarrow H^0(X,\Ocal_D)=0$。
+\end{theorem}
+
+\begin{proof}
+若 $0\ne f\in H^0(X,\Ocal_D)$，则 $(f)\ge -D$，故 $0=\deg(f)\ge-\deg D>0$，矛盾。
+\end{proof}
+
+\begin{remark}[为什么 $\Ocal_D$ 有限维]
+紧 Riemann 面上 $\dim H^0(X,\Ocal_D),\dim H^1(X,\Ocal_D)$ 都有限。
+$H^0$ 有限维由「比 $\Ocal_D$ 截面更多的 $\Mscr(X)$ 结构」配合插值定理给出；
+$H^1$ 有限维则是第二/第三章 \autoref{thm:H1-finite} 的有限性定理。
+两者都被 R-R 联系起来。
+\end{remark}
+
+\section{摩天大楼层与单点除子的短正合列}
+
+\paragraph{动机.}
+归纳构造的关键：从 $D$ 到 $D+P$（$P$ 是单点除子）只是允许多 1 阶极点。
+两个层 $\Ocal_D\subset\Ocal_{D+P}$ 的差恰好是「$P$ 处主部多出的那一项」，
+是一个一维空间——即\emph{摩天大楼层}。
+
+\begin{definition}[摩天大楼层]
+$p\in X$。$\C_p(U):=\C$ 若 $p\in U$，否则 $0$。$\C_p$ 是 $X$ 上的层。
+\end{definition}
+
+\begin{lemma}[摩天大楼层的上同调]\label{lem:skyscraper}
+$H^0(X,\C_p)=\C$；$H^1(X,\C_p)=0$。
+\end{lemma}
+
+\begin{proof}
+$H^0=\C_p(X)=\C$。
+$H^1$：取覆盖加细使得只有一个 $V_\alpha\ni p$，则 $\C_p$ 在所有非空 $V_\alpha\cap V_\beta$ 上为零，
+$Z^1=0$，故 $H^1(\scrV,\C_p)=0$。
+\end{proof}
+
+\begin{definition}[单点除子]
+$p\in X$。$P\colon x\mapsto\delta_{xp}$（在 $p$ 处取 $1$，他处取 $0$）。
+\end{definition}
+
+\begin{theorem}[$\Ocal_D\hookrightarrow\Ocal_{D+P}\twoheadrightarrow\C_p$]\label{thm:OD-ses}
+取 $p$ 处坐标 $z$，$z(p)=0$，$k:=D(p)$。短正合列
+\[0\to\Ocal_D\xrightarrow{\iota}\Ocal_{D+P}\xrightarrow{\beta}\C_p\to 0,\]
+其中 $\iota$ 是包含；$\beta_U=0$ 若 $p\notin U$，$\beta_U(f)=c_{-k-1}$ 若 $p\in U$ 且
+$f=\sum_{n\ge -k-1}c_n z^n$ 在 $p$ 附近。
+\end{theorem}
+
+\begin{proof}
+茎层面正合性：
+\begin{itemize}[leftmargin=*]
+\item $\iota$ 单：包含本就是单的。
+\item $\beta\circ\iota=0$：$f\in(\Ocal_D)_p\Rightarrow$ Laurent 展开从 $z^{-k}$ 起，$c_{-k-1}=0$。
+\item $\Ker\beta_p\subset\Im\iota_p$：$f\in(\Ocal_{D+P})_p$ 且 $c_{-k-1}=0\Rightarrow$ 展开从 $z^{-k}$ 起 $\Rightarrow f\in(\Ocal_D)_p$。
+\item $\beta_p$ 满：取 $f=z^{-k-1}\Rightarrow c_{-k-1}=1$。
+\item 其它点 $q\ne p$：$(\Ocal_D)_q=(\Ocal_{D+P})_q$，$(\C_p)_q=0$，平凡正合。\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[「阶差账户」]
+此短正合列的精神：$\Ocal_{D+P}/\Ocal_D=\C\cdot z^{-k-1}|_p$，即「比 $\Ocal_D$ 多允许的那一阶极点的系数」。
+$D\to D+P$ 的所有上同调变化都集中在一维。这是把 R-R 做归纳的全部本钱。
+\end{remark}
+
+\section{Riemann--Roch 定理}
+
+\autoref{thm:OD-ses} 的长正合列（第四章 \autoref{thm:long-exact-six}）：
+\[0\to H^0(X,\Ocal_D)\to H^0(X,\Ocal_{D+P})\to\C\to H^1(X,\Ocal_D)\to H^1(X,\Ocal_{D+P})\to 0.\]
+（末尾 $0$ 是 $H^1(X,\C_p)=0$。）
+
+\begin{theorem}[Riemann--Roch]\label{thm:RR}
+$X$ 紧 Riemann 面，亏格 $g:=\dim H^1(X,\Ocal)$。$\forall D\in\Div(X)$，
+$H^0(X,\Ocal_D),H^1(X,\Ocal_D)$ 均有限维，且
+\[\dim H^0(X,\Ocal_D)-\dim H^1(X,\Ocal_D)=1-g+\deg D.\]
+\end{theorem}
+
+\begin{proof}
+\textbf{基础情形 $D=0$.} $H^0(X,\Ocal)=\C$（紧），$\dim H^1(X,\Ocal)=g$，$\deg 0=0$。等式 $1-g=1-g+0$ 成立。
+
+\textbf{归纳一步：从 $D$ 到 $D':=D+P$.} 由长正合列，记 $V:=\Im(H^0(X,\Ocal_{D'})\to\C)$，$W:=\C/V$。
+$\dim V+\dim W=1=\deg D'-\deg D$。拆成两条短正合列：
+\[0\to H^0(X,\Ocal_D)\to H^0(X,\Ocal_{D'})\to V\to 0,\]
+\[0\to W\to H^1(X,\Ocal_D)\to H^1(X,\Ocal_{D'})\to 0.\]
+故
+\begin{align*}
+\dim H^0(X,\Ocal_{D'})&=\dim H^0(X,\Ocal_D)+\dim V,\\
+\dim H^1(X,\Ocal_D)&=\dim H^1(X,\Ocal_{D'})+\dim W.
+\end{align*}
+两式相减并加上 $\deg$：
+\[\bigl(\dim H^0-\dim H^1-\deg\bigr)\bigm|_{D'}=\bigl(\dim H^0-\dim H^1-\deg\bigr)\bigm|_D.\]
+$\Leftrightarrow$ R-R 等式对 $D, D'$ 同时成立或同时失败。
+
+\textbf{有限维与归纳.} 任一 $D=P_1+\cdots+P_m-Q_1-\cdots-Q_n$。
+基础情形 $D=0$ 已知 $H^0,H^1$ 有限维（$g$ 与 $1$）。每加/减一个单点除子，
+两个空间维数变化均有限（上式)，故对一般 $D$ 有限维。R-R 等式由归纳一步立得。
+\end{proof}
+
+\begin{remark}[公式形态]
+R-R 等式将\emph{两个先验未知量}（$\dim H^0$ 与 $\dim H^1$）的差表达为\emph{已知量}（$g, \deg D$）。
+单边维数需要再上一手 Serre 对偶（第八章）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$。
+\end{remark}
+
+\section{应用一：$g=0\Rightarrow X\cong\PP^1$}
+
+\begin{theorem}[低亏格亚纯函数构造]\label{thm:RR-pole-bound}
+$X$ 亏格 $g$ 紧 Riemann 面，$a\in X$。$\exists f\in\Mscr(X)$，$f\in\Ocal(X\setminus\{a\})$，
+$a$ 处极点阶 $\le g+1$。
+\end{theorem}
+
+\begin{proof}
+$D:=(g+1)\cdot a$，$\deg D=g+1$。R-R：
+\[\dim H^0(X,\Ocal_D)\ge 1-g+(g+1)=2.\]
+故 $H^0(X,\Ocal_D)\ne\C\cdot 1$，存在非常值 $f\in H^0(X,\Ocal_D)$，满足要求。
+\end{proof}
+
+\begin{corollary}[低叶数全纯覆盖]
+存在分歧全纯覆盖 $f\colon X\to\PP^1$，叶数 $\le g+1$。
+\end{corollary}
+
+\begin{proof}
+\autoref{thm:RR-pole-bound} 的 $f$ 在 $\infty$ 处叶数 $=$ 极点阶 $\le g+1$。
+\end{proof}
+
+\begin{corollary}[$g=0$ 分类]\label{cor:g0-iso-P1}
+亏格 $0$ 紧 Riemann 面 $\cong\PP^1$。
+\end{corollary}
+
+\begin{proof}
+上推论给出叶数 $\le 1$ 的覆盖，即双全纯。
+\end{proof}
+
+\section{应用二：Riemann--Hurwitz}
+
+\paragraph{动机.}
+若 $f\colon X\to Y$ 是紧 Riemann 面之间的非常值全纯映射，几何上 $f$ 是 $n$ 重分歧覆盖。
+分歧点处「平方化」结构 $w=z^k$ 让 $X$ 比 $Y$ 多损失 $k-1$ 阶——分歧贡献 $b(f,x)=k-1$。
+Riemann--Hurwitz 把 $g_X$ 用 $g_Y$, 叶数 $n$ 与总分歧 $b$ 表达。证明手段是
+拉回典范除子并比较 $\deg$。
+
+\begin{definition}[重数、分歧、叶数]
+$f\in\Ocal(X,Y)$ 非常值。重数 $\nu(f,x)$：$x$ 附近 $f$ 的局部表示 $w=z^{\nu(f,x)}$。
+分歧阶 $b(f,x):=\nu(f,x)-1$。$b:=\sum_x b(f,x)$（紧 $X$ 时有限）。
+叶数 $n:=\sum_{x\in f^{-1}(y)}\nu(f,x)$（与 $y$ 无关）。
+\end{definition}
+
+\begin{theorem}[典范除子的阶]\label{thm:deg-K}
+$X$ 紧亏格 $g$，$\omega\in\Mscr^1(X)\setminus\{0\}$，则 $\deg(\omega)=2g-2$。
+\end{theorem}
+
+\begin{proof}
+$K=(\omega)$。$\Omega\cong\Ocal_K$（取 $\omega_1\mapsto\omega_1/\omega$）。R-R 应用于 $\Ocal_K$：
+\[\dim H^0(X,\Ocal_K)-\dim H^1(X,\Ocal_K)=1-g+\deg K.\]
+而 $H^0(X,\Ocal_K)=H^0(X,\Omega)$，$H^1(X,\Ocal_K)=H^1(X,\Omega)$。
+由 Serre 对偶（第八章）$\dim H^0(X,\Omega)=\dim H^1(X,\Ocal)=g$ 与
+$\dim H^1(X,\Omega)=\dim H^0(X,\Ocal)=1$，故 $\text{LHS}=g-1$，给出 $\deg K=2g-2$。
+\end{proof}
+
+\begin{remark}[本章是否假设 Serre 对偶？]
+\autoref{thm:deg-K} 引用 Serre 对偶（$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$）。
+逻辑上 Serre 对偶将在第八章证明，本章只是\emph{使用}其结论。
+若希望避免循环，可暂用「$\Omega(X)$ 的维数即亏格」作公理（这个事实可不依赖 Serre 直接证明），
+然后由此推 $\deg K=2g-2$。
+\end{remark}
+
+\begin{corollary}[环面亏格]
+$\C/\Gamma$ 亏格为 $1$。
+\end{corollary}
+
+\begin{proof}
+$dz$ 在 $\C/\Gamma$ 上诱导无零点 $\omega\in\Omega$，$0=\deg(\omega)=2g-2\Rightarrow g=1$。
+\end{proof}
+
+\begin{theorem}[Riemann--Hurwitz]\label{thm:RH}
+$f\colon X\to Y$ 紧 Riemann 面间非常值全纯映射，叶数 $n$，总分歧 $b$，亏格 $g, g'$。
+\[g=\frac b2+n(g'-1)+1.\]
+\end{theorem}
+
+\begin{proof}
+$\omega\in\Mscr^1(Y)\setminus\{0\}$，$\deg(\omega)=2g'-2$。$f^*\omega\in\Mscr^1(X)\setminus\{0\}$，
+$\deg(f^*\omega)=2g-2$。
+
+局部计算：$x\in X$，$y=f(x)$。坐标 $z, w$，$w=z^{\nu}$，$\nu=\nu(f,x)$。$\omega=\psi(w)dw$，
+\[f^*\omega=\psi(z^\nu)\cdot\nu z^{\nu-1}\,dz,\quad\ord_x f^*\omega=(\nu-1)+\nu\cdot\ord_y\omega=b(f,x)+\nu\cdot\ord_y\omega.\]
+对 $X$ 求和：
+\begin{align*}
+2g-2=\deg(f^*\omega)&=\sum_x\ord_x f^*\omega=\sum_y\sum_{x\in f^{-1}(y)}\bigl(b(f,x)+\nu(f,x)\ord_y\omega\bigr)\\
+&=b+n\sum_y\ord_y\omega=b+n(2g'-2).\qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}[$b$ 是偶数]
+\autoref{thm:RH} 把 $b/2$ 写进 $g$ 的整数公式，故 $b$ 必偶。
+\end{remark}
+
+\begin{example}[$Y=\PP^1$]
+$g'=0$ 给 $g=b/2-n+1$。$n=2$ 时 $g=b/2-1$，称 $X$ 为\emph{超椭圆}。
+$b=2g+2$，恰好对应 $X\to\PP^1$ 的 $2g+2$ 个分歧点（Weierstrass 点的几何样貌）。
+\end{example}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 除子是「阶谱」：每点指定零点/极点阶预算。$\Ocal_D$ 是按这一预算选拔出来的亚纯函数层。
+\item 单点除子加 $1\Leftrightarrow$ 摩天大楼层短正合列 \autoref{thm:OD-ses}：差额恰好一维。
+\item 长正合列把上同调差「分解」到摩天大楼层那一维 $\C$ 上，给「Euler 数 $\dim H^0-\dim H^1-\deg$」一个不变量。
+\item 由 $D=0$ 起算，归纳传递得到 R-R 等式 \autoref{thm:RR}。
+\item 直接应用：$g=0$ 时 R-R 给出非常值亚纯函数（极点阶 $\le 1$） $\Rightarrow$ $X\cong\PP^1$。
+\item 进一步：$\deg K=2g-2$ + 拉回典范除子的局部公式 $\Rightarrow$ Riemann--Hurwitz。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+R-R 的归纳证明把整个紧 R-面理论压在一个非常小的代数事实上：
+$\dim H^0-\dim H^1$ 是 Euler 示性数，对短正合列具有交替和不变性。摩天大楼层使得
+「加一个极点 $\Rightarrow$ Euler 数加一」具体可见。这一段没有任何分析（除有限性定理在背后），
+全是同调代数。由此推 $\PP^1$ 分类与 R-H 公式都是几行带入。
+
+
+% ====== ch07_line_bundles.tex ======
+\chapter{线丛、Hermite 度量、第一陈类与射影嵌入}
+
+\begin{remark}[关于本章]
+本章把第六章的除子语言翻译到\emph{全纯线丛}的框架。两件事是真正必需的：
+\begin{enumerate}[label=(\arabic*)]
+\item 把 $\Ocal_D$ 重读为线丛 $L_D$ 上的全纯截影层 $\Ocal_{L_D}$。
+这是第八章证 Serre 对偶的几何基础——Serre 对偶在线丛语言里读起来「自然」（$L^*\otimes K$
+是公式的一部分），在除子语言里则要靠 $\Omega_{-D}\cong\Ocal_{K-D}$ 来翻译。
+\item 当 $\deg D\gg 0$（具体是 $\ge 2g+1$）时，$\Ocal_D$ 整体生成且分离点；
+此时 $f_0,\dots,f_N\in H^0(X,\Ocal_D)$ 的基诱导嵌入 $X\hookrightarrow\PP^N$。
+这是把抽象 Riemann 面装回\emph{代数曲线}的桥梁。
+\end{enumerate}
+中间穿插 Hermite 度量、曲率、Gauss--Bonnet $C(L_D)=\deg D$；这些为第八章讨论
+$L^*\otimes K$ 的指数差/Chern 数提供准备，但若读者只关心 R-R 与嵌入，可在初读时
+跳过 §3，回头再看。
+\end{remark}
+
+\section{全纯线丛与 $\Ocal_L$}
+
+\paragraph{动机.}
+$\Ocal_D$ 是「在 $D$ 限制下的亚纯函数」，没有显式的几何对象承载它。
+但若把每个 $\psi_i\in\Mscr(U_i)$，$(\psi_i)=D|_{U_i}$，看作\emph{局部消除分母}的乘子，
+转换函数 $g_{ij}:=\psi_i/\psi_j\in\Ocal^*(U_i\cap U_j)$ 就给了一个\emph{全纯线丛}。
+$\Ocal_D(U)\to\{(f\psi_i)\}$，乘上 $\psi_i$ 把分母消掉变成全纯，再用 $g_{ij}$ 拼接。
+线丛是「分母的几何化」。
+
+\begin{definition}[全纯线丛]
+$X$ Riemann 面，$\scrU=\{U_i\}$ 开覆盖。\emph{全纯线丛}
+$L=\bigsqcup_i U_i\times\C/\sim$，$(x,v)\in U_i\times\C\sim(x,w)\in U_j\times\C\iff v=g_{ij}(x)w$，
+其中 $g_{ij}\in\Ocal^*(U_i\cap U_j)$ 满足 cocycle $g_{ij}g_{jk}=g_{ik}$。$\{g_{ij}\}$ 称\emph{转换函数}。
+\end{definition}
+
+\begin{definition}[全纯/$C^\infty$/亚纯截影]
+$U\subset X$ 开。
+\begin{itemize}[leftmargin=*]
+\item \emph{全纯截影}：$(f_i)$，$f_i\in\Ocal(U\cap U_i)$，$f_i=g_{ij}f_j$ 于 $U\cap U_i\cap U_j$。
+诱导层 $\Ocal_L$。
+\item \emph{$C^\infty$ 截影}：把 $\Ocal$ 换成 $\Ecal$，得到层 $\Ecal_L$。类似 $\Ecal_L^{(0,1)}$。
+\item \emph{亚纯截影}：在某 $X'\subset X$（$X\setminus X'$ 离散）上的全纯截影，
+每个 $a\in X\setminus X'$ 处局部 $z^n\cdot f$ 全纯。
+\end{itemize}
+\end{definition}
+
+\begin{example}[基本线丛]
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item 平凡：$L=X\times\C$，$g_{ij}=1$，$\Ocal_L=\Ocal$。
+\item \emph{典范线丛} $K_X$：坐标覆盖 $\{(U_i,z_i)\}$，$g_{ij}:=dz_j/dz_i$。即全纯余切丛。
+全纯截影 $=\Omega(X)$。
+\item 张量积 $L\otimes L'$：转换函数 $g_{ij}g'_{ij}$。
+$L^{\otimes m}$ 类似。$P_m:=\dim H^0(X,K^{\otimes m})$ 称\emph{多重亏格}。
+\item 对偶 $L^*$：转换函数 $g_{ij}^{-1}$。
+\end{enumerate}
+\end{example}
+
+\begin{example}[除子诱导的线丛 $L_D$]\label{ex:L-D}
+$D\in\Div(X)$。取覆盖 $\{U_i\}$ 与 $\psi_i\in\Mscr(U_i)$，$(\psi_i)=D$ 于 $U_i$
+（局部，可取主部解决：在坐标 $z$ 下 $\psi_i:=z^{D(p)}$，再粘合即可）。
+$g_{ij}:=\psi_i/\psi_j\in\Ocal^*(U_i\cap U_j)$。$L_D$ 即以 $\{g_{ij}\}$ 为转换函数。
+\end{example}
+
+\begin{lemma}[$\Ocal_D\cong\Ocal_{L_D}$]\label{lem:OD-OLD}
+$f\in\Ocal_D(U)\mapsto(f\psi_i)\in\Ocal_{L_D}(U)$ 是层同构。
+\end{lemma}
+
+\begin{proof}
+$f\in\Ocal_D(U)\Rightarrow(f)\ge -D\Rightarrow(f\psi_i)=(f)+(\psi_i)\ge 0$ 于 $U\cap U_i$，故 $f\psi_i\in\Ocal$。
+$f\psi_i/\psi_j=fg_{ij}^{-1}\cdot g_{ij}=$ 注意 $f_i:=f\psi_i$ 满足 $f_i=g_{ij}f_j$，故是 $L_D$ 截影。
+反向 $(f_i)\mapsto f|_{U\cap U_i}:=f_i/\psi_i$（在交集上一致由 $f_i=g_{ij}f_j$ 给）。
+\end{proof}
+
+\begin{remark}[$L_D\otimes L_{D'}\cong L_{D+D'}$；$L_D^*\cong L_{-D}$]
+直接核对转换函数。即除子加群 $\to$ $X$ 上线丛同构类群（Picard 群 $\mathrm{Pic}(X)=H^1(X,\Ocal^*)$）的同态，
+事实上是满射，核为主除子。即 $\Div(X)/\!\sim\,\hookrightarrow\mathrm{Pic}(X)$ 满射；紧时是同构。
+\end{remark}
+
+\section{Dolbeault for line bundles}
+
+\begin{definition}[$\dbar\colon\Ecal_L\to\Ecal_L^{(0,1)}$]
+$S\in\Ecal_L(U)$ 局部 $S=f_i\cdot\xi_i$（$\xi_i$ 是 $L|_{U_i}$ 的局部标架）。
+$\dbar S|_{U\cap U_i}:=\dbar f_i\cdot\xi_i$。良定（核对：$f_i=g_{ij}f_j$，$g_{ij}$ 全纯，$\dbar(g_{ij}f_j)=g_{ij}\dbar f_j$）。
+\end{definition}
+
+\begin{remark}
+$d'\colon\Ecal_L\to\Ecal_L^{(1,0)}$ \emph{不能}定义：转换函数 $g_{ij}$ 全纯但不光滑常值，$d'(g_{ij}f_j)\ne g_{ij}d'f_j$。
+$d''$ 与全纯结构相容是定义全纯线丛的实质。
+\end{remark}
+
+\begin{theorem}[Dolbeault 同构（线丛版）]\label{thm:dolbeault-L}
+$H^1(X,L):=H^1(X,\Ocal_L)\cong\Ecal_L^{(0,1)}(X)/\dbar\Ecal_L(X)$。
+\end{theorem}
+
+\begin{proof}
+完全平行第三章 \autoref{thm:dolbeault-iso}：$0\to\Ocal_L\to\Ecal_L\xrightarrow{\dbar}\Ecal_L^{(0,1)}\to 0$
+茎正合（局部 $L$ 平凡，化为 $\Ocal\to\Ecal\to\Ecal^{(0,1)}$ 的标量 Dolbeault），$\Ecal_L$ 细（局部分解
+$\eta_i\colon S\mapsto\chi_i S$ 把 $L$ 内的截影按单位分解切碎），代入 acyclic 分解定理。
+\end{proof}
+
+\section{Hermite 度量与 Gauss--Bonnet}
+
+\paragraph{动机.}
+线丛上的「长度」概念给出曲率，曲率的积分给\emph{第一陈类}。$L_D$ 时这个积分恰为 $\deg D$，
+即\emph{Gauss--Bonnet}。这件事的几何意义：$D$ 这个组合数据
+（点-阶整数和）与 $L_D$ 的拓扑数据（积分 $\frac{1}{2\pi}\int\Theta$）相等。
+本节的逻辑只用了 $\deg(f)=0$（紧时）与 Stokes，不需要 R-R。
+
+\begin{definition}[Hermite 度量；曲率；第一陈类]
+$L$ 上 \emph{Hermite 度量} $h=\{h_i\}$：$0<h_i\in\Ecal(U_i)$，$h_i=h_j/|g_{ij}|^2$。
+$f=(f_i)\in\Gamma(U,L)$ 时 $|f|_h^2|_{U_i}:=|f_i|^2 h_i$（坐标无关）。
+\emph{曲率} $\Theta_h|_{U_i}:=id'd''(-\log h_i)\in\Ecal^{(1,1)}$。
+\emph{第一陈类} $C(L):=\frac{1}{2\pi}\int_X\Theta_h$。
+\end{definition}
+
+$\Theta_h$ 的良定：$d'd''(-\log h_i)=d'd''(-\log h_j)+d'd''\log|g_{ij}|^2=d'd''(-\log h_j)$
+因为 $\log|g_{ij}|^2=\log g_{ij}+\log\overline{g_{ij}}$ 局部是\emph{调和的}（实部之和），
+$d'd''(\log g_{ij})=0$ ($g_{ij}$ 全纯)，类似 $\overline{g_{ij}}$。
+
+$C(L)$ 与 $h$ 选取无关：另一个度量 $h'=e^\varphi h$（$\varphi\in\Ecal(X)$），$\Theta_{h'}-\Theta_h=id'd''\varphi=id(d''\varphi)$，
+紧时 Stokes 给积分为零。
+
+\begin{theorem}[Gauss--Bonnet]\label{thm:GB}
+$X$ 紧 Riemann 面，$D\in\Div(X)$。$C(L_D)=\deg D$。
+\end{theorem}
+
+\begin{proof}
+$\{(U_i,z_i)\}$ 坐标覆盖，$\psi_i\in\Mscr(U_i)$，$(\psi_i)=D$。线丛 $L_D$，亚纯截影 $f=(\psi_i)$，
+$D=\sum n_k\cdot P_k$。记 $X':=X\setminus\{P_1,\dots,P_n\}$。$X'$ 上 $f$ 无零点：
+$\Theta_h=id'd''(-\log|f|_h^2)$（因为 $|f|_h^2=|\psi_i|^2 h_i$ 各分量在 $X'$ 上正且光滑，
+$\log|f|_h^2$ 良定）。
+
+记 $\Delta_\delta:=\{|z_k|<\delta\}$。Stokes：
+\begin{align*}
+2\pi C(L_D)&=\int_{X'}\Theta_h=\lim_{\delta\to 0}\int_{X\setminus\bigcup_k\Delta_\delta}id'd''(-\log|f|_h^2)\\
+&=\lim_{\delta\to 0}\sum_k\frac{1}{i}\oint_{\partial\Delta_\delta}d'\log|f|_h^2.
+\end{align*}
+（用 $-id'd''=-\frac12 d(d''-d')$ 与 $\Theta_h$ 的实结构。）
+$P_k$ 附近 $f=z_k^{n_k}\cdot g_k\xi_k$（$g_k$ 局部不消失），故 $\log|f|_h^2=2n_k\log|z_k|+(\text{光滑})$，
+$d'\log|f|_h^2=n_k\frac{dz_k}{z_k}+\text{光滑}$，
+\[\oint_{\partial\Delta_\delta}d'\log|f|_h^2=2\pi i\cdot n_k+O(\delta).\]
+求和给 $2\pi C(L_D)=2\pi\sum n_k=2\pi\deg D$。
+\end{proof}
+
+\begin{remark}[与 Riemann 度量的连接]
+$g=\lambda^2|dz|^2$ 是 $X$ 上 Riemann 度量；$g$ 视为 $K^*$ 的 Hermite 度量（因为 $K^*$ 是
+切丛，$|\partial_z|^2=\lambda^{-2}$）。Gauss 曲率 $K_g=-\frac{2}{\lambda^2}\partial_z\partial_{\bar z}\log\lambda^2$，
+Kähler 形式 $\omega_g=\frac{i}{2}\lambda^2 dz\wedge d\bar z$。\autoref{thm:GB} 给
+\[\frac{1}{2\pi}\int_X K_g\omega_g=C(K^*)=-C(K)=-\deg K=-(2g-2)=\chi(X).\]
+即 Riemann 面情形的\emph{Gauss--Bonnet 拓扑公式}。
+\end{remark}
+
+\section{消失定理与整体生成}
+
+\paragraph{动机.}
+R-R 给的是「$\dim H^0-\dim H^1=1-g+\deg D$」。要用它去做\emph{构造性}事情（嵌入），
+需要知道 $\dim H^0$ 单边的下界。当 $\deg D$ 充分大时 $H^1$ 自动为零，R-R 就直接给出 $\dim H^0$。
+
+\begin{theorem}[消失定理]\label{thm:vanishing}
+$\deg D>2g-2\Rightarrow H^1(X,\Ocal_D)=0$。
+\end{theorem}
+
+\begin{proof}
+Serre 对偶（第八章 \autoref{thm:serre}）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})=\dim H^0(X,\Ocal_{K-D})$。
+$\deg(K-D)=2g-2-\deg D<0$，由 \autoref{thm:neg-deg-vanish}（即第六章 R-R 章）$H^0=0$。
+\end{proof}
+
+\begin{remark}[避免循环引用]
+本章 \autoref{thm:vanishing} 引用了 Serre 对偶。在第八章证 Serre 对偶时只用到 R-R 不依赖
+\autoref{thm:vanishing}，故没有循环。本章逻辑上「先借 Serre 一用」。
+\end{remark}
+
+\begin{corollary}[$H^1(X,\Mscr)=0$]\label{cor:H1-M}
+紧 Riemann 面上 $H^1(X,\Mscr)=0$。
+\end{corollary}
+
+\begin{proof}
+$\xi=[(f_{ij})]$。取 $\scrV\ll\scrU$，$\overline{V_i}\subset U_i$，由紧性可取 $D\in\Div(X)$，
+$\deg D>2g-2$，$(f_{ij})\ge -D$ 于 $\overline{V_i}\cap\overline{V_j}$，使 $(f_{ij})\in Z^1(\scrV,\Ocal_D)$。
+$H^1(\scrV,\Ocal_D)=0$ $\Rightarrow$ $\xi$ 退化为 $0$。
+\end{proof}
+
+\begin{definition}[整体生成]
+$\Ocal_D$ \emph{整体生成}：$\forall x\in X$，$\exists f\in H^0(X,\Ocal_D)$，$\ord_x f=-D(x)$
+（即「$x$ 处极点阶达到 $D(x)$」）。
+\end{definition}
+
+\begin{theorem}[$\deg D\ge 2g\Rightarrow$ 整体生成]\label{thm:globally-gen}
+$\deg D\ge 2g\Rightarrow\Ocal_D$ 整体生成。
+\end{theorem}
+
+\begin{proof}
+$x\in X$。$D'(y):=D(y)-\delta_{yx}$。$\deg D'=\deg D-1\ge 2g-1>2g-2$，
+\autoref{thm:vanishing} 给 $H^1(X,\Ocal_{D'})=H^1(X,\Ocal_D)=0$。R-R：
+\[\dim H^0(X,\Ocal_D)=1-g+\deg D=\dim H^0(X,\Ocal_{D'})+1.\]
+$H^0(X,\Ocal_{D'})\subsetneq H^0(X,\Ocal_D)$，取 $f$ 在差集中即得 $\ord_x f=-D(x)$（不属于 $\Ocal_{D'}$ 即 $\ord_x f<-D'(x)=-D(x)+1$，又 $f\in\Ocal_D\Rightarrow\ord_x f\ge-D(x)$）。
+\end{proof}
+
+\section{射影嵌入}
+
+\begin{definition}[$\PP^N$ 与坐标]
+$\PP^N:=(\C^{N+1}\setminus\{0\})/\C^*$，$[z_0:\cdots:z_N]$ 齐次坐标。$U_j:=\{z_j\ne 0\}$ 给出仿射坐标
+$(z_0/z_j,\dots,z_N/z_j)\in\C^N$（剔除 $z_j/z_j$）。$\PP^N$ 为 $N$ 维复流形。
+\end{definition}
+
+\begin{definition}[{$F=[f_0:\cdots:f_N]$ 的定义}]
+$f_0,\dots,f_N\in\Mscr(X)\setminus\{0\}$。$x$ 处取坐标 $z$，$z(x)=0$，
+$k:=\min_j\ord_x f_j$，$f_j=z^k g_j$，$g_j\in\Ocal_x$，至少一个 $g_j(x)\ne 0$。
+$F(x):=[g_0(x):\cdots:g_N(x)]\in\PP^N$。$F\in\Ocal(X,\PP^N)$ 当所有 $g_j/g_{j_0}$ 局部全纯。
+\end{definition}
+
+\begin{theorem}[嵌入定理]\label{thm:embed}
+$\deg D\ge 2g+1$，$f_0,\dots,f_N\in H^0(X,\Ocal_D)$ 一组基。则
+\[F=[f_0:\cdots:f_N]\colon X\hookrightarrow\PP^N\]
+是全纯嵌入。$N=\dim H^0(X,\Ocal_D)-1=-g+\deg D\ge g+1$。
+\end{theorem}
+
+\begin{proof}
+要证 $F$ 单射且单浸入。两步均利用「$\Ocal_{D-P}$（再减一个点）仍整体生成」（$\deg(D-P)=\deg D-1\ge 2g$）。
+
+\textbf{(单射)} $x_1\ne x_2\in X$。令 $D':=D-P_{x_2}$，$\deg D'\ge 2g$，\autoref{thm:globally-gen}
+给 $f\in H^0(X,\Ocal_{D'})$，$\ord_{x_1}f=-D'(x_1)=-D(x_1)$（即在 $x_1$「饱满」）。
+此 $f$ 在 $x_2$ 处 $\ord_{x_2}f\ge -D'(x_2)=-D(x_2)+1$（即「不饱满」）。
+$f=\sum\lambda_jf_j\in H^0(X,\Ocal_D)$。
+
+坐标 $z_\mu$ 在 $x_\mu$ 处，$f_j=z_\mu^{k_\mu}g_{\mu j}$，$f=z_\mu^{k_\mu}g_\mu$，$k_\mu=-D(x_\mu)$。
+$F(x_\mu)=[g_{\mu 0}(x_\mu):\cdots:g_{\mu N}(x_\mu)]$。$\sum\lambda_jg_{\mu j}(x_\mu)=g_\mu(x_\mu)$。
+由「饱满/不饱满」，$g_1(x_1)\ne 0$ 而 $g_2(x_2)=0$。
+若 $F(x_1)=F(x_2)$ 即 $\exists\lambda\in\C$，$g_{1j}(x_1)=\lambda g_{2j}(x_2)\,\forall j$，则
+$g_1(x_1)=\sum\lambda_j g_{1j}(x_1)=\lambda\sum\lambda_j g_{2j}(x_2)=\lambda g_2(x_2)=0$，矛盾。
+
+\textbf{(浸入)} $x_0\in X$。$D':=D-P_{x_0}$，取 $f\in H^0(X,\Ocal_{D'})$，$\ord_{x_0}f=-D'(x_0)=-D(x_0)+1$
+（即「极点低一阶」）。$f=\sum\lambda_j f_j$。坐标 $z$ 在 $x_0$ 处，$f_j=z^k g_j$，$f=z^k g$，$k=-D(x_0)$，
+$\ord_{x_0}g=1$。可设 $g_0(x_0)\ne 0$；
+$F_0:=\varphi_0\circ F=(g_1/g_0,\dots,g_N/g_0)$ 在 $W_0=F^{-1}(U_0)$。
+\[\sum_{j=1}^N\lambda_j F_{0j}=\sum_{j=1}^N\frac{\lambda_jg_j}{g_0}=\frac{g}{g_0}-\lambda_0,\]
+两边求 $d$ 在 $x_0$ 处：
+\[\sum_j\lambda_j dF_{0j}(x_0)=d(g/g_0)(x_0)=\frac{dg(x_0)}{g_0(x_0)}\ne 0\]
+（因 $\ord_{x_0}g=1\Rightarrow dg(x_0)\ne 0$）。故某个 $dF_{0j}(x_0)\ne 0$，即 $F$ 在 $x_0$ 浸入。
+\end{proof}
+
+\begin{remark}[维数控制]
+\autoref{thm:embed} 给 $N=\dim H^0(X,\Ocal_D)-1\ge g+1$，故 $X\hookrightarrow\PP^{g+1}$。
+进一步 \emph{Riemann--Kempf} 给 $X\hookrightarrow\PP^3$（紧 Riemann 面总是代数曲线）。
+\end{remark}
+
+\begin{remark}[多复变对照]
+非紧 Riemann 面 $X$ 总能逆紧全纯嵌入 $\C^3$（Bishop--Narasimhan--Remmert）。
+是否 $\C^2$ 仍开放（猜想为是）。
+\end{remark}
+
+\begin{example}[环面：$\wp$ 嵌入]
+$X=\C/\Gamma$ 亏格 $1$。$D=2\cdot[0]$，$\deg D=2<2g+1=3$，不能直接用上面定理；
+但 $D=3\cdot[0]$ 给 $\deg D=3=2g+1$，$N=\deg D-g=2$，$X\hookrightarrow\PP^2$，
+具体由 $\wp,\wp',1$ 给出，$X$ 为光滑三次曲线 $y^2=4x^3-g_2x-g_3$。
+\end{example}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 线丛 $L\leftrightarrow\{g_{ij}\}\in Z^1(\scrU,\Ocal^*)$；同构类 $=H^1(X,\Ocal^*)$（Picard 群）。
+\item 除子 $D\to L_D$；$\Ocal_D\cong\Ocal_{L_D}$（\autoref{lem:OD-OLD}）。即 R-R 计算可在线丛上重新读。
+\item Hermite 度量 $h$ 给曲率 $\Theta_h$，积分得 $C(L)$，与 $h$ 无关。
+\item Gauss--Bonnet：$C(L_D)=\deg D$（\autoref{thm:GB}）。
+\item Serre 对偶 + R-R $\Rightarrow$ $\deg D>2g-2\Rightarrow H^1(X,\Ocal_D)=0$（\autoref{thm:vanishing}）。
+$\deg D\ge 2g\Rightarrow$ 整体生成；$\deg D\ge 2g+1\Rightarrow$ 嵌入 $X\hookrightarrow\PP^{g+1}$
+（\autoref{thm:embed}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+线丛的入场把第六章的「除子上同调」翻译成「线丛全纯截影」语言。代价是定义多了一层
+（cocycle、转换函数），收益是：
+\begin{itemize}[leftmargin=*]
+\item Serre 对偶在 $L\otimes K^*$ 语言里读起来\emph{对称}（第八章主题）；
+\item 嵌入定理 \autoref{thm:embed} 把 R-R 的「维数充分大」换成「足够多线性独立的截影」，再翻译到 $\PP^N$ 的齐次坐标，路径短、不绕；
+\item Gauss--Bonnet 给「除子（组合数据）= 拓扑积分」的桥，这一同一是后续 Hodge 理论与 Chern 数计算的最基本范例。
+\end{itemize}
+
+
+% ====== ch08_serre_duality.tex ======
+\chapter{Serre 对偶}
+
+\begin{remark}[关于本章]
+Serre 对偶是\emph{紧 Riemann 面上} R-R 公式得以闭合的关键：它把
+$\dim H^1(X,\Ocal_D)$ 这个先验抽象的量\emph{算回}成 $\dim H^0(X,\Omega_{-D})$，
+从而 R-R 等式 $\dim H^0-\dim H^1=1-g+\deg D$ 的两边都是「全纯/亚纯几何对象的维数」。
+
+证明的逻辑结构常被原讲义打散，本章按下列三层重构：
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{代数包装}：把 $H^1$ 通过 Dolbeault 翻译为 $\Ecal_L^{(0,1)}/d''\Ecal_L$，
+  $H^0(K\otimes L^*)$ 通过 $\langle\cdot,\cdot\rangle$ 翻译为该商空间的连续线性泛函的子空间。
+  Serre 对偶就是「这两件事一致」。
+\item \textbf{表示定理}：Serre 对偶 = $\Ecal_L^{(0,1)}$ 上零于 $d''$-像的连续线性泛函都被
+  某个 $S\in H^0(K\otimes L^*)$ 表示。这一步把问题约化到分析核心。
+\item \textbf{Weyl 引理}（本章的全部分析劳作）：$T\colon C_0^\infty(U)\to\C$ 连续，
+  $\dbar$-不变 $\Rightarrow$ $T$ 由 $\Ocal(U)$ 函数表示。这是\emph{椭圆正则性}
+  在 $\dbar$ 上的最简版本。
+\end{enumerate}
+
+读者若只关心结论，可跳到 \autoref{thm:serre} 与推论 \autoref{cor:serre-divisor}。
+若关心证明，建议按 §3$\to$§4$\to$§5 的次序读：先看 Weyl 引理为什么是核心，
+再看表示定理如何用它装出 $S$，最后看 Serre 对偶如何由表示定理「换语言」得到。
+\end{remark}
+
+\section{动机：为什么 $K\otimes L^*$？}
+
+\paragraph{动机.}
+R-R 给出 $\dim H^0(X,\Ocal_D)-\dim H^1(X,\Ocal_D)=1-g+\deg D$。要单独算 $\dim H^0$
+需要一个 $\dim H^1$ 的「几何模型」。线丛 $L$ 上的 $H^1$ 由 Dolbeault 同构
+$H^1(X,L)\cong\Ecal_L^{(0,1)}(X)/d''\Ecal_L(X)$ 给出（\autoref{thm:dolbeault-L}）。
+若想在此商空间上做\emph{对偶}，最自然的是寻找其连续线性泛函的几何描述。
+
+线丛上的「积分型双线性」必须返回 $\C$，故被积分的对象必为 $(1,1)$-形式。
+$\varphi\in\Ecal_L^{(0,1)}$ 是 $\overline z$-系数 $\otimes L$，要配出 $(1,1)$-标量
+形式，需另一项是「$dz$-系数 $\otimes L^*$」即 $\Ecal_{K\otimes L^*}^{(1,0)}$ 的截影。
+若要求泛函在 $d''\Ecal_L(X)$ 上为零（即下降到商空间 $H^1(X,L)$），分部积分
+强制配对的另一边 $S$ 满足 $d''S=0$，即\emph{$S$ 全纯}：$S\in H^0(X,\Ocal_{K\otimes L^*})$。
+
+\textbf{结论}：$K\otimes L^*$ 是\emph{被对偶强制选出来的}，不是凭空猜出来的——
+它是「让分部积分把 $d''$ 移到另一边后存在意义」的唯一选择。
+
+\section{表示定理}
+
+\begin{definition}[双线性形式 $\langle S,\varphi\rangle$]\label{def:pairing}
+$L$ 紧 Riemann 面 $X$ 上全纯线丛。$S\in H^0(X,\Ocal_{K\otimes L^*})$，
+$\varphi\in\Ecal_L^{(0,1)}(X)$。$L|_U$ 平凡，标架 $\xi$，对偶标架 $\xi^*$，则
+\[S=fdz\otimes\xi^*,\quad\varphi=gd\bar z\otimes\xi,\quad f\in\Ocal(U),g\in\Ecal(U).\]
+$(S,\varphi)|_U:=fg\,dz\wedge d\bar z\in\Ecal^{(1,1)}(U)$（与 $U$、标架无关：
+$\xi^*$ 与 $\xi$ 配出转换函数互逆）。$\langle S,\varphi\rangle:=\int_X(S,\varphi)\in\C$。
+\end{definition}
+
+\begin{lemma}[$\langle\cdot,\cdot\rangle$ 在 $d''$-像上为零]\label{lem:pair-vanish}
+$f\in\Ecal_L(X)$，$S\in H^0(X,\Ocal_{K\otimes L^*})\Rightarrow\langle S,d''f\rangle=0$。
+\end{lemma}
+
+\begin{proof}
+$\{(U_i,z_i)\}$ 坐标覆盖 + $\chi_i$ 单位分解，$f_i:=\chi_i f\in C_0^\infty(U_i)$（在 $L$ 平凡化后）。
+$f=\sum f_i$，$S|_{U_i}=h_i dz_i\otimes\xi^*$，$h_i\in\Ocal(U_i)$。
+\[\langle S,d''f\rangle=\sum\int_{U_i}h_i\partial_{\bar z_i}f_i\,dz_i\wedge d\bar z_i
+=-\sum\int_{U_i}\partial_{\bar z_i}h_i\cdot f_i\,dz_i\wedge d\bar z_i=0.\qedhere\]
+\end{proof}
+
+故 $\langle\cdot,\cdot\rangle$ 下降到 $H^0(X,\Ocal_{K\otimes L^*})\times H^1(X,L)\to\C$。
+
+\begin{theorem}[表示定理]\label{thm:representation}
+$X$ 紧 Riemann 面，$L$ 全纯线丛。$F\colon\Ecal_L^{(0,1)}(X)\to\C$ 连续线性
+（关于 $C^\infty$ 拓扑），$F|_{d''\Ecal_L(X)}=0$ $\Rightarrow$
+$\exists!\,S\in H^0(X,\Ocal_{K\otimes L^*})$，
+$F(\varphi)=\langle S,\varphi\rangle$, $\forall\varphi$。
+\end{theorem}
+
+\begin{remark}
+本定理的内核全部在「局部」：若每个坐标邻域 $U_i$ 上能找到 $S_i$ 表示
+$F$ 限制到 $\Supp\varphi\subset U_i$ 的部分，则单位分解 + 唯一性
+（即 $\langle\sigma,\cdot\rangle\equiv 0$ 的 $\sigma$ 必为零）粘出全局 $S$。
+局部部分恰好是 Weyl 引理。
+\end{remark}
+
+\begin{proof}
+\textbf{(唯一性.)} $S\in H^0(U,\Ocal_{K\otimes L^*})$，$\langle S,\varphi\rangle=0$
+$\forall\varphi\in\Ecal_L^{(0,1)}$，$\Supp\varphi\subset U$，要证 $S=0$。
+$L|_U$ 平凡，$S=fdz\otimes\xi^*$，$\varphi=gd\bar z\otimes\xi$，
+$\int_U fg\,dz\wedge d\bar z=0$, $\forall g\in C_0^\infty(U)$ $\Rightarrow$
+$f\equiv 0$（du Bois-Reymond）$\Rightarrow$ $S=0$。
+
+\textbf{(局部存在性.)} $U$ 坐标，$L|_U$ 平凡。要造 $S=hdz\otimes\xi^*\in H^0(U,\Ocal_{K\otimes L^*})$
+（即 $h\in\Ocal(U)$）使
+\[F(\varphi)=\int_U h\cdot g\,dz\wedge d\bar z,\ \forall\varphi=gd\bar z\otimes\xi,\ \Supp g\subset U.\]
+即对线性泛函 $T\colon C_0^\infty(U)\to\C$，$Tg:=F(gd\bar z\otimes\xi)$，
+要找 $h\in\Ocal(U)$ 使 $Tg=\int_U hg\,dz\wedge d\bar z$。
+
+注意 $T(\partial g/\partial\bar z)=F(\partial_{\bar z}g\cdot d\bar z\otimes\xi)=F(d''(g\cdot\xi))=0$
+（因 $F$ 在 $d''$-像上为零）。故 $T$ 满足 \autoref{lem:weyl} 的两条假设，存在 $h\in\Ocal(U)$ 表示 $T$。
+
+\textbf{(全局粘合.)} $\{(U_i,z_i)\}$ 使 $L|_{U_i}$ 平凡，由局部存在性得
+$S_i\in H^0(U_i,\Ocal_{K\otimes L^*})$ 对应。$\Supp\varphi\subset U_i\cap U_j$ 时
+$\langle S_i-S_j,\varphi\rangle=0$，由唯一性 $S_i=S_j$ 于 $U_i\cap U_j$。粘出 $S$。
+
+\textbf{(全局表示.)} $\varphi\in\Ecal_L^{(0,1)}(X)$，$\chi_i$ 单位分解，$\varphi_i=\chi_i\varphi$，
+$\Supp\varphi_i\subset U_i$。
+\[\langle S,\varphi\rangle=\sum\langle S,\varphi_i\rangle=\sum\langle S_i,\varphi_i\rangle=\sum F(\varphi_i)=F(\varphi).\qedhere\]
+\end{proof}
+
+\section{Weyl 引理}
+
+\paragraph{动机.}
+表示定理已经把全部分析问题压在以下事实上：「分布意义下满足 $\dbar T=0$
+的连续线性泛函必由全纯函数表示」。这就是 $\dbar$ 算子的\emph{椭圆正则性}的最简形式：
+$\dbar$ 是椭圆算子（其主符号是非零余切向量），故其分布解必光滑且全纯。
+
+证明的核心技巧是一个 $\dbar$\emph{反演积分核}（Cauchy 核 $\frac{1}{w}$ 的截断）。
+对 $f\in C_0^\infty(U_\varepsilon)$ 构造 $f_\varepsilon\in C_0^\infty(U)$ 使
+$\partial_{\bar z}f_\varepsilon=f-f*\rho_\varepsilon$（卷积逼近），其中 $\rho_\varepsilon$
+是支集在 $\Delta_\varepsilon\setminus\overline{\Delta_{\varepsilon/2}}$ 上的「环带核」。
+$T$ 在 $\partial_{\bar z}f_\varepsilon$ 上为零给 $Tf=$（$f$ 与某 $h_\varepsilon$ 的卷积），
+$h_\varepsilon$ 全纯。
+
+\begin{lemma}[Weyl 引理]\label{lem:weyl}
+$U\Subset\C$ 有界开。$T\colon C_0^\infty(U)\to\C$ 满足
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textbf{连续性}：$f_j\to f$ 于 $C_0^\infty(U)$（即 $\Supp$ 含于固定紧集，
+  各阶导数一致收敛）$\Rightarrow$ $Tf_j\to Tf$；
+\item \textbf{$\dbar$-不变}：$T(\partial g/\partial\bar z)=0, \forall g\in C_0^\infty(U)$。
+\end{enumerate}
+则存在唯一的 $h\in\Ocal(U)$，
+\[Tf=\int_U f(w)h(w)\,dw\wedge d\bar w,\ \forall f\in C_0^\infty(U).\]
+\end{lemma}
+
+\begin{proof}
+\textbf{第 1 步：截断 Cauchy 核与卷积反演.}
+$\Delta_\varepsilon:=\{|w|<\varepsilon\}$。取截断 $\chi_\varepsilon\in C_0^\infty(\Delta_\varepsilon)$，
+$\chi_\varepsilon|_{\overline{\Delta_{\varepsilon/2}}}=1$。
+$U_\varepsilon:=\{z\in U\colon d(z,\partial U)>\varepsilon\}$。
+对 $f\in C_0^\infty(U_\varepsilon)$ 定义
+\[f_\varepsilon(z):=\frac{1}{2\pi i}\int_\C f(z+w)\frac{\chi_\varepsilon(w)}{w}\,dw\wedge d\bar w
+\in C_0^\infty(U).\]
+
+直接计算：$\partial_{\bar z}f_\varepsilon(z)=f(z)-(f*\rho_\varepsilon)(z)$，其中
+\[\rho_\varepsilon(w):=\frac{\partial}{\partial\bar w}\Bigl(\frac{\chi_\varepsilon(w)}{w}\Bigr)
+\in C_0^\infty(\Delta_\varepsilon\setminus\overline{\Delta_{\varepsilon/2}}),\]
+$(f*\rho_\varepsilon)(z):=\frac{1}{2\pi i}\int_\C f(w)\rho_\varepsilon(w-z)\,dw\wedge d\bar w$。
+（推导：先把 $\partial_{\bar z}$ 移入积分，再对 $\C\setminus\Delta_\delta(0)$ 用 Stokes，
+$\delta\to 0$ 时边界项 $\frac{1}{2\pi i}\oint_{|w|=\delta}f(z+w)\frac{\chi_\varepsilon(w)}{w}dw\to f(z)$
+由 $\chi_\varepsilon(0)=1$。）
+
+\textbf{第 2 步：定义 $h_\varepsilon$.}
+将卷积 $f*\rho_\varepsilon$ 写成 Riemann 和极限并代入连续性 (1)：
+\[0=T(\partial_{\bar z}f_\varepsilon)=Tf-T(f*\rho_\varepsilon)=Tf-\int_U f(w)h_\varepsilon(w)\,dw\wedge d\bar w,\]
+其中 $h_\varepsilon(w):=T_z(\rho_\varepsilon(w-z))$（$T$ 作用在 $z$ 上，结果是 $w$ 的函数）。
+即
+\[Tf=\int_U f(w)h_\varepsilon(w)\,dw\wedge d\bar w,\ \forall f\in C_0^\infty(U_\varepsilon).\quad(*)\]
+
+\textbf{第 3 步：$h_\varepsilon\in\Ocal(U_\varepsilon)$.}
+$h_\varepsilon$ 关于 $w$ 的 $C^1$ 性：差商 $\frac{h_\varepsilon(w+t)-h_\varepsilon(w)}{t}=T_z\bigl(\frac{\rho_\varepsilon(w+t-z)-\rho_\varepsilon(w-z)}{t}\bigr)$，
+被作用的对象按 $C^\infty$ 拓扑收敛于 $\partial_t\rho_\varepsilon(w-z)$，由 (1) 给极限。
+高阶类似 $\Rightarrow$ $h_\varepsilon\in C^\infty(U_\varepsilon)$。
+
+$h_\varepsilon$ 全纯：对 $g\in C_0^\infty(U_\varepsilon)$，
+\begin{align*}
+0\overset{(2)}{=}T(\partial_{\bar z}g)\overset{(*)}{=}\int_{U_\varepsilon}\partial_{\bar z}g\cdot h_\varepsilon\,dz\wedge d\bar z
+=-\int_{U_\varepsilon}g\cdot\partial_{\bar z}h_\varepsilon\,dz\wedge d\bar z.
+\end{align*}
+$g$ 任意 $\Rightarrow\partial_{\bar z}h_\varepsilon\equiv 0$，即 $h_\varepsilon\in\Ocal(U_\varepsilon)$。
+
+\textbf{第 4 步：兼容性 $h_{\varepsilon_1}|_{U_{\varepsilon_2}}=h_{\varepsilon_2}$（$\varepsilon_1<\varepsilon_2$）.}
+对 $g\in C_0^\infty(U_{\varepsilon_2})\subset C_0^\infty(U_{\varepsilon_1})$，$(*)$ 两式给
+$\int_{U_{\varepsilon_2}}g(h_{\varepsilon_1}-h_{\varepsilon_2})\,dw\wedge d\bar w=0$。
+$g$ 任意 $\Rightarrow$ $h_{\varepsilon_1}-h_{\varepsilon_2}=0$ 于 $U_{\varepsilon_2}$。
+
+\textbf{第 5 步：粘 $h$.}
+$U=\bigcup_{\varepsilon\to 0}U_\varepsilon$，$h|_{U_\varepsilon}:=\frac{1}{2\pi i}h_\varepsilon$ 良定，$h\in\Ocal(U)$。
+对 $f\in C_0^\infty(U)$ 取 $\varepsilon$ 充分小使 $\Supp f\subset U_\varepsilon$，$(*)$ 给所求。
+
+\textbf{(唯一性.)} $\int_U fh\,dw\wedge d\bar w=0$, $\forall f\in C_0^\infty(U)$ $\Rightarrow$ $h\equiv 0$。
+\end{proof}
+
+\begin{remark}[Weyl 引理的推广视角]
+Weyl 引理是「\emph{$\dbar$-椭圆正则性}」的简明形式。一般椭圆算子 $P$ 都有：
+$Pu=0$（分布意义）$\Rightarrow$ $u$ 光滑。本证明用「卷积逼近恒等元 $\rho_\varepsilon$」
+是 $\dbar$ 的特殊技巧；一般情形通过\emph{基本解}（Schwartz 核）与\emph{拟微分算子}做。
+\end{remark}
+
+\section{Serre 对偶}
+
+\begin{theorem}[Serre 对偶——线丛形式]\label{thm:serre}
+$X$ 紧 Riemann 面，$L$ 全纯线丛。映射
+\[\Delta_L\colon H^0(X,\Ocal_{K\otimes L^*})\to H^1(X,L)^*,\quad
+S\mapsto\bigl(\xi\mapsto\langle S,\xi\rangle\bigr)\]
+是同构。
+\end{theorem}
+
+\begin{proof}
+$\langle\cdot,\cdot\rangle$ 由 \autoref{lem:pair-vanish} 下降到
+$H^0(X,\Ocal_{K\otimes L^*})\times H^1(X,L)\to\C$（用 Dolbeault 同构
+\autoref{thm:dolbeault-L} 把 $H^1(X,L)$ 与 $\Ecal_L^{(0,1)}/d''\Ecal_L$ 等同）。
+
+\textbf{($\Delta_L$ 单.)} $S\in\Ker\Delta_L\Rightarrow\langle S,\varphi\rangle=0$
+$\forall\varphi\in\Ecal_L^{(0,1)}(X)\Rightarrow$（\autoref{thm:representation} 唯一性）$S=0$。
+
+\textbf{($\Delta_L$ 满.)} $l\colon H^1(X,L)\to\C$ 任一线性泛函（紧时
+$\dim H^1(X,L)<\infty$，故所有线性泛函\emph{自动连续}）。
+$F\colon\Ecal_L^{(0,1)}(X)\to\C$, $\varphi\mapsto l([\varphi])$。
+$F$ 连续（投影连续 + $l$ 连续）；$F|_{d''\Ecal_L}=0$。
+由表示定理 \autoref{thm:representation}，$\exists S\in H^0(X,\Ocal_{K\otimes L^*})$，
+$F(\varphi)=\langle S,\varphi\rangle$，$l=\Delta_L(S)$。
+\end{proof}
+
+\begin{remark}[$\dim H^1<\infty$ 在哪用了?]
+满射证明用了「$H^1$ 上的任意线性泛函自动是 $\Ecal_L^{(0,1)}$ 上的连续线性
+泛函复合上投影」。这一步用到\emph{紧时 $\dim H^1<\infty$}（第二/三章
+\autoref{thm:H1-finite}）保证 $H^1$ 是有限维 $\C$-空间，所以全部线性泛函等于
+连续线性泛函。换句话说，Serre 对偶不仅是\emph{结论}，也利用了「有限性定理」
+作为前提。
+\end{remark}
+
+\begin{corollary}[Serre 对偶——除子形式]\label{cor:serre-divisor}
+$X$ 紧 Riemann 面，$D\in\Div(X)$。
+\[H^0(X,\Omega_{-D})\cong H^1(X,\Ocal_D)^*,\quad
+H^0(X,\Ocal_{-D})\cong H^1(X,\Omega_D)^*.\]
+\end{corollary}
+
+\begin{proof}
+\textbf{(第一式)} 取 $L=L_D$。$L^*=L_{-D}$，$K\otimes L^*=L_{K-D}$，
+$\Ocal_{L_{K-D}}\cong\Ocal_{K-D}\cong\Omega_{-D}$（最末同构由
+$\Omega\cong\Ocal_K$，故 $\Omega_{-D}\cong\Ocal_K\otimes\Ocal_{-D}\cong\Ocal_{K-D}$）。
+$\Ocal_L\cong\Ocal_D$（\autoref{lem:OD-OLD}）。代入 \autoref{thm:serre} 得证。
+
+\textbf{(第二式)} 取 $L=L_D\otimes K^{-1}$，即 $L\leftrightarrow D-K$ 形式上。
+亦可直接代入：$K\otimes L^*$ 取 $L=\Omega_D=\Ocal_{K+D}$ 对应的线丛 $L_{K+D}$，
+$L^*=L_{-K-D}$，$K\otimes L^*=L_{-D}$。\autoref{thm:serre} 给
+$H^0(X,\Ocal_{-D})\cong H^1(X,\Ocal_{K+D})^*=H^1(X,\Omega_D)^*$。
+\end{proof}
+
+\section{应用：紧 Riemann 面的 R-R 闭合}
+
+\begin{corollary}[R-R 公式的对偶版本]\label{cor:RR-dual}
+$\dim H^0(X,\Ocal_D)-\dim H^0(X,\Omega_{-D})=1-g+\deg D$。
+\end{corollary}
+
+\begin{proof}
+$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$（\autoref{cor:serre-divisor}）。
+代入 \autoref{thm:RR}（第六章 R-R）。
+\end{proof}
+
+\begin{corollary}[$\Omega(X)$ 维数即亏格]\label{cor:Omega-genus}
+$\dim H^0(X,\Omega)=g$。
+\end{corollary}
+
+\begin{proof}
+$D=0$ 代入第一式 \autoref{cor:serre-divisor}：$H^0(X,\Omega)\cong H^1(X,\Ocal)^*$，
+后者维数 $g$（亏格的定义）。
+\end{proof}
+
+\begin{corollary}[$\deg K=2g-2$]\label{cor:degK}
+$X$ 紧亏格 $g$ Riemann 面，$\deg K=2g-2$。
+\end{corollary}
+
+\begin{proof}
+R-R 应用于 $D=K$：$\dim H^0(X,\Ocal_K)-\dim H^1(X,\Ocal_K)=1-g+\deg K$。
+$\Ocal_K\cong\Omega$，$H^0(X,\Omega)$ 维数 $g$（\autoref{cor:Omega-genus}），
+$H^1(X,\Omega)\cong H^0(X,\Ocal)^*$（\autoref{cor:serre-divisor} 第二式 $D=0$）维数 $1$。
+$g-1=1-g+\deg K\Rightarrow\deg K=2g-2$。
+\end{proof}
+
+\begin{remark}[本章封闭了第六章遗留的循环]
+第六章 \autoref{thm:deg-K}（$\deg K=2g-2$）需要 $\dim H^0(X,\Omega)=g$ 与
+$\dim H^1(X,\Omega)=1$，第六章在那里临时引用 Serre 对偶或「$\Omega(X)$
+维数即亏格」作为公理。本章 \autoref{cor:Omega-genus}, \autoref{cor:degK}
+独立于 \autoref{thm:deg-K} 给出，逻辑上无循环。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item Dolbeault 同构 $H^1(X,L)\cong\Ecal_L^{(0,1)}(X)/d''\Ecal_L(X)$（\autoref{thm:dolbeault-L}）。
+\item 双线性形式 $\langle S,\varphi\rangle:=\int_X(S,\varphi)$，下降到
+  $H^0(X,\Ocal_{K\otimes L^*})\times H^1(X,L)$（\autoref{lem:pair-vanish}）。
+\item 表示定理 \autoref{thm:representation}：$\Ecal_L^{(0,1)}$ 上零于 $d''$-像的
+  连续线性泛函由 $S\in H^0(X,\Ocal_{K\otimes L^*})$ 表示。证明的核心是
+  Weyl 引理 + 单位分解。
+\item Weyl 引理 \autoref{lem:weyl}：分布 $\dbar$-不变 $\Rightarrow$ 全纯函数表示。
+  本章唯一的分析劳作。
+\item Serre 对偶 \autoref{thm:serre}：$\Delta_L\colon H^0(X,\Ocal_{K\otimes L^*})\to H^1(X,L)^*$ 同构。
+  单射来自表示定理唯一性，满射来自表示定理存在性 + 紧时 $H^1$ 有限维。
+\item 除子形式 \autoref{cor:serre-divisor}：$H^0(X,\Omega_{-D})\cong H^1(X,\Ocal_D)^*$。
+\item R-R 闭合 \autoref{cor:RR-dual}, \autoref{cor:Omega-genus}, \autoref{cor:degK}。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+Serre 对偶的逻辑是：把 $H^1$ 的「同调维数」翻译成 $H^0$ 的「全纯几何维数」。
+代价是建立一个对偶配对——而最自然的对偶配对（积分双线性）必然把 $L$ 的对偶
+搭配上 $K$（典范丛）。故\emph{$L\otimes K^*$ 这个组合不是技巧，是被对偶强制的}。
+
+证明上：
+\begin{itemize}[leftmargin=*]
+\item 代数的部分（双线性、Dolbeault、单位分解）只是\emph{记账}；
+\item 唯一的分析劳作是 Weyl 引理（$\dbar$-椭圆正则性的最简形式）；
+\item 紧性确保 $H^1$ 有限维，这让「连续线性泛函 = 任意线性泛函」自动。
+\end{itemize}
+这与第六章（R-R 全是同调代数）的对照鲜明：R-R 是「计数」公式，Serre 对偶
+是「身份」公式。两者一起把紧 Riemann 面的全纯几何织成一张闭合网。
+
+
+% ====== ch09_hodge.tex ======
+\chapter{调和形式与 Hodge 分解}
+
+\begin{remark}[关于本章]
+有了 Serre 对偶把 $H^1$ 翻译成 $H^0(\Omega)$，紧 R-面的全纯几何已经闭合。
+本章再走一步：用\emph{内积结构}把 $\Ecal^1(X)$ 拆分为「正合 + 余正合 + 调和」三块，
+并把调和块与 $H^1(X,\C)$ 同构。这就是 Hodge 分解。
+
+紧 R-面比一般紧 Kähler 流形特殊得多——「Hodge $*$」可纯代数定义（不依赖度量
+具体形式），$\Ecal^1$ 的拆分仅用 Stokes + Dolbeault 即得。本章\emph{不}走椭圆理论
+（Laplacian、Friedrichs 延拓等），而走「Dolbeault 给商空间维数 = $\dim\Omega(X)$，
+进而 $\bar\Omega(X)$ 直接同构到 $\Ecal^{(0,1)}/d''\Ecal$」的代数路线，与原讲义一致。
+
+主结论 \autoref{thm:hodge-decomp}：
+\[\Ecal^1(X)=d\Ecal(X)\oplus *d\Ecal(X)\oplus\scrH^1(X).\]
+推出 $b_1=\dim H^1(X,\C)=2g$，即\emph{亏格是拓扑不变量}。
+\end{remark}
+
+\section{Hodge $*$ 算子与调和形式}
+
+\paragraph{动机.}
+$X$ 上的「实结构」$\bar{\,}\colon\omega\mapsto\bar\omega$ 由复共轭定义，
+但在 $\Ecal^1(X)=\Ecal^{(1,0)}\oplus\Ecal^{(0,1)}$ 上交换 $(1,0)$ 与 $(0,1)$ 部分。
+若想得到一个\emph{$\C$-线性}的算子把「闭 + 余闭」条件统一，自然的选择是
+\[*\omega:=i(\bar\omega_1-\bar\omega_2),\quad\omega=\omega_1+\omega_2\in\Ecal^{(1,0)}+\Ecal^{(0,1)}.\]
+（$i$ 是为了让 $**=-1$；$\bar\omega_1\in\Ecal^{(0,1)}$，$\bar\omega_2\in\Ecal^{(1,0)}$，
+故 $*\omega\in\Ecal^1$。这是\emph{共轭线性}算子，但 $*$ 与 $d$ 仍然交换。）
+
+调和条件 $d\omega=0=d*\omega$ 把「闭 + 余闭」统一在两条 $d$-方程上。
+
+\begin{definition}[共轭、实部、Hodge $*$]
+$\omega\in\Ecal^1(X)$ 局部 $\omega=fdz+gd\bar z$，$\bar\omega:=\bar fd\bar z+\bar gdz$。
+$\omega$ \emph{实}：$\omega=\bar\omega$；$\Re\omega:=\frac{1}{2}(\omega+\bar\omega)$。
+分解 $\omega=\omega_1+\omega_2$（$\omega_1\in\Ecal^{(1,0)}$，$\omega_2\in\Ecal^{(0,1)}$）。
+\emph{Hodge $*$ 算子} $*\omega:=i(\bar\omega_1-\bar\omega_2)$（共轭线性）。
+\end{definition}
+
+\begin{proposition}[$*$ 的代数性质]\label{prop:star}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $**\omega=-\omega$，$\overline{*\omega}=*\bar\omega$。
+\item $d*\omega=id'\bar\omega_1-id''\bar\omega_2$。
+\item $*d'f=id''\bar f$，$*d''f=-id'\bar f$。
+\item $d*df=2id'd''\bar f$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+直接代入分量计算。如 (3)：$d'f=\partial_zf\,dz\in\Ecal^{(1,0)}$，
+$\overline{d'f}=\overline{\partial_zf}d\bar z=\partial_{\bar z}\bar f\,d\bar z=d''\bar f$。
+$*d'f=i\overline{d'f}=id''\bar f$。其余类似。
+\end{proof}
+
+\begin{definition}[调和 $1$-形式]
+$\omega\in\Ecal^1(X)$ \emph{调和}：$d\omega=0=d*\omega$。
+\[\scrH^1(X):=\{\omega\in\Ecal^1(X)\colon d\omega=0=d*\omega\}.\]
+\end{definition}
+
+\begin{theorem}[调和的等价描述]\label{thm:harmonic-equiv}
+$\omega\in\Ecal^1(X)$，TFAE：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\omega\in\scrH^1(X)$；
+\item $d'\omega=0=d''\omega$；
+\item $\omega=\omega_1+\omega_2\in\Omega(X)+\bar\Omega(X)$（$\bar\Omega:=\{\bar\omega\colon\omega\in\Omega\}$）；
+\item $\forall a\in X$，$\exists$ 邻域 $U\ni a$ 与 $f\in\scrH(U)$（局部调和函数），$\omega|_U=df$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1)$\Leftrightarrow$(2).} 由 \autoref{prop:star}(2)：
+$d\omega=d''\omega_1+d'\omega_2$，$d*\omega=i(d'\bar\omega_1-d''\bar\omega_2)$。
+共轭后 $d*\omega=0$ 等价于 $d''\omega_1-d'\omega_2=0$（先对每个分量看实部/虚部）。
+联立 $d\omega=0$ 与 $d*\omega=0$ 给 $d''\omega_1=0=d'\omega_2$，等价于 (2)（注意
+$d'\omega_1\in\Ecal^{(2,0)}=0$，$d''\omega_2\in\Ecal^{(0,2)}=0$ 自动）。
+
+\textbf{(2)$\Leftrightarrow$(3).} (2) 给 $\omega_1\in\Omega$，$\omega_2\in\bar\Omega$（直接由
+$d''\omega_1=0$ 等价于 $\omega_1$ 全纯；$d'\omega_2=0$ 等价于 $\bar\omega_2$ 全纯）。
+
+\textbf{(3)$\Rightarrow$(4).} $\omega_1=h_1dz$，$\bar\omega_2=h_2dz$，$h_1,h_2\in\Ocal_x$。
+局部 $f(z):=\int_0^z h_1\,dz+\overline{\int_0^z h_2\,dz}$（紧支集时积分良定）调和，$df=\omega_1+\bar\omega_2=\omega$。
+
+\textbf{(4)$\Rightarrow$(1).} $\omega=df$ $\Rightarrow$ $d\omega=0$；$d*df=2id'd''\bar f$
+（\autoref{prop:star}(4)），$f$ 调和 $\Rightarrow$ $\bar f$ 也调和 $\Rightarrow d'd''\bar f=0$
+（局部 $\bar f=\bar h_1+h_2$，$h_2\in\Ocal$，$\bar h_1$ 反全纯 $\Rightarrow d'd''$ 都消失）。
+\end{proof}
+
+\begin{theorem}[实调和 1-形式 $=\Re$ 全纯 1-形式]\label{thm:real-harm-Re}
+$\sigma\in\scrH^1(X)$ 实，$\exists!\,\omega\in\Omega(X)$ 使 $\sigma=\Re\omega$。
+\end{theorem}
+
+\begin{proof}
+\textbf{(存在)} \autoref{thm:harmonic-equiv}(3) 给 $\sigma=\omega_1+\bar\omega_2$，$\omega_i\in\Omega$。
+$\sigma=\bar\sigma=\bar\omega_1+\omega_2\Rightarrow\omega_1-\omega_2=\bar\omega_1-\bar\omega_2$
+即 $\omega_1-\omega_2$ 实。但 $\omega_1-\omega_2\in\Omega(X)$（即 $(1,0)$ 型），实只能 $=0$，
+故 $\omega_1=\omega_2=:\omega$，$\sigma=\omega+\bar\omega=2\Re\omega$。换 $\omega/2\to\omega$。
+
+\textbf{(唯一)} $\Re\omega=0$，$\omega\in\Omega(X)$。局部 $\omega=df$，$f\in\Ocal_x$。
+$0=\Re df=d\Re f\Rightarrow\Re f$ 局部常数 $\Rightarrow f$ 局部常数 $\Rightarrow\omega=0$。
+\end{proof}
+
+\section{$L^2$ 内积与正交分解}
+
+\textbf{以下设 $X$ 紧.}
+
+\begin{definition}[$L^2$ 内积]
+$\omega_1,\omega_2\in\Ecal^1(X)$，
+\[\langle\omega_1,\omega_2\rangle:=\int_X\omega_1\wedge*\omega_2.\]
+\end{definition}
+
+局部 $\omega_j=f_jdz+g_jd\bar z$：
+$\omega_1\wedge*\omega_2=(f_1dz+g_1d\bar z)\wedge i(\bar f_2d\bar z-\bar g_2dz)
+=i(f_1\bar f_2+g_1\bar g_2)dz\wedge d\bar z$。
+故 $\langle\cdot,\cdot\rangle$ 是正定 Hermite 内积（因 $idz\wedge d\bar z=2dx\wedge dy$ 正实）。
+
+\begin{lemma}[$L^2$ 正交关系]\label{lem:ortho}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $d'\Ecal(X)$、$d''\Ecal(X)$、$\Omega(X)$、$\bar\Omega(X)$ 两两正交；
+\item $d\Ecal(X)\perp *d\Ecal(X)$，且 $d\Ecal(X)\oplus *d\Ecal(X)=d'\Ecal(X)\oplus d''\Ecal(X)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)} $\Ecal^{(1,0)}\perp\Ecal^{(0,1)}$ 显然（$dz\wedge dz=0$）。
+故只需证 $d'\Ecal\perp\Omega$ 与 $d''\Ecal\perp\bar\Omega$。前者：$f\in\Ecal$，$\omega\in\Omega$，
+\[\omega\wedge*d'f=\omega\wedge id''\bar f=-id''(\bar f\omega)=-id(\bar f\omega)\]
+（用 $d=d'+d''$ 与 $d'(\bar f\omega)\in\Ecal^{(2,0)}=0$）。Stokes 给 $\langle\omega,d'f\rangle=0$。
+后者类似。
+
+\textbf{(2)} $f,g\in\Ecal$：$df\wedge**dg=-df\wedge dg=-d(fdg)$，
+$\langle df,*dg\rangle=-\int_Xd(fdg)=0$，故 $d\Ecal\perp*d\Ecal$。
+含入：$d\Ecal=d'\Ecal+d''\Ecal\subset d'\Ecal\oplus d''\Ecal$；
+$*d\Ecal\subset *d'\Ecal+*d''\Ecal=d''\bar{\Ecal}+d'\bar{\Ecal}\subset d'\Ecal\oplus d''\Ecal$
+（用 \autoref{prop:star}(3) 与 $\bar{\Ecal}=\Ecal$ 实层）。
+反向含入：$d'f=\frac12(df+i*df')$ 类型代数即得。
+\end{proof}
+
+\begin{corollary}[调和形式分解]\label{cor:harm-decomp}
+$\scrH^1(X)=\Omega(X)\oplus\bar\Omega(X)$，故 $\dim\scrH^1(X)=2g$。
+\end{corollary}
+
+\begin{proof}
+\autoref{thm:harmonic-equiv}(3) 给 $\subset$；正交性 \autoref{lem:ortho}(1) 给和直和。
+$\dim\Omega=g$ 由 \autoref{cor:Omega-genus}（第八章）。
+\end{proof}
+
+\begin{corollary}[紧时调和正合 = 0]\label{cor:harm-exact}
+$\sigma\in\scrH^1(X)\cap d\Ecal(X)\Rightarrow\sigma=0$。
+\end{corollary}
+
+\begin{proof}
+$\sigma\in\Omega+\bar\Omega$（\autoref{cor:harm-decomp}），$\sigma=df\in d'\Ecal+d''\Ecal$，
+按 (1,0)/(0,1) 分量 $\sigma_1\in\Omega\cap d'\Ecal\subset\Omega\cap(d'\Ecal\perp\Omega)=0$
+（\autoref{lem:ortho}(1)）。同理 $\sigma_2=0$。
+\end{proof}
+
+\begin{corollary}[紧时全局调和函数为常数]
+$f\in\scrH(X)\Rightarrow f$ 常数。
+\end{corollary}
+
+\begin{proof}
+$df\in\scrH^1(X)\cap d\Ecal(X)=0$（\autoref{cor:harm-exact}）。
+\end{proof}
+
+\section{Hodge 分解}
+
+\begin{theorem}[$\bar\partial$ 上同调分解]\label{thm:dbar-decomp}
+$\Ecal^{(0,1)}(X)=d''\Ecal(X)\oplus\bar\Omega(X)$。
+\end{theorem}
+
+\begin{proof}
+Dolbeault 同构 $\Ecal^{(0,1)}(X)/d''\Ecal(X)\cong H^1(X,\Ocal)$，维数 $g$。
+$\bar\Omega(X)\subset\Ecal^{(0,1)}(X)$，由 \autoref{lem:ortho}(1) $\bar\Omega\perp d''\Ecal$，
+故 $\bar\Omega\hookrightarrow\Ecal^{(0,1)}/d''\Ecal$（单射）。
+$\dim\bar\Omega=g=\dim H^1(X,\Ocal)\Rightarrow$ 是同构 $\Rightarrow$ 直和分解。
+\end{proof}
+
+\begin{theorem}[Hodge 正交分解]\label{thm:hodge-decomp}
+\[\Ecal^1(X)=d\Ecal(X)\oplus*d\Ecal(X)\oplus\scrH^1(X).\]
+\end{theorem}
+
+\begin{proof}
+\autoref{thm:dbar-decomp} 与共轭对应给 $\Ecal^{(1,0)}=d'\Ecal\oplus\Omega$。
+\begin{align*}
+\Ecal^1=\Ecal^{(1,0)}\oplus\Ecal^{(0,1)}
+&=d'\Ecal\oplus\Omega\oplus d''\Ecal\oplus\bar\Omega\\
+&=(d'\Ecal\oplus d''\Ecal)\oplus(\Omega\oplus\bar\Omega)\\
+&=(d\Ecal\oplus*d\Ecal)\oplus\scrH^1(X)
+\end{align*}
+（末步：\autoref{lem:ortho}(2) 与 \autoref{cor:harm-decomp}）。
+\end{proof}
+
+\begin{theorem}[闭形式 = 正合 $\oplus$ 调和]\label{thm:closed-decomp}
+$\Ker(d\colon\Ecal^1(X)\to\Ecal^2(X))=d\Ecal(X)\oplus\scrH^1(X)$。
+\end{theorem}
+
+\begin{proof}
+$\supset$ 显然（$d^2=0$，调和闭）。$\subset$：$\omega$ 闭，由 \autoref{thm:hodge-decomp}
+$\omega=df+*dg+\sigma$。要证 $g$ 常数。$\langle\omega,*dh\rangle=0,\forall h$（要证）：
+$\omega\wedge**dh=-\omega\wedge dh=-d(h\omega)+hd\omega=-d(h\omega)$，Stokes 积分为零。
+故 $\omega\perp*d\Ecal\Rightarrow*dg=0\Rightarrow dg=0\Rightarrow g$ 常数 $\Rightarrow*dg=0$。
+$\omega=df+\sigma$。
+\end{proof}
+
+\begin{corollary}[de Rham 上同调 = 调和]\label{cor:hodge-de-Rham}
+\[H^1(X,\C)\cong\mathrm{Rh}^1(X)\cong\scrH^1(X).\]
+\end{corollary}
+
+\begin{proof}
+de Rham（第三章）给 $H^1(X,\C)\cong\mathrm{Rh}^1=\Ker d/\Im d$。
+\autoref{thm:closed-decomp}：$\Ker d=d\Ecal\oplus\scrH^1=\Im d\oplus\scrH^1$
+（$d\Ecal=d\Ecal^0=\Im d$ 因 $\Ecal^0=\Ecal$），故商 $=\scrH^1(X)$。
+\end{proof}
+
+\begin{corollary}[$b_1=2g$]\label{cor:b1-2g}
+$X$ 紧亏格 $g$ Riemann 面，第一 Betti 数 $b_1:=\dim H^1(X,\C)=2g$。
+故\emph{亏格 $g$ 是 $X$ 的拓扑不变量}。
+\end{corollary}
+
+\begin{proof}
+\autoref{cor:hodge-de-Rham} + \autoref{cor:harm-decomp}：$b_1=\dim\scrH^1(X)=2g$。
+$b_1$ 由奇异上同调定义，是 $X$ 同胚不变量；故 $g$ 也是。
+\end{proof}
+
+\begin{remark}[与曲面分类的连接]
+可定向紧曲面同胚于「球面 + $g$ 个柄」。$b_1=2g$ 与本章独立的同构 $\scrH^1\cong H^1(X,\C)$
+共同给出：\emph{R-面的复-几何亏格 $=$ 拓扑亏格}。这条同一既是 Hodge 理论的简单
+案例，也是后续 Abel-Jacobi 与周期矩阵理论的起点。
+\end{remark}
+
+\section{应用：$d''$- 与 $d$- 方程的可解条件}
+
+\begin{corollary}[$d''f=\sigma$ 可解条件]\label{cor:dbar-solvability}
+$\sigma\in\Ecal^{(0,1)}(X)$。$\exists f\in\Ecal(X)$，$d''f=\sigma$ $\iff$
+\[\int_X\sigma\wedge\omega=0,\quad\forall\omega\in\Omega(X).\]
+\end{corollary}
+
+\begin{proof}
+$\Rightarrow$：$\int_X d''f\wedge\omega=\int_X d''(f\omega)-\int_X f\cdot d''\omega
+=\int_X d(f\omega)=0$（$d''\omega=0$ 因 $\omega$ 全纯，$d'(f\omega)=df'\wedge\omega\in\Ecal^{(2,0)}=0$
+所以 $d''(f\omega)=d(f\omega)$）。Stokes。
+
+$\Leftarrow$：$\langle\sigma,\bar\omega\rangle=\int_X\sigma\wedge*\bar\omega$。
+$*\bar\omega=*(\bar\omega)$；$\bar\omega\in\Ecal^{(1,0)}$（共轭把 $(0,1)$ 换成 $(1,0)$
+之后再共轭——直接算：$\omega=hdz$，$\bar\omega=\bar hd\bar z$，
+$*(\bar\omega)=*(\bar hd\bar z)=-i\overline{(\bar hd\bar z)_2}$？这里需小心。
+正确：$\sigma\in\Ecal^{(0,1)}$，$\sigma_1=0,\sigma_2=\sigma$，
+$*\sigma=i(0-\bar\sigma)=-i\bar\sigma\in\Ecal^{(1,0)}$。
+故 $\sigma\wedge*\bar\omega$，由 $\bar\omega$ 是 $(0,1)$ 型，$*\bar\omega\in\Ecal^{(1,0)}$，
+$*\bar\omega=-i\overline{\bar\omega}=-i\omega$。代入：
+\[\langle\sigma,\bar\omega\rangle=\int_X\sigma\wedge(-i\omega)=-i\int_X\sigma\wedge\omega=0.\]
+故 $\sigma\perp\bar\Omega(X)$，由 \autoref{thm:dbar-decomp} 与 $\Ecal^{(0,1)}=d''\Ecal\oplus\bar\Omega$，
+$\sigma\in d''\Ecal(X)$。
+\end{proof}
+
+\begin{corollary}[$df=\sigma$ 可解条件]
+$\sigma\in\Ecal^1(X)$ 正合 $\iff$ $\int_X\sigma\wedge\omega=0,\forall$ 闭 $\omega\in\Ecal^1(X)$。
+\end{corollary}
+
+\begin{proof}
+$\Rightarrow$：Stokes。$\Leftarrow$：$\langle\omega,*\sigma\rangle=\int_X\omega\wedge**\sigma=-\int_X\omega\wedge\sigma=0$
+对所有闭 $\omega$。故 $*\sigma\perp\Ker d$。由 \autoref{thm:closed-decomp} $\Ker d=d\Ecal\oplus\scrH^1$，
+故 $*\sigma\perp d\Ecal\oplus\scrH^1$；由 \autoref{thm:hodge-decomp} 唯一分解 $*\sigma=*dh+0+0$
+即 $*\sigma\in*d\Ecal$，$\sigma\in d\Ecal$。
+\end{proof}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item Hodge $*$ 算子：$*\omega=i(\bar\omega_1-\bar\omega_2)$，纯代数定义；调和
+$\Leftrightarrow$ $d=d*=0\Leftrightarrow$ $d'=d''=0\Leftrightarrow$ $\Omega+\bar\Omega$。
+\item $L^2$ 内积 + Stokes 给正交关系：$d'\Ecal,d''\Ecal,\Omega,\bar\Omega$ 两两正交；
+  $d\Ecal\perp*d\Ecal$。
+\item Dolbeault 给 $\Ecal^{(0,1)}/d''\Ecal\cong H^1(X,\Ocal)$ 维数 $g$ + Serre/$\dim\Omega=g$
+  $\Rightarrow$ $\Ecal^{(0,1)}=d''\Ecal\oplus\bar\Omega$（\autoref{thm:dbar-decomp}）。
+\item Hodge 分解 \autoref{thm:hodge-decomp}：$\Ecal^1=d\Ecal\oplus*d\Ecal\oplus\scrH^1$。
+\item de Rham + Hodge 分解 $\Rightarrow$ $H^1(X,\C)\cong\scrH^1(X)$（\autoref{cor:hodge-de-Rham}）。
+\item $\dim\scrH^1=2g\Rightarrow b_1=2g\Rightarrow$ 亏格拓扑不变（\autoref{cor:b1-2g}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+原讲义把 Hodge 分解作为「正交分解 + 维数计数」处理，避开了一般 Kähler 流形需要的
+Laplacian 谱理论。R-面的特殊处在于 $d=d'+d''$ 的两半各自有 Dolbeault 同构，
+而 $\Omega$ 与 $\bar\Omega$ 已经完全占据了「调和」的全部维度——故 Hodge 分解
+等价于「$\Ecal^{(0,1)}/d''\Ecal=\bar\Omega$」这条简单事实。
+
+由此推出的 $b_1=2g$ 是\emph{深刻的}：复几何上 $g=\dim H^1(X,\Ocal)$ 是同调维数，
+拓扑上 $b_1$ 是 Betti 数。两者通过 Hodge 分解相等 $\Rightarrow$ R-面的复结构与
+拓扑结构在第一上同调层面完全统一。这是 R-面理论的「桥梁定理」：往后 Abel-Jacobi、
+周期矩阵、Torelli 等都在此基础上展开。
+
+
+% ====== ch10_mittag_leffler.tex ======
+\chapter{Mittag--Leffler 问题与 Weierstrass 点}
+
+\begin{remark}[关于本章]
+本章考虑紧 Riemann 面上的「逆问题」：给定每个点希望出现什么样的极点
+（\emph{主部数据}），是否存在一个亚纯函数恰好按这一规格存在？
+$\C$ 上 Mittag--Leffler 定理给的回答是\textbf{无条件存在}；紧 R-面上不一定，
+存在性等价于一个\emph{留数 - 全纯 1-形式}的配对消失。
+
+本章的核心信息：
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item 一个 M--L 分布 $\mu=(f_i)$ 实质是\emph{$\Mscr/\Ocal$ 的截影}。其差 $\delta\mu$
+  落在 $Z^1(\scrU,\Ocal)$，即\emph{对应的上同调障碍恰好是 $H^1(X,\Ocal)$ 中一个类}。
+\item 紧时 $H^1(X,\Ocal)\cong H^0(X,\Omega)^*$（Serre），故存在性条件就是
+  对每个 $\omega\in\Omega(X)$，$\sum\Res(\mu\omega)=0$。
+\item 应用一：环面 $\C/\Gamma$ 上 M-L 存在 $\Leftrightarrow$ 主部留数和为零。
+\item 应用二（亏格 $\ge 2$）：「在指定点造极点阶 $\le g$ 的非平凡亚纯函数」
+  $\Leftrightarrow$ 该点是\emph{Weierstrass 点}（Wronski 行列式零点）。
+\end{enumerate}
+
+为什么这章感觉抽象：因为它把「插值/构造问题」翻译成「同调障碍 + 对偶配对」。
+中间不留下「计算痕迹」，结论却是非常具体的（如：环面上 $\sum\text{Res}=0$）。
+读者抓住「障碍 $=H^1$，对偶到 $\Omega^*$，配对就是留数」三句话即可。
+\end{remark}
+
+\section{Mittag--Leffler 分布与障碍类}
+
+\paragraph{动机.}
+$\C$ 上的 M--L 定理：给定离散点列与每点的主部，必存在 $f\in\Mscr(\C)$ 实现。
+证明依赖 $\C$ 上「容易做收敛级数」的解析事实。
+
+紧 R-面上没有「跑到无穷远塞收敛因子」的余地；存在性可能失败。
+要把这件事系统化：把「主部数据」当作\emph{亚纯函数模全纯函数后的截影}，
+即层 $\Mscr/\Ocal$ 的整体截影。
+
+\begin{definition}[M--L 分布；解]\label{def:ML}
+$X$ Riemann 面，$\scrU=\{U_i\}$ 开覆盖。
+\emph{Mittag--Leffler 分布} $\mu=(f_i)\in C^0(\scrU,\Mscr)$ 是一族 $f_i\in\Mscr(U_i)$，
+满足 $f_i-f_j\in\Ocal(U_i\cap U_j)$（即 $\delta\mu\in Z^1(\scrU,\Ocal)$）。
+\emph{$\mu$ 的解}：$f\in\Mscr(X)$，$f-f_i\in\Ocal(U_i)$, $\forall i$。
+\end{definition}
+
+\begin{remark}[$\Mscr/\Ocal$ 截影]
+$\mu$ 等价于一个 $h\in(\Mscr/\Ocal)(X)$：每个 $f_i\bmod\Ocal\in(\Mscr/\Ocal)(U_i)$
+在 $U_i\cap U_j$ 上一致（因 $f_i-f_j\in\Ocal$），故粘成 $h$。
+\emph{$\mu$ 存在解} $\Leftrightarrow$ $h$ 来自整体 $f\in\Mscr(X)$。
+即问 $\Mscr(X)\to(\Mscr/\Ocal)(X)$ 是否满射。
+$0\to\Ocal\to\Mscr\to\Mscr/\Ocal\to 0$ 长正合列把这翻译成 $H^1$ 障碍。
+\end{remark}
+
+\begin{theorem}[障碍定理]\label{thm:obstruction}
+M-L 分布 $\mu$ 存在解 $\Leftrightarrow$ $[\delta\mu]=0$ 于 $H^1(\scrU,\Ocal)$（继而 $H^1(X,\Ocal)$）。
+\end{theorem}
+
+\begin{proof}
+$\Rightarrow$：$f$ 是 $\mu$ 的解，$g_i:=f_i-f\in\Ocal(U_i)$，$\delta\mu=(f_i-f_j)=(g_i-g_j)\in B^1$。
+
+$\Leftarrow$：$\delta\mu=(g_i-g_j)$，$g_i\in\Ocal(U_i)$，则 $f_i-g_i=f_j-g_j$ 于 $U_i\cap U_j$，
+粘出 $f\in\Mscr(X)$，$f|_{U_i}=f_i-g_i$。$f-f_i=-g_i\in\Ocal(U_i)$。
+\end{proof}
+
+\begin{remark}[$H^1(X,\Mscr)=0$ 的对照]
+紧时由 \autoref{cor:H1-M}（第七章）$H^1(X,\Mscr)=0$。这\emph{并不}意味着每个
+M-L 分布有解！区别在于：M-L 分布是 $C^0(\scrU,\Mscr)$ 中的特殊元素（差落入 $\Ocal$），
+其障碍在 $H^1(X,\Ocal)$ 而非 $H^1(X,\Mscr)$。$g\ge 1$ 时 $H^1(X,\Ocal)\ne 0$
+就给非平凡障碍。
+\end{remark}
+
+\section{留数对偶——$1$-形式版本}
+
+\paragraph{动机.}
+\autoref{thm:obstruction} 的障碍是「$[\delta\mu]\in H^1(X,\Ocal)$ 是否为零」。
+紧时 $H^1(X,\Ocal)\cong\Omega(X)^*$（Serre 对偶 \autoref{cor:serre-divisor}），故
+障碍等价于「$[\delta\mu]$ 配对到所有 $\omega\in\Omega(X)$ 都为零」。
+配对从「$1$-形式 $\times$ 主部」自然产生留数。这是为什么\emph{$1$-形式版本}的 M-L
+比函数版本更对称——它把配对的两边对称地放在 $\Omega$ 与 $\Mscr^1$ 上。
+
+\begin{definition}[$1$-形式 M--L 分布]\label{def:ML-form}
+$\mu=(\omega_i)\in C^0(\scrU,\Mscr^1)$，$\omega_i-\omega_j\in\Omega(U_i\cap U_j)$。
+\emph{留数} $\Res_a\mu:=\Res_a\omega_i$（$a\in U_i$），与 $i$ 无关：
+$\omega_i-\omega_j$ 全纯 $\Rightarrow$ 留数差为零。
+\emph{总留数}（紧时）$\Res\mu:=\sum_{a\in X}\Res_a\mu$（有限和）。
+\end{definition}
+
+\begin{remark}[亚纯函数 $\times$ 全纯 $1$-形式 = $1$-形式 M-L]
+$\mu=(f_i)$ 是\autoref{def:ML} 的 M-L 分布，$\omega\in\Omega(X)$，则 $\mu\omega:=(f_i\omega)$
+是 $1$-形式 M-L 分布（差 $f_i\omega-f_j\omega=(f_i-f_j)\omega\in\Ocal\cdot\Omega\subset\Omega$
+于 $U_i\cap U_j$）。其留数 $\Res_a\mu\omega=\Res_a f_i\omega$ 良定。
+\end{remark}
+
+\begin{theorem}[M--L 存在性（紧形式）]\label{thm:ML-compact}
+$X$ 紧 Riemann 面，$\mu$ M-L 分布。
+\[\mu\text{ 存在解}\ \iff\ \Res(\mu\omega)=0,\ \forall\omega\in\Omega(X).\]
+\end{theorem}
+
+\begin{proof}
+\textbf{($\Rightarrow$).} 设 $f$ 是 $\mu$ 的解。$f\omega\in\Mscr^1(X)$，
+留数定理给 $\Res(f\omega)=0$。在每个 $U_i$ 上 $f-f_i\in\Ocal(U_i)$，
+故 $f\omega-f_i\omega$ 在 $U_i$ 上全纯，$\Res_a(f\omega)=\Res_a(f_i\omega)=\Res_a(\mu\omega)$，
+$\forall a\in U_i$。求和得 $\Res(\mu\omega)=\Res(f\omega)=0$。
+
+\smallskip
+\textbf{($\Leftarrow$).} 沿用第三章的思路：用细层 $\Ecal$ 把 \v{C}ech 障碍化为
+$\dbar$-数据，再用 Hodge 可解性消除它。
+
+\emph{第 1 步：化 cocycle 为 $\dbar$-数据.}
+$\delta\mu=(f_i-f_j)\in Z^1(\scrU,\Ocal)\subset Z^1(\scrU,\Ecal)$。$\Ecal$ 细层、
+$H^1(\scrU,\Ecal)=0$，故存在 $(\sigma_i)\in C^0(\scrU,\Ecal)$ 使
+\[f_i-f_j=\sigma_i-\sigma_j\quad\text{于}\ U_i\cap U_j.\]
+
+\emph{第 2 步：粘出整体 $(0,1)$-形式 $\alpha$.}
+由 $\sigma_i-\sigma_j=f_i-f_j\in\Ocal(U_i\cap U_j)$ 得
+$d''\sigma_i=d''\sigma_j$ 于重叠处，故诸 $d''\sigma_i$ 粘成
+$\alpha\in\Ecal^{(0,1)}(X)$，$\alpha|_{U_i}=d''\sigma_i$。
+
+\emph{第 3 步：从 $\alpha$ 求解 $d''u=\alpha$.}
+设第 4 步证得 $\int_X\alpha\wedge\omega=0$ 对所有 $\omega\in\Omega(X)$ 成立，
+则 \autoref{cor:dbar-solvability} 给出 $u\in\Ecal(X)$ 使 $d''u=\alpha$。
+令 $g_i:=\sigma_i-u\in\Ecal(U_i)$；
+$d''g_i=d''\sigma_i-d''u=\alpha-\alpha=0\Rightarrow g_i\in\Ocal(U_i)$，
+而 $g_i-g_j=\sigma_i-\sigma_j=f_i-f_j$，故
+$\delta\mu=\delta g\in B^1(\scrU,\Ocal)$，由 \autoref{thm:obstruction} $\mu$ 有解。
+
+\smallskip
+\emph{第 4 步：$\int_X\alpha\wedge\omega=0$.}
+设 $\mu$ 的极点为 $a_1,\dots,a_n$，记 $X':=X\setminus\{a_1,\dots,a_n\}$。
+\textbf{关键观察}：对 $a_k\in U_{i_k}$，函数 $\sigma_{i_k}-f_{i_k}$ 定义在 $U_{i_k}$
+（亚纯，但极点 $a_k$ 处发散）；\emph{它的 $\dbar$ 微商}却整体良定且光滑：
+\[d''(\sigma_{i_k}-f_{i_k})=d''\sigma_{i_k}-0=\alpha\quad\text{于}\ U_{i_k}\cap X'.\]
+由 $\sigma_i-f_i=\sigma_j-f_j$（重叠处）这些光滑函数甚至粘成单一光滑函数
+$\tau\in\Ecal(X')$（$\tau|_{U_i\cap X'}:=\sigma_i-f_i$），整体满足
+\[d''\tau=\alpha\quad\text{于}\ X'.\]
+
+注意 $\tau$ 在 $a_k$ 处不延拓——其奇异部分恰是 $-f_{i_k}$ 的主部（$\sigma_{i_k}$ 光滑）。
+
+取互不相交的小坐标圆盘 $a_k\in V_k\Subset U_{i_k}$，$z_k$ 为 $V_k$ 上中心于 $a_k$
+的局部坐标。设 $\omega\in\Omega(X)$。由 $\omega$ 全纯、$\partial(\tau\omega)\in\Ecal^{(2,0)}=0$，
+有
+\[d(\tau\omega)=\dbar(\tau\omega)=d''\tau\wedge\omega=\alpha\wedge\omega
+\quad\text{于}\ X'.\]
+对 $X_\varepsilon:=X\setminus\bigsqcup_k\{|z_k|\le\varepsilon\}$ 用 Stokes，
+边界为 $\partial X_\varepsilon=-\sum_k\{|z_k|=\varepsilon\}$（$\varepsilon$-圆周顺时针）：
+\begin{align*}
+\int_X\alpha\wedge\omega
+=\lim_{\varepsilon\to 0}\int_{X_\varepsilon}d(\tau\omega)
+=-\lim_{\varepsilon\to 0}\sum_k\oint_{|z_k|=\varepsilon}\tau\omega
+=-\lim_{\varepsilon\to 0}\sum_k\oint_{|z_k|=\varepsilon}(\sigma_{i_k}-f_{i_k})\omega.
+\end{align*}
+$\sigma_{i_k}\omega$ 在 $\overline V_k$ 上光滑，环路长 $2\pi\varepsilon\Rightarrow$ 其
+积分为 $O(\varepsilon)\to 0$。$f_{i_k}\omega$ 是亚纯 1-形式，
+$\oint_{|z_k|=\varepsilon}f_{i_k}\omega=2\pi i\,\Res_{a_k}(f_{i_k}\omega)
+=2\pi i\,\Res_{a_k}(\mu\omega)$。故
+\[\int_X\alpha\wedge\omega=-\sum_k(0-2\pi i\,\Res_{a_k}(\mu\omega))
+=2\pi i\,\Res(\mu\omega)=0.\qedhere\]
+\end{proof}
+
+\begin{remark}[配对的几何意义]
+\autoref{thm:ML-compact} 是 \autoref{thm:obstruction} 的「对偶版」：
+障碍 $[\delta\mu]\in H^1(X,\Ocal)$ 经 Serre 同构 $H^1(X,\Ocal)\cong\Omega(X)^*$
+（\autoref{cor:serre-divisor} 取 $D=0$）配对到 $\Omega(X)$，配对值就是\emph{留数}。
+即\emph{留数 $=$ 同调障碍}的对偶值。这条对应是 Abel 定理与周期理论的基本范例。
+\end{remark}
+
+\begin{remark}[现代视角：Dolbeault + Serre 一句话证明]
+对照第三章，可把 \autoref{thm:ML-compact} 整体写成同调语言：
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item 由 Dolbeault 同构 $H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)/d''\Ecal(X)$
+  （\autoref{prop:dolbeault-iso}），第 1--2 步把障碍类 $[\delta\mu]$
+  表示成 $[\alpha]\in\Ecal^{(0,1)}(X)/d''\Ecal(X)$。
+\item Serre 对偶把上式与 $\Omega(X)$ 配对：
+  $\langle[\alpha],\omega\rangle:=\int_X\alpha\wedge\omega$。
+  Hodge 分解 \autoref{thm:hodge-decomp} 保证此配对非退化，故 $[\alpha]=0$
+  $\Leftrightarrow$ $\int_X\alpha\wedge\omega=0,\forall\omega\in\Omega(X)$。
+\item 第 4 步的 Stokes 计算可重读为「对 Serre 配对的留数公式」：
+  $\langle[\alpha],\omega\rangle=2\pi i\,\Res(\mu\omega)$。
+\end{enumerate}
+即整定理 = (Dolbeault) + (Hodge 非退化) + (留数 = 配对值)。
+\end{remark}
+
+\section{应用 1：环面上的 M--L}
+
+\begin{proposition}[环面 M--L]\label{prop:torus-ML}
+$\Gamma=\Z\gamma_1+\Z\gamma_2$ 格，$X=\C/\Gamma$，$P$ 基本平行四边形。
+$a_1,\dots,a_n\in P$ 两两不同，主部 $\sum_{\nu=-r_j}^{-1}c_\nu^j(z-a_j)^\nu$。
+$\Gamma$-双周期亚纯函数实现这些主部 $\Leftrightarrow$ $\sum_{j=1}^n c_{-1}^j=0$。
+\end{proposition}
+
+\begin{proof}
+$\Omega(X)=\C\cdot\omega$，$\omega:=dz$ 诱导（$X$ 亏格 $1$）。M-L 分布 $\mu$ 由主部数据
+诱导。$\Res_{a_j}(\mu\omega)=c_{-1}^j$（主部乘 $dz$ 的留数 $=$ 主部 $-1$ 次系数）。
+$\Res(\mu\omega)=\sum_j c_{-1}^j$。\autoref{thm:ML-compact}：解存在 $\Leftrightarrow$
+该和 $=0$。
+\end{proof}
+
+\begin{remark}[与 $\C$ 的反差]
+$\C$ 上任何主部数据都有 M-L 解（无约束）。环面上有「留数和为零」的硬约束。
+紧性 $\Rightarrow$ 留数有「拓扑账户」要平衡。这是非平凡 $\Omega(X)$ 维数（$=g$）
+的直接后果。
+\end{remark}
+
+\section{应用 2：Wronskian 与 Weierstrass 点}
+
+\paragraph{动机.}
+紧 R-面 $g\ge 2$ 时 $\Omega(X)$ 维数 $g\ge 2$，留数对偶 \autoref{thm:ML-compact}
+对每个 $\omega_k\in\Omega(X)$ 给一条线性约束。问：$p\in X$ 处能否造一个非平凡
+亚纯函数 $f\in\Mscr(X)\cap\Ocal(X\setminus\{p\})$，$p$ 处极点阶 $\le g$？
+约束方程数 = $g-q+1$（要求 $q$ 阶以上极点，$\Res$ 仅 $\omega_q,\dots,\omega_g$ 给约束），
+未知数 = $g$（主部系数 $c_0,\dots,c_{g-1}$）。是否有非平凡解 $\Leftrightarrow$
+某个行列式为零 $\Leftrightarrow$ Wronski 行列式 $W(\omega_1,\dots,\omega_g)|_p=0$。
+
+\begin{definition}[Wronski 行列式]
+$U\subset\C$ 区域，$f_1,\dots,f_g\in\Ocal(U)$。
+\[W(f_1,\dots,f_g):=\det\bigl(f_k^{(j-1)}\bigr)_{1\le j,k\le g}.\]
+\end{definition}
+
+\begin{lemma}\label{lem:Wronski-iff}
+$f_1,\dots,f_g\in\Ocal(U)$ $\C$-线性无关 $\Leftrightarrow W(f_1,\dots,f_g)\not\equiv 0$。
+\end{lemma}
+
+\begin{proof}
+\textbf{($\Leftarrow$)} 反证：若线性相关 $c_1f_1+\dots+c_gf_g=0$，逐次求导给行向量
+线性相关，行列式 $\equiv 0$。
+
+\textbf{($\Rightarrow$)} 用归纳。先证 $W(\varphi f_1,\dots,\varphi f_g)=\varphi^g W(f_1,\dots,f_g)$
+（行运算 + Leibniz）。$g=1$ 显然。归纳：设 $W\equiv 0$，$f_g\not\equiv 0$，
+$V:=U\setminus f_g^{-1}(0)$ 稠密。$V$ 上 $W(f_1/f_g,\dots,f_{g-1}/f_g,1)=f_g^{-g}W=0$。
+最后一行为 $1,0,\dots,0$，展开 $W(h_1,\dots,h_{g-1},1)=\pm W(h_1',\dots,h_{g-1}')$
+（$h_k:=f_k/f_g$）。归纳给 $h_k'$ 线性相关 $\Rightarrow h_k$ 减常数后线性相关
+$\Rightarrow f_1,\dots,f_g$ 在 $V$ 上线性相关；稠密延拓到 $U$。
+\end{proof}
+
+\begin{theorem}[$W$ 的张量变换]\label{thm:W-transform}
+$(U,z),(V,\tilde z)$ 是 $X$ 上重叠的两个坐标邻域。$\omega_k=f_kdz=\tilde f_kd\tilde z$
+于 $U\cap V$。则
+\[W_z(\omega_1,\dots,\omega_g)=\Bigl(\frac{d\tilde z}{dz}\Bigr)^N W_{\tilde z}(\omega_1,\dots,\omega_g),
+\quad N:=\binom{g+1}{2}=\frac{g(g+1)}{2}.\]
+故 $\sigma|_U:=W_z(\omega_1,\dots,\omega_g)\,dz^{\otimes N}\in H^0(X,K^{\otimes N})$。
+\end{theorem}
+
+\begin{proof}
+$f_k=(d\tilde z/dz)\tilde f_k$。$\partial_z=(d\tilde z/dz)\partial_{\tilde z}$。Leibniz 给
+$\partial_z^j f_k=(d\tilde z/dz)^{j+1}\partial_{\tilde z}^j\tilde f_k+\text{低阶}$。
+行 $j$（即 $j$ 阶导）抽出 $(d\tilde z/dz)^{j+1}$。低阶项是\emph{前面行}的线性组合，
+不影响行列式。$\sum_{j=0}^{g-1}(j+1)=\binom{g+1}{2}=N$。
+\end{proof}
+
+\begin{definition}[Weierstrass 点]
+$g\ge 2$。$p\in X$ \emph{Weierstrass 点}：取 $\Omega(X)$ 一组基 $\omega_1,\dots,\omega_g$
+与坐标 $(U,z)$，$W_z(\omega_1,\dots,\omega_g)|_p=0$。
+
+\textbf{良定性（基的选择）}：换基 $(\tilde\omega_k)=(\omega_k)\cdot C$，$C\in GL_g(\C)$，
+$W_z(\tilde\omega_1,\dots,\tilde\omega_g)=\det C\cdot W_z(\omega_1,\dots,\omega_g)$，零集相同。
+\textbf{良定性（坐标）}：\autoref{thm:W-transform} 给出 $W_z$ 与 $W_{\tilde z}$ 仅差
+$(d\tilde z/dz)^N\ne 0$ 倍，零集相同。
+\end{definition}
+
+\begin{theorem}[Weierstrass 点 = M-L 障碍消失点]\label{thm:WP-iff}
+$g\ge 2$，$p\in X$。TFAE：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $p$ 是 Weierstrass 点；
+\item 存在 $f\in\Mscr(X)\cap\Ocal(X\setminus\{p\})$，$p$ 处极点阶 $\le g$ 且非常数。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\Omega(X)$ 基 $\omega_1,\dots,\omega_g$。坐标 $(U,z)$，$z(p)=0$。$\omega_k=\sum_{\gamma\ge 0}a_{k\gamma}z^\gamma dz$。
+$W_z(\omega_1,\dots,\omega_g)|_p=\det(a_{k\gamma})_{1\le k\le g,\,0\le\gamma\le g-1}$。
+
+\textbf{构造问题翻译.} (2) 等价于 M-L 分布
+$\mu=(h,0)\in C^0(\{U,X\setminus\{p\}\},\Mscr)$，$h:=\sum_{\gamma=0}^{g-1}c_\gamma/z^{\gamma+1}$，
+$(c_0,\dots,c_{g-1})\ne 0$，存在解。
+
+\textbf{留数计算.} $\Res(\mu\omega_k)=\Res_p(h\omega_k)=\sum_{\gamma=0}^{g-1}a_{k\gamma}c_\gamma$
+（$z^{-\gamma-1}\cdot z^\gamma\cdot dz=z^{-1}dz$ 留数 $1$，其它为 $0$）。
+
+\autoref{thm:ML-compact} 给：$\mu$ 存在解 $\Leftrightarrow\Res(\mu\omega_k)=0$, $1\le k\le g$
+$\Leftrightarrow$ $(c_\gamma)$ 落入 $A:=(a_{k\gamma})$ 的核。
+非平凡 $(c_\gamma)\ne 0$ 存在 $\Leftrightarrow\det A=0\Leftrightarrow W_z|_p=0$。
+\end{proof}
+
+\begin{theorem}[Weierstrass 点个数]\label{thm:WP-count}
+$g\ge 2$ 紧 R-面上 Weierstrass 点（计重）共 $(g-1)g(g+1)$ 个。
+\end{theorem}
+
+\begin{proof}
+$\sigma=W_z(\omega_1,\dots,\omega_g)dz^{\otimes N}\in H^0(X,K^{\otimes N})$，$N=g(g+1)/2$。
+\autoref{lem:Wronski-iff} + 基线性无关 $\Rightarrow\sigma\not\equiv 0$。
+$\deg\sigma=\deg K^{\otimes N}=N\cdot\deg K=\frac{g(g+1)}{2}\cdot(2g-2)=(g-1)g(g+1)$。
+\end{proof}
+
+\begin{corollary}[低阶映射]
+$g\ge 2\Rightarrow$ Weierstrass 点存在 $\Rightarrow\exists f\colon X\to\PP^1$ 全纯覆盖叶数 $\le g$。
+$g=2$ 时叶数恰为 $2$，$X$ 超椭圆。
+\end{corollary}
+
+\begin{remark}[Weierstrass 点的几何]
+Weierstrass 点是 $X$ 上「$\Omega$ 基的导数行列式消失」的点；
+也是「最低阶非平凡亚纯函数极点阶 $\le g$」的点。这两件事看起来不同，
+\autoref{thm:WP-iff} 把它们等同起来——这是 M-L 障碍 + Wronskian 配合的结果。
+$\PP^1$ 上没有 Weierstrass 点（$g=0$，定义不适用）；环面上 $g=1$ 同样不适用；
+$g\ge 2$ 的紧 R-面才有 Weierstrass 点这一独立内禀几何对象。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item M-L 分布的存在性 $\Leftrightarrow$ $H^1(X,\Ocal)$ 中障碍类消失（\autoref{thm:obstruction}）。
+\item 紧时 $H^1(X,\Ocal)\cong\Omega(X)^*$（Serre），障碍消失 $\Leftrightarrow$
+  对所有 $\omega\in\Omega(X)$，$\Res(\mu\omega)=0$（\autoref{thm:ML-compact}）。
+\item 应用环面：$\Omega(X)=\C dz$，留数和约束（\autoref{prop:torus-ML}）。
+\item 应用高亏格：固定点 $p$ 处主部数据为线性方程组，非平凡解 $\Leftrightarrow$
+  系数矩阵秩亏 $\Leftrightarrow$ $W(\omega_1,\dots,\omega_g)|_p=0\Leftrightarrow$
+  $p$ 是 Weierstrass 点（\autoref{thm:WP-iff}）。
+\item Wronskian 是 $K^{\otimes N}$ 截影，$N=g(g+1)/2$；其零点恰为 Weierstrass 点，
+  共 $(g-1)g(g+1)$ 个（\autoref{thm:WP-count}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+M-L 问题最初是分析问题（Cauchy 主部 + 收敛级数），紧 R-面上换成
+\emph{同调 + 对偶}的语言后，存在性条件直接读出留数对偶。代价是要建立
+$H^1(X,\Ocal)\cong\Omega(X)^*$（即 Serre 对偶），但这件事在第八章已经付清。
+
+Wronskian 的引入看似突兀，其本质是「线性方程组系数矩阵」。M-L 留数对偶把
+「亚纯函数构造问题」化为线性代数问题，Wronskian 就是这个线性代数问题的判别式。
+其几何意义（$K^{\otimes N}$ 截影）只在事后看才清晰。
+
+\textbf{读者建议}：把 \autoref{thm:ML-compact} 反复读三遍——它是本章的全部。
+其它都是它的特殊场景。
+
+
+% ====== ch11_abel.tex ======
+\chapter{Abel 定理与 Abel--Jacobi 映射}
+
+\begin{remark}[关于本章]
+本章问的问题与 M-L 完全对偶：M-L 给定主部数据问能否构造亚纯函数；
+Abel 定理给定零点-极点数据（$D\in\Div(X)$）问能否构造亚纯函数 $f$ 使 $(f)=D$。
+$\C$ 上 Weierstrass 答案是\emph{无条件存在}（只要 $\sum$ 阶数离散）；
+紧 R-面上必要条件 $\deg D=0$ 显然，但\emph{这远远不够}。完整的充要条件
+就是 Abel 定理。
+
+\textbf{为什么这个定理感觉抽象}：因为它把「$D$ 是否主除子」翻译成
+「连接 $D$ 的零点和极点的曲线 $c$ 是否存在使得 $\int_c\omega=0,\forall\omega\in\Omega(X)$」。
+这两件事看起来毫无关系。中介物是\emph{弱解}：先放宽到 $C^\infty$ 函数 $f$ 满足
+「除子条件」（局部 $f=z^k\psi$），再用 Hodge 理论的 $\dbar$-可解性把弱解
+调整为强解。
+
+\textbf{读者建议}：把 Abel 定理读三遍。第一遍看陈述（理解条件如何对偶化）；
+第二遍看 \autoref{thm:weak-solution}（造弱解 + 测试积分公式）；
+第三遍看「$\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$ 配对到 $\Omega$ 给零 $\Rightarrow$
+可解 $\dbar g=d''f/f$」这一步——这一步是把弱解修成强解的关键。
+
+最后引入 Abel--Jacobi 映射 $j_a\colon X\to J(X)=\C^g/\Gamma$：把 Abel 定理几何化为
+$j_a$ 在除子层级是\emph{单射}的事实。
+\end{remark}
+
+\section{弱解：放宽到 $C^\infty$}
+
+\paragraph{动机.}
+要证 $D=(f)$ 有 $f\in\Mscr(X)$ 解，先放宽到 $f\in\Ecal(X_D)$ 满足
+「在 $a\in\Supp D$ 处局部 $f=z^{D(a)}\psi$，$\psi$ 光滑非零」。
+这一弱化让构造容易得多——$\C^\infty$ 函数可以\emph{乘起来}且不失光滑性，
+而 $\Mscr$ 不能（亚纯函数相乘除可能新增极点）。
+弱解修成强解只需 $\dbar f=0$，由 Hodge 给可解条件。
+
+\begin{definition}[弱解]\label{def:weak}
+$X$ Riemann 面，$D\in\Div(X)$。$X_D:=\{x\colon D(x)\ge 0\}$，$X\setminus X_D$ 离散。
+$D$ 的\emph{弱解}：$f\in\Ecal(X_D)$，$\forall a\in X$，$\exists$ 坐标 $(U,z)$，$z(a)=0$
+与 $\psi\in\Ecal(U)$，$\psi(a)\ne 0$，使 $f|_{X_D\cap U}=z^{D(a)}\psi$。
+
+弱解 $f$ 是\emph{解}（即 $f\in\Mscr(X),(f)=D$）$\Leftrightarrow$ $f\in\Ocal(X_D)$
+$\Leftrightarrow$ $\dbar f=0$ 于 $X_D$。
+\end{definition}
+
+\begin{proposition}[弱解的代数运算]
+$f_1,f_2$ 分别是 $D_1,D_2$ 的弱解 $\Rightarrow$
+$f_1f_2$ 是 $D_1+D_2$ 弱解，$f_1/f_2$ 是 $D_1-D_2$ 弱解。
+\end{proposition}
+
+\begin{proposition}\label{prop:dlog}
+$f$ 为 $D$ 的弱解 $\Rightarrow$ $\frac{df}{f}\in\Ecal^1(X\setminus\Supp D)$；
+但 $\frac{d''f}{f}=\frac{d''\psi}{\psi}\in\Ecal^{(0,1)}(X)$（光滑延拓过 $\Supp D$）。
+\end{proposition}
+
+\begin{proof}
+$f=z^k\psi$ 局部，$\frac{df}{f}=k\frac{dz}{z}+\frac{d\psi}{\psi}$。
+$d''(z^k)=0$（$z$ 全纯），故 $\frac{d''f}{f}=\frac{d''\psi}{\psi}$，$\psi$ 光滑非零给光滑性。
+\end{proof}
+
+\begin{lemma}[弱解的「积分公式」]\label{lem:integral-formula}
+$D=\sum_{j=1}^n k_j\cdot a_j\in\Div(X)$，$f$ 是 $D$ 的弱解。$g\in\Ecal(X)$ 紧支集。
+\[\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge dg=\sum_{j=1}^n k_jg(a_j).\]
+\end{lemma}
+
+\begin{proof}
+$(U_j,z_j)$ 围 $a_j$，$f=z_j^{k_j}\psi_j$。Stokes 在 $X\setminus\bigcup_j\{|z_j|\le\varepsilon\}$ 上：
+\[\int_X\frac{df}{f}\wedge dg=-\lim_{\varepsilon\to 0}\int_{X_\varepsilon} d\Bigl(g\frac{df}{f}\Bigr)
+=\lim_{\varepsilon\to 0}\sum_j\oint_{|z_j|=\varepsilon}g\Bigl(k_j\frac{dz_j}{z_j}+\frac{d\psi_j}{\psi_j}\Bigr).\]
+$\frac{d\psi_j}{\psi_j}$ 光滑 $\Rightarrow$ 第二项 $O(\varepsilon)\to 0$；
+$\oint k_j g\frac{dz_j}{z_j}\to 2\pi i k_j g(a_j)$（残数）。
+\end{proof}
+
+\section{$1$-链、$1$-循环、Abel 陈述}
+
+\begin{definition}[$1$-链与边缘]
+$X$ 上 \emph{$1$-链}：$C=\sum n_jc_j$，$c_j\colon[0,1]\to X$ 分段光滑曲线，$n_j\in\Z$。
+$C_1(X)$ 是 $1$-链群。$\omega\in\Ecal^1(X)$ 时 $\int_C\omega:=\sum n_j\int_{c_j}\omega$。
+
+\emph{边缘} $\partial\colon C_1(X)\to\Div(X)$：$c\colon[0,1]\to X$ 闭曲线 $\partial c=0$；
+否则 $\partial c=$（端点 $c(1)$ 处 $+1$，起点 $c(0)$ 处 $-1$）。线性扩展。
+\end{definition}
+
+\begin{remark}[$\deg D=0$ $\Rightarrow$ $D=\partial c$]
+$X$ 紧连通，$D=\sum a_j-\sum b_j$（$\deg=0$ 即正负点等个）。任取连接 $a_j,b_j$
+的曲线 $c_j$，$c=\sum c_j$ 给 $\partial c=D$。故 $\partial(C_1)\supset\Ker(\deg)$。
+（实际上 $\Im\partial=\Ker\deg$，因 $\Im\partial\subset\Ker\deg$ 显然。）
+\end{remark}
+
+\begin{definition}[$1$-循环、$1$-下同调]
+$Z_1(X):=\Ker\partial$（闭链）。$c\sim c'$（在 $Z_1$ 中）：$\int_c\omega=\int_{c'}\omega$
+对所有闭 $\omega\in\Ecal^1(X)$。
+$H_1(X):=Z_1(X)/\sim$。（紧时 $H_1(X)\cong\Z^{2g}$ 由 Poincaré 对偶。）
+\end{definition}
+
+\begin{theorem}[Abel 定理]\label{thm:abel}
+$X$ 紧 Riemann 面，$D\in\Div(X)$，$\deg D=0$。$D$ 是主除子（即 $\exists f\in\Mscr(X)$, $(f)=D$）
+$\Leftrightarrow$ $\exists c\in C_1(X)$，$\partial c=D$，
+\[\int_c\omega=0,\quad\forall\omega\in\Omega(X).\]
+\end{theorem}
+
+\begin{remark}[陈述的几何意义]
+$\deg D=0$ 给出 $D=\partial c$ 这种连接「正部到负部」的曲线$c$ 存在。条件
+$\int_c\omega=0$ 是\emph{周期约束}：$c$ 沿 $\Omega(X)$ 给的所有「全纯」积分都消失。
+$\Omega(X)$ 维数 $g\Rightarrow$ 这是 $g$ 条 $\C$-线性约束。
+（注意 $c$ 不唯一——任意闭链可加；条件「存在某个 $c$ 使 $\int_c\omega=0$」即
+$D$ 是 $\partial$ 的像 $\bmod$ $\int=0$ 的子群。）
+\end{remark}
+
+\section{弱解的构造（$\Leftarrow$ 方向核心引理）}
+
+\begin{lemma}[局部弱解 + 积分公式]\label{thm:weak-solution}
+$X$ Riemann 面，$c$ 一条曲线，$U\supset c$ 相对紧邻域。
+存在 $\partial c$ 的弱解 $f$ 使
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $f|_{X\setminus U}\equiv 1$；
+\item $\int_c\omega=\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega$, $\forall$ 闭 $\omega\in\Ecal^1(X)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{第 1 步：$U$ 是单位圆盘且 $c\subset U$.}
+取坐标 $(U,z)$ 使 $z(U)=\Delta=\{|z|<1\}$。设端点 $a:=c(0),b:=c(1)$，
+取 $r<1$ 使 $c\subset\overline{\Delta_r}$。在环域 $\{r<|z|<1\}$ 上，因
+$\pi_1(\Delta\setminus\{a,b\})$ 在该环域上的像为零，对数函数
+$\log\frac{z-b}{z-a}$ 有单值全纯分支。再取 $r<r'<1$ 与截断函数
+$\psi\in C_0^\infty(\Delta_{r'})$，$\psi|_{\overline{\Delta_r}}\equiv 1$。定义
+\[f(z):=\begin{cases}
+\dfrac{z-b}{z-a},&|z|\le r,\\[3pt]
+\exp\!\bigl(\psi(z)\log\tfrac{z-b}{z-a}\bigr),&r<|z|<1,\\[2pt]
+1,&z\in X\setminus U.
+\end{cases}\]
+
+\textbf{$f$ 的相容性.}
+\begin{itemize}[leftmargin=*]
+\item 在 $\overline{\Delta_r}$ 上 $\psi\equiv 1$，环域定义化为
+  $\exp(\log\tfrac{z-b}{z-a})=\tfrac{z-b}{z-a}$，与 $|z|\le r$ 处定义一致；
+\item 在 $\{r'<|z|<1\}$ 上 $\psi\equiv 0$，环域定义化为 $\exp(0)=1$，与
+  $X\setminus U$ 处定义一致。
+\end{itemize}
+故 $f$ 在 $X$ 上整体光滑（除去 $a$ 处可能的极点）。
+
+\textbf{$f$ 是 $\partial c=b-a$ 的弱解.}
+$z=b$ 处分子 $z-b$ 一阶零、分母 $z-a\ne 0$ 给一阶因子；
+$z=a$ 处分母 $z-a$ 一阶零、分子 $z-b\ne 0$ 给 $-1$ 阶因子；
+$\Delta_r\setminus\{a,b\}$ 上 $f$ 全纯非零；环域 $\{r<|z|<1\}$ 上
+$f=\exp(\dots)$ 处处非零光滑。\autoref{def:weak} 各点核对完毕。
+
+\textbf{积分公式核对.} 设 $\omega\in\Ecal^1(X)$ 闭。
+$\Supp(df/f)\subset\overline{\Delta_{r'}}$（$|z|>r'$ 处 $f\equiv 1$
+故 $df/f=0$）。在 $\Delta_{r''}$（$r'<r''<1$）上由 Poincaré 引理取
+$h\in\Ecal(\Delta_{r''})$ 使 $dh=\omega$；再取截断 $\chi\in C_0^\infty(\Delta_{r''})$，
+$\chi|_{\overline{\Delta_{r'}}}\equiv 1$，令 $g:=\chi h\in\Ecal(X)$（紧支集
+$\subset\Delta_{r''}$）。则 $dg=\omega$ 于 $\overline{\Delta_{r'}}$，故
+\[\int_X\frac{df}{f}\wedge\omega=\int_X\frac{df}{f}\wedge dg
+\overset{\text{\autoref{lem:integral-formula}}}{=}2\pi i\bigl(g(b)-g(a)\bigr)
+=2\pi i\int_c dg=2\pi i\int_c\omega.\]
+
+\textbf{第 2 步：一般曲线 $c$.}
+取分割 $0=t_0<\dots<t_n=1$ 使每段 $c_j:=c|_{[t_{j-1},t_j]}\subset U_j$，
+$U_j\subset U$ 是单位圆坐标邻域；这是闭区间紧性的标准引理。第 1 步给
+$f_j$ 是 $\partial c_j$ 的弱解，$f_j|_{X\setminus U_j}=1$。令 $f:=\prod_j f_j$；
+弱解的乘法（\autoref{def:weak} 后命题）给 $f$ 是
+$\sum_j\partial c_j=\partial c$ 的弱解，且 $f|_{X\setminus U}=1$。
+对数微分 $\frac{df}{f}=\sum_j\frac{df_j}{f_j}$，与第 1 步求和：
+\[\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega
+=\sum_j\frac{1}{2\pi i}\int_X\frac{df_j}{f_j}\wedge\omega
+=\sum_j\int_{c_j}\omega=\int_c\omega.\qedhere\]
+\end{proof}
+
+\section{Abel 定理证明}
+
+\begin{proof}[\autoref{thm:abel} $\Leftarrow$ 方向]
+$c=\sum n_jc_j$，$\partial c=D$，$\int_c\omega=0,\forall\omega\in\Omega(X)$。
+
+\textbf{第 1 步：弱解的乘积.} \autoref{thm:weak-solution} 给 $f_j$ 是 $\partial c_j$ 的弱解。
+$f:=\prod_j f_j^{n_j}$ 是 $\partial c=D$ 的弱解，且
+\[\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega=\sum_j n_j\int_{c_j}\omega=\int_c\omega,
+\quad\forall\text{ 闭 }\omega\in\Ecal^1(X).\]
+
+\textbf{第 2 步：把弱解修成强解.}
+对 $\omega\in\Omega(X)$，
+\[0=\int_c\omega=\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega
+=\frac{1}{2\pi i}\int_X\frac{d''f}{f}\wedge\omega.\]
+（$\frac{d'f}{f}\wedge\omega\in\Ecal^{(2,0)}=0$。）
+\autoref{prop:dlog} 给 $\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$，
+\autoref{cor:dbar-solvability}（第九章）给 $g\in\Ecal(X)$，$d''g=\frac{d''f}{f}$。
+
+$F:=e^{-g}\cdot f$。由 \autoref{def:weak} 与 $e^{-g}$ 全局光滑非零，$F$ 也是 $D$ 的弱解。
+$X_D$ 上：
+\[d''F=-e^{-g}d''g\cdot f+e^{-g}d''f=e^{-g}(d''f-d''g\cdot f)=e^{-g}\bigl(d''f-\frac{d''f}{f}\cdot f\bigr)=0.\]
+故 $F\in\Ocal(X_D)$，$F$ 是 $D$ 的强解。
+\end{proof}
+
+\begin{proof}[\autoref{thm:abel} $\Rightarrow$ 方向（取道分歧覆盖 $X\to\PP^1$）]
+设 $f\in\Mscr(X)$ 是 $D$ 的解。$f$ 诱导分歧全纯覆盖 $f\colon X\to\PP^1$，
+设其分歧点为 $a_1,\dots,a_r$，$Y:=\PP^1\setminus\{f(a_1),\dots,f(a_r)\}
+=\PP^1\setminus\{y_1,\dots,y_s\}$（$s\le r$）。
+
+\textbf{第 1 步：push-down $f_*\omega$.}
+对 $\omega\in\Omega(X)$，$y\in Y$ 有邻域 $V\ni y$ 使
+$f^{-1}(V)=\bigsqcup_{k=1}^n U_k$，每个 $f|_{U_k}\colon U_k\to V$ 双全纯。
+记 $\varphi_k:=(f|_{U_k})^{-1}$，定义
+\[f_*\omega|_V:=\sum_{k=1}^n\varphi_k^*\omega.\]
+不依赖 $V$ 的选取（重叠处由「全部分支求和」保证一致），故 $f_*\omega\in\Omega(Y)$
+良定。
+
+\textbf{第 2 步：分歧点处可全纯延拓.}
+固定 $y_1$。设 $f^{-1}(y_1)$ 处的分歧点为 $a_1,\dots,a_{r'}$（$r'\le r$）；
+分支度 $n_l:=\ord_{a_l}f$。固定 $a_1$，取 $a_1$ 处坐标 $(W,z)$、$y_1$ 处坐标
+$(V,\zeta)$ 使 $f|_W$ 写为 $\zeta=z^{n_1}$。设 $\varphi_1,\dots,\varphi_{n_1}$
+为 $a_1$ 上的分支，即 $z^{n_1}=\zeta$ 的 $n_1$ 个根。
+
+由对称函数论，幂和
+\[p_l(\zeta):=\sum_{k=1}^{n_1}\varphi_k(\zeta)^l\quad(l\ge 1)\]
+是 $\zeta$ 的全纯函数：取 $0<\delta\ll\varepsilon\ll 1$，对 $|\zeta|<\delta$ 用
+留数计算（积分核 $\frac{z^l\partial_zh(z,\zeta)}{h(z,\zeta)}$，$h(z,\zeta):=z^{n_1}-\zeta$，
+其零点恰为 $\varphi_1(\zeta),\dots,\varphi_{n_1}(\zeta)$），
+\begin{align*}
+p_l(\zeta)
+&=\frac{1}{2\pi i}\oint_{|z|=\varepsilon}\frac{z^l\cdot n_1z^{n_1-1}}{z^{n_1}-\zeta}dz
+=\frac{n_1}{2\pi i}\oint_{|z|=\varepsilon}z^{l-1}\sum_{j\ge 0}\Bigl(\frac{\zeta}{z^{n_1}}\Bigr)^j\,dz.
+\end{align*}
+仅 $z^{-1}$ 项贡献非零，故 $p_l(\zeta)$ 是 $\zeta$ 的多项式（实为
+$\zeta^{l/n_1}$ 那一项当 $n_1|l$ 时贡献），尤其全纯延拓过 $\zeta=0$。
+
+设 $\omega=z^m\,dz$ 是 $a_1$ 处 Taylor 项（一般 $\omega$ 的 Taylor 展开
+$\omega=\sum_m a_mz^m\,dz$ 收敛求和归结于此项）。则
+\[\sum_{k=1}^{n_1}\varphi_k^*\omega
+=\sum_{k=1}^{n_1}\varphi_k^m\,d\varphi_k
+=\frac{1}{m+1}\,d\Bigl(\sum_{k=1}^{n_1}\varphi_k^{m+1}\Bigr)
+=\frac{1}{m+1}\,dp_{m+1}(\zeta),\]
+是 $\zeta$ 的全纯 1-形式，过 $\zeta=0$（即 $y_1$）可去。
+对 $a_2,\dots,a_{r'}$ 同样讨论，求和得 $f_*\omega$ 在 $y_1$ 处可去。
+$y_2,\dots,y_s$ 同。
+
+\textbf{第 3 步：$f_*\omega\equiv 0$.}
+经第 2 步 $f_*\omega$ 全纯延拓到 $\PP^1$，即 $f_*\omega\in\Omega(\PP^1)$。
+但 $g(\PP^1)=0\Rightarrow\Omega(\PP^1)=0$，故 $f_*\omega\equiv 0$。
+
+\textbf{第 4 步：构造满足 $\int_c\omega=0$ 的 $c$.}
+取曲线 $\gamma\colon[0,1]\to\PP^1$，$\gamma(0)=\infty$（取作 $f$ 的极点像之一）、
+$\gamma(1)=0$（取作 $f$ 零点像之一），$\gamma|_{(0,1)}\subset Y$。提升
+$f^{-1}(\gamma)=c_1+\dots+c_n=:c\in C_1(X)$，其中 $c_k$ 是连接 $f$ 极点
+与零点的 $X$ 中曲线。直接验证 $\partial c=D$。对 $\omega\in\Omega(X)$，
+\[\int_c\omega=\sum_k\int_{c_k}\omega=\sum_k\int_\gamma\varphi_k^*\omega
+=\int_\gamma f_*\omega=\int_\gamma 0=0.\qedhere\]
+\end{proof}
+
+\begin{remark}[Oka 原理预告]
+$\Rightarrow$ 方向走的「构造曲线 + 积分消失」事实上是「$D$ 主除子 $\Rightarrow$
+有自然的 $c=f^{-1}(\gamma)$」的几何具体化。$\Leftarrow$ 方向真正用了 Hodge
+（$\dbar$ 可解）——这就是\emph{Oka 原理}：「拓扑 + $\dbar$-理论 $=$ 全纯」。
+\end{remark}
+
+\section{应用：环面与 Abel--Jacobi 映射}
+
+\begin{proposition}[环面 Abel]\label{prop:torus-abel}
+$\Gamma=\Z\gamma_1+\Z\gamma_2$，$X=\C/\Gamma$，$P$ 基本平行四边形。
+$a_1,\dots,a_n,b_1,\dots,b_n\in P$。
+存在 $\Gamma$-双周期亚纯函数以 $a_j$ 为零点、$b_j$ 为极点 $\Leftrightarrow$
+$\sum_j(a_j-b_j)\in\Gamma$。
+\end{proposition}
+
+\begin{proof}
+$\pi\colon\C\to\C/\Gamma$。$D=\sum\pi a_j-\sum\pi b_j$，$\deg D=0$。
+$c_j:=[a_j,b_j]$（$\C$ 中线段），$c:=\sum\pi c_j$，$\partial c=D$。
+$\Omega(X)=\C\cdot\omega$，$\omega\leftarrow dz$。
+\[\int_c\omega=\sum_j\int_{c_j}dz=\sum_j(b_j-a_j).\]
+\autoref{thm:abel}：$D$ 主 $\Leftrightarrow$ $\sum(b_j-a_j)=0\bmod\Gamma$（即 $\in\Gamma$，
+注意 $c$ 可由不同提升给出，差落入 $\Gamma$，故约束在 $\Gamma$ 内成立即可）。
+\end{proof}
+
+\begin{definition}[Jacobi 簇与 Abel--Jacobi 映射]\label{def:Jacobi}
+$X$ 紧亏格 $g\ge 1$。$\omega_1,\dots,\omega_g\in\Omega(X)$ 一组基。
+$c_1,\dots,c_{2g}\in H_1(X,\Z)$ 一组「典范基」（$\Z$-基）。\emph{周期向量}
+\[\gamma_j:=\Bigl(\int_{c_j}\omega_1,\dots,\int_{c_j}\omega_g\Bigr)\in\C^g.\]
+$\Gamma:=\Z\gamma_1+\dots+\Z\gamma_{2g}$ 是 $\C^g\cong\R^{2g}$ 中的格（Riemann
+双线性关系给出格秩 $2g$；本章不证）。\emph{Jacobi 簇}
+$J(X):=\C^g/\Gamma$ 是 $g$ 维复环面。
+
+固定 $a\in X$。\emph{Abel--Jacobi 映射}
+\[j_a\colon X\to J(X),\quad x\mapsto\Bigl[\Bigl(\int_a^x\omega_1,\dots,\int_a^x\omega_g\Bigr)\Bigr].\]
+不依赖路径选取（差为周期，被商掉）。$j_a$ 是全纯映射；$g\ge 1$ 时是\emph{全纯嵌入}。
+\end{definition}
+
+\begin{remark}[Abel 定理的 $J(X)$ 化身]
+扩展 $j_a$ 到除子：$j_a(\sum n_kx_k):=\sum n_k j_a(x_k)$，$\deg=0$ 的除子上良定
+（不依赖 $a$，因 $\sum n_k\cdot j_a(\text{常数})=(\sum n_k)\cdot j_a(\text{常数})=0$）。
+\autoref{thm:abel} 重新读：$D$ 是主除子 $\Leftrightarrow$ $j_a(D)=0\in J(X)$
+（即周期向量 $(\int_c\omega_1,\dots,\int_c\omega_g)\in\Gamma$，$c$ 任一 $\partial c=D$）。
+即 $\Pic^0(X):=\Div^0(X)/\sim_{\text{主}}\cong J(X)$。
+\end{remark}
+
+\begin{remark}[超越 Abel 的预告——Jacobi 反演定理]
+Abel 定理给\emph{单射}：$\Pic^0\hookrightarrow J(X)$。Jacobi 反演定理给\emph{满射}：
+任一 $J(X)$ 的元素由某个 $\deg 0$ 除子实现。两者合起来是 $\Pic^0(X)\cong J(X)$
+作为复 Lie 群（甚至作为代数簇）。本章只到 Abel 单射；满射需 Riemann 双线性关系
++ 计数论证，原讲义未细。
+\end{remark}
+
+\begin{remark}[现代视角：指数层正合列]\label{rem:exp-sheaf}
+Abel 定理在层论框架下有更概念化的解读，与第四章的指数层正合列
+\[0\to\underline\Z\xrightarrow{2\pi i}\Ocal\xrightarrow{\exp}\Ocal^*\to 0\]
+对应。其长正合列 \autoref{ch:long-exact} 中的一段
+\[H^1(X,\underline\Z)\to H^1(X,\Ocal)\to H^1(X,\Ocal^*)\xrightarrow{c_1}H^2(X,\underline\Z)\]
+读出
+\[\Pic(X)=H^1(X,\Ocal^*),\quad\Pic^0(X)=\ker c_1=H^1(X,\Ocal)/H^1(X,\underline\Z).\]
+紧时 $H^1(X,\Ocal)\cong\C^g$（\autoref{thm:H1-finite}），$H^1(X,\underline\Z)\cong\Z^{2g}$，
+其在 $\C^g$ 中的像通过 de Rham 同构与「周期向量 $\gamma_j$」一致，
+即 $\Pic^0(X)\cong\C^g/\Gamma=J(X)$。
+
+这一视角下，Abel 定理（$\Leftarrow$ 方向，把 $\partial c=D$、$\int_c\omega=0$ 翻译成
+$D$ 主除子）就是同构 $\Pic^0(X)\cong J(X)$ 的具体陈述：除子类经
+\[\Div^0(X)/\sim_{\text{主}}\hookrightarrow H^1(X,\Ocal)/H^1(X,\underline\Z)\]
+落入 $J(X)$ 的零点 $\Leftrightarrow$ 该除子类是平凡的 $\Leftrightarrow$ $D$ 主除子。
+
+\textbf{两条证明路径的对照.}
+\begin{itemize}[leftmargin=*]
+\item \emph{弱解 + Hodge 路径}（本章主线）：从拓扑数据 $c$ 直接构造 $C^\infty$ 函数，
+  再用 $\dbar$-可解性把它修成全纯。优点是构造性强、显式。
+\item \emph{层论 / 指数序列路径}：抽象地把 $\Pic^0$ 写成 $\C^g/\Z^{2g}$，配
+  Abel--Jacobi 映射的 $\delta$ 连接同态读出。优点是结构清晰，把 Abel 与
+  Hodge 分解 \autoref{thm:hodge-decomp} 的关系一句话说清；不便处是「具体造
+  出 $f\in\Mscr(X)$」需要回到弱解构造。
+\end{itemize}
+
+两条路径在「主除子 $=$ 拓扑 + 全纯条件」这一结论上一致，前者是后者的可计算化。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 弱解：放宽到 $C^\infty$ 的局部单项式因子（\autoref{def:weak}）。
+$\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$（光滑延拓过 $\Supp D$，因 $z^k$ 全纯）。
+\item 弱解的存在与积分公式（\autoref{thm:weak-solution}）：每条曲线 $c$ 的局部
+弱解 $f$ 测试任意闭 $\omega$ 给 $\int_c\omega$。
+\item Abel 定理（\autoref{thm:abel}）：$D$ 主 $\Leftrightarrow$ $\partial c=D$ 与
+$\int_c\omega=0,\forall\omega\in\Omega(X)$ 同时成立。
+\item $\Leftarrow$ 用 Hodge $\dbar$-可解（\autoref{cor:dbar-solvability}）把弱解
+$f$ 修成 $F=e^{-g}f$，$\dbar F=0$，强解。
+\item $\Rightarrow$ 用 push-down $f_*\omega$：$\PP^1$ 上无非零全纯 1-形式
+$\Rightarrow$ $\int_c\omega=\int_\gamma f_*\omega=0$。
+\item 应用：环面 $\sum(a_j-b_j)\in\Gamma$（\autoref{prop:torus-abel}）。
+\item Jacobi 簇 $J(X)=\C^g/\Gamma$ 与 Abel--Jacobi 映射 $j_a$，$\Pic^0(X)\hookrightarrow J(X)$（\autoref{def:Jacobi}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+Abel 定理把「$D$ 是否主除子」翻译成两个独立问题：
+\begin{itemize}[leftmargin=*]
+\item \emph{拓扑}：$D=\partial c$ 即 $\deg D=0$；
+\item \emph{周期}：$\int_c\omega=0,\forall\omega\in\Omega(X)$ 即 $j_a(D)=0\in J(X)$。
+\end{itemize}
+两个条件分别落在拓扑（边缘算子）与全纯（$\Omega$ 的对偶配对）两个独立结构上，
+合起来才给完整的「主除子」条件。
+
+证明的劳作：
+\begin{itemize}[leftmargin=*]
+\item 弱解构造（\autoref{thm:weak-solution}）是把「曲线」翻译成「光滑函数」的过场，
+  代价小；
+\item 弱解修强解（用 \autoref{cor:dbar-solvability}）借助 Hodge 理论一步完成；
+\item $\Rightarrow$ 用 $\Omega(\PP^1)=0$ 这一基本事实——$\PP^1$ 上无全纯 $1$-形式
+  正是 $g(\PP^1)=0$ 的体现。
+\end{itemize}
+
+\textbf{Abel 定理的最终图景}：紧 R-面 $X$ 的「主除子群」恰是 $J(X)$ 中
+$\deg 0$ 除子像的核，即 $j_a$ 在 $\Div^0$ 上的核。这一图景是后续
+经典代数几何（包括 Riemann theta 函数、theta 散度、Torelli 定理）的入门钥匙。
+
+
+% ====== ch12_dirichlet_perron.tex ======
+\chapter{Dirichlet 问题与 Perron 方法}
+
+\begin{remark}[关于本章]
+本章服务于第十三章\emph{单值化定理}。要把单连通 R-面双全纯到 $\Delta$、$\C$、$\PP^1$，
+关键一步是\emph{在 R-面上构造调和函数}（实部对应一个全纯函数）。Dirichlet 问题
+就是「指定边界值的调和函数构造问题」，是单值化的 PDE 工具箱。
+
+紧 R-面上 Dirichlet 问题没什么意义（无边界）；非紧 R-面上才是核心问题。
+本章聚焦三件事：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textbf{圆盘上有解}（Poisson 公式）——最基础的局部情形。
+\item \textbf{次调和函数} $\SH(Y)$ + \textbf{Perron 引理}：取所有「下面合规」函数的上确界，
+  得到一个调和函数候选 $u_f^*$。
+\item \textbf{正则点}（barrier 存在）保证 $u_f^*\to f$ 在边界上。
+\end{enumerate}
+
+读者建议：本章看似流程简单（取 sup + 调和），但有两个隐藏关键点要抓：
+\begin{itemize}[leftmargin=*]
+\item \emph{为什么 sup 是调和的}：Harnack 单调收敛。这是 Perron 引理的实质。
+\item \emph{为什么 sup 在边界达到 $f$}：barrier $\beta$ 起到「拽住」作用。
+  没有 barrier 时（如 $\Delta^*$ 的 $0$ 点）边界值就达不到。
+\end{itemize}
+
+本章不证可数拓扑（Radó 定理），它是单值化的拓扑预备，非证明的核心。
+\end{remark}
+
+\section{圆盘上的 Dirichlet 问题：Poisson 公式}
+
+\paragraph{动机.}
+$\Delta_R=\{|z|<R\}\subset\C$ 上指定 $\partial\Delta_R$ 上连续函数 $f$，
+求 $u\in C(\overline{\Delta_R})\cap\scrH(\Delta_R)$ 使 $u|_{\partial\Delta_R}=f$。
+Poisson 给的核 $\frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}$ 是「调和测度」的密度——
+$|z|\to R e^{i\theta_0}$ 时核集中在 $\theta_0$，故积分恢复 $f(\theta_0)$。
+这是局部 Dirichlet 问题的「标准答案」，整章都从此出发。
+
+\begin{theorem}[Poisson 公式]\label{thm:poisson}
+$f\in C(\partial\Delta_R,\R)$。
+\[u(z):=\frac{1}{2\pi}\int_0^{2\pi}\frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}f(Re^{i\theta})\,d\theta\]
+是 $\Delta_R$ 上 $f$-边值的 Dirichlet 问题的解。
+\end{theorem}
+
+\begin{proof}[证明思路]
+$P(z,\theta):=\frac{R^2-|z|^2}{|Re^{i\theta}-z|^2}$。
+$P=\Re\frac{Re^{i\theta}+z}{Re^{i\theta}-z}$ 是全纯函数实部，故 $z\mapsto u(z)$ 调和。
+边界连续：$\frac{1}{2\pi}\int P d\theta=1$；$z\to Re^{i\theta_0}$ 时 $P$ 集中在 $\theta_0$
+（标准估计：$\theta\notin(\theta_0-\delta,\theta_0+\delta)$ 时 $P\to 0$ 一致）。
+\end{proof}
+
+\begin{corollary}[局部一致收敛保持调和]
+$\{u_n\}\subset\scrH(\Delta_R)$ 内闭一致收敛 $\to u\Rightarrow u\in\scrH(\Delta_R)$。
+\end{corollary}
+
+\begin{proof}
+内闭一致收敛 $\Rightarrow u$ 连续。Poisson：$u_n(z)=\frac{1}{2\pi}\int P u_n d\theta$，
+取极限两边 $\Rightarrow u(z)=\frac{1}{2\pi}\int Pu d\theta$，是调和函数。
+\end{proof}
+
+\begin{corollary}[Harnack]\label{cor:harnack}
+$\{u_n\}\subset\scrH(\Delta_R)$ 单增 $\le C$$\Rightarrow$ $u_n$ 内闭一致收敛 $\to u\in\scrH(\Delta_R)$。
+\end{corollary}
+
+\begin{proof}
+单增 + 上界 $\Rightarrow$ $u_n\to u$ 逐点。Harnack 不等式 $\frac{R-|z|}{R+|z|}u_n(0)\le u_n(z)\le\frac{R+|z|}{R-|z|}u_n(0)$
+（紧子集上）给一致 Cauchy。
+\end{proof}
+
+\section{最大值原理与 $P_Du$}
+
+\begin{proposition}[调和函数的最大值原理]\label{prop:max-harm}
+$X$ 连通 R-面，$u\in\scrH(X)$ 不恒常 $\Rightarrow u$ 不在 $X$ 内取最大值。
+\end{proposition}
+
+\begin{proof}
+反证 $u(x_0)=\max u$。$S:=\{x\colon u(x)=u(x_0)\}$ 闭（连续性）。$S$ 开：$a\in S$ 取
+单连通邻域 $G\ni a$，$\exists f\in\Ocal(G)$，$\Re f=u$（用 $du\in\scrH^1(G)$ 实
+$=\Re\omega$ 加积分；$G$ 单连通故路径无关），故 $|e^f|=e^u$ 在 $G$ 内取最大模 $\Rightarrow$
+$e^f$ 常数 $\Rightarrow u|_G\equiv u(x_0)\Rightarrow G\subset S$。
+$S$ 既开又闭非空 $\Rightarrow S=X$。
+\end{proof}
+
+\begin{corollary}[$Y\Subset X$ 的 Dirichlet 唯一性]
+$Y\Subset X$，$f\in C(\partial Y,\R)$。Dirichlet 问题至多一解。
+\end{corollary}
+
+\begin{proof}
+两解差 $u_1-u_2$ 调和，$\partial Y$ 上 $0$，$\overline Y$ 紧，最大/最小值在 $\partial Y$
+（\autoref{prop:max-harm}）$\Rightarrow u_1=u_2$。
+\end{proof}
+
+\begin{definition}[$\Reg Y$, $P_Du$]\label{def:PDu}
+$X$ R-面，$Y\subset X$ 开。
+\[\Reg Y:=\{D\Subset Y\text{ 开}\colon D\text{ 上 Dirichlet 问题可解}\}.\]
+坐标圆盘 $\in\Reg Y$（\autoref{thm:poisson}）。
+$u\in C(Y,\R)$ 时
+\[P_Du(x):=\begin{cases}u(x),&x\in Y\setminus D,\\
+\text{以 }u|_{\partial D}\text{ 为边值的 Dirichlet 解},&x\in D.\end{cases}\]
+则 $u\in\scrH(Y)\Leftrightarrow P_Du=u, \forall D\in\Reg Y$。
+\end{definition}
+
+\section{次调和函数与 Perron 引理}
+
+\paragraph{动机.}
+要从局部 Dirichlet（圆盘上）走到全局 $Y$ 上的解，思路：枚举所有「下方合规」的
+次调和函数 $u$（$P_Du\ge u$，即比自己的「调和化」小），取上确界。这个上确界的
+关键性质是 \emph{调和}（Perron 引理）。直观：取 sup 后再做 $P_D$ 不会变大，故
+$P_D u^*=u^*$。证明用 Harnack 单调收敛 + 极大值原理。
+
+\begin{definition}[次调和函数]
+$Y\subset X$ 开。$u\in C(Y,\R)$ \emph{次调和}（$u\in\SH(Y)$）：$P_Du\ge u, \forall D\in\Reg Y$。
+\emph{局部次调和}（$u\in\SH(Y,\mathrm{loc})$）：每点有邻域 $u$ 在该邻域上次调和。
+\end{definition}
+
+\begin{proposition}[次调和最大值原理]\label{prop:sh-max}
+$u\in\SH(Y,\mathrm{loc})$，$x_0\in Y$，$u(x_0)=\max_Y u\Rightarrow u\equiv u(x_0)$。
+\end{proposition}
+
+\begin{proof}
+$S:=\{u=u(x_0)\}\subset Y$ 闭。设 $S\ne Y$，$a\in Y\cap\partial S$。$D\in\Reg Y$ 取 $a\in D$，
+$\overline D\subset Y$，$\partial D$ 上某 $x$ 满足 $u(x)<u(x_0)$（$\partial S$ 切到 $D$）。
+$v:=P_Du\in\scrH(D)\cap C(\overline D)$，$v|_{\partial D}=u|_{\partial D}\le u(x_0)$。
+$v(a)\ge u(a)=u(x_0)$（次调和 $u\le P_Du=v$）。调和最大值原理 $\Rightarrow v\equiv u(x_0)$ 于 $D$。
+但 $v|_{\partial D}=u|_{\partial D}$ 不恒为 $u(x_0)$（$x$ 处 $<u(x_0)$），矛盾。
+\end{proof}
+
+\begin{corollary}
+$\SH(Y)=\SH(Y,\mathrm{loc})$。
+\end{corollary}
+
+\begin{proof}
+$\subset$ 显然。$\supset$：$u\in\SH(Y,\mathrm{loc})$，$D\in\Reg Y$，$v:=u-P_Du$，
+$v\in\SH(D,\mathrm{loc})$ 且 $v|_{\partial D}=0$。若 $v$ 在 $D$ 内取正值，由
+\autoref{prop:sh-max} 应到 $\partial D$ 取得，矛盾。故 $v\le 0$，即 $u\le P_Du$。
+\end{proof}
+
+\begin{proposition}[$\SH$ 的代数运算]\label{prop:sh-ops}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $u,v\in\SH(Y)$，$\lambda,\mu\ge 0\Rightarrow\lambda u+\mu v\in\SH(Y)$。
+\item $u,v\in\SH(Y)\Rightarrow\max\{u,v\}\in\SH(Y)$。
+\item $u\in\SH(Y)$，$D\in\Reg Y\Rightarrow P_Du\in\SH(Y)$。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)(2) 由 $P_D$ 线性、保序直接。
+(3) 设 $D'\in\Reg Y$，证 $P_{D'}P_Du\ge P_Du$。
+$Y\setminus D'$ 上 $P_{D'}P_Du=P_Du$ 成立。
+$Y\setminus D$ 上 $P_Du=u\le P_{D'}u\le P_{D'}P_Du$（$P_{D'}$ 保序，$u\le P_Du$）。
+$D\cap D'$ 上 $P_Du-P_{D'}P_Du$ 调和，$\partial(D\cap D')$ 上由前两条 $\le 0$，
+故 $D\cap D'$ 内 $\le 0$。即 $P_Du\le P_{D'}P_Du$ 处处成立。
+\end{proof}
+
+\begin{lemma}[Perron]\label{lem:perron}
+$\mathcal F\subset\SH(Y)$ 非空，满足
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $u,v\in\mathcal F\Rightarrow\max\{u,v\}\in\mathcal F$；
+\item $u\in\mathcal F$, $D\in\Reg Y\Rightarrow P_Du\in\mathcal F$；
+\item $\exists C\in\R$, $u\le C, \forall u\in\mathcal F$。
+\end{enumerate}
+则 $u^*(x):=\sup_{u\in\mathcal F}u(x)\in\scrH(Y)$。
+\end{lemma}
+
+\begin{proof}
+$a\in Y$，$D\in\Reg Y$ 圆盘邻域 $a\in D$。证 $u^*\in\scrH(D)$。
+
+\textbf{第 1 步：在 $a$ 处用单调列逼近.} 取 $\{u_n\}\subset\mathcal F$，$u_n(a)\to u^*(a)$。
+用 $\max\{u_1,\dots,u_n\}$ 替换给 $u_1\le u_2\le\dots\le C$，由 (1)。
+$v_n:=P_Du_n\in\mathcal F$（条件 (2)），$v_n\ge u_n$ 单增 $\le C$。
+\autoref{cor:harnack} 给 $v_n\to v\in\scrH(D)$ 内闭一致。
+$v(a)\ge u_n(a)\Rightarrow v(a)\ge u^*(a)$。$v_n\le u^*\Rightarrow v\le u^*$。故 $v(a)=u^*(a)$。
+
+\textbf{第 2 步：$v\equiv u^*$ 于 $D$.}
+$x\in D$，$\{w_n\}\subset\mathcal F$，$w_n(x)\to u^*(x)$。用 $\max\{w_1,\dots,w_{n-1},v_n\}$
+替换 $w_n$ 给 $w_n$ 单增 $\ge v_n$ $\le C$。$P_Dw_n\to w\in\scrH(D)$，$v\le w\le u^*$，$w(x)=u^*(x)$。
+
+$v(a)=u^*(a)\ge w(a)\ge v(a)\Rightarrow v(a)=w(a)$。$w-v\ge 0$ 调和于 $D$ 在内点 $a$
+取最小值 $0$，$\Rightarrow$ $w\equiv v$（极小值原理）。故 $u^*(x)=w(x)=v(x)$。
+\end{proof}
+
+\section{Perron 族与候选解 $u_f^*$}
+
+\begin{definition}[Perron 族]\label{def:perron-family}
+$Y\subset X$ 开，$f\in C(\partial Y,\R)$ 有界。$K:=\sup_{\partial Y}f<\infty$。
+\[\mathcal P_f:=\{u\in C(\overline Y)\cap\SH(Y)\colon u\le K,\ u|_{\partial Y}\le f\}.\]
+$u\equiv -\|f\|_\infty\in\mathcal P_f\Rightarrow$ 非空。
+\autoref{prop:sh-ops} 给 $\mathcal P_f$ 满足 \autoref{lem:perron} 三条件
+$\Rightarrow$
+\[u_f^*(x):=\sup_{u\in\mathcal P_f}u(x)\in\scrH(Y).\]
+\end{definition}
+
+\begin{remark}[剩下的关键问题]
+$u_f^*$ 已经调和。要证它\emph{是} Dirichlet 解，还需 $u_f^*(y)\to f(x_0)$ 当 $y\to x_0\in\partial Y$。
+此事一般不自动——例如 $\Delta^*$ 上以 $f|_{\{|z|=1\}}=0$、$f(0)=1$ 给的边值，没有解。
+正则点 / barrier 概念正是判定「这件事能成立」的工具。
+\end{remark}
+
+\section{正则点、Barrier 与 Perron 定理}
+
+\paragraph{动机.}
+$x_0\in\partial Y$ 处要让 $u_f^*\to f(x_0)$，关键是构造一个\emph{在 $x_0$ 顶起来}的次调和
+函数 $\nu\in\mathcal P_f$ 使 $\nu(x_0)\approx f(x_0)$。这就需要一个「障碍」——在 $x_0$
+为零、其它处严格负、次调和——把 $\nu$ 锚定在 $x_0$ 处的值。
+
+\begin{definition}[正则点；barrier]\label{def:regular}
+$x\in\partial Y$ \emph{正则点}：$\exists$ 邻域 $U\ni x$ 与 $\beta\in\SH(Y\cap U)\cap C(\overline Y\cap U,\R)$，
+$\beta(x)=0$，$\beta(y)<0,\forall y\in\overline Y\cap(U\setminus\{x\})$。$\beta$ 称\emph{障碍}。
+\end{definition}
+
+\begin{example}[$\Delta^*$ 的 $0$ 不正则]
+$\beta<0$ 局部障碍 $\Rightarrow$ $0$ 是 $\beta$ 的可去奇点（次调和 + 有界）$\Rightarrow$
+延拓 $\tilde\beta\in\SH(\Delta)$，$\tilde\beta(0)=0=\max\Rightarrow\tilde\beta\equiv 0$（最大值原理），
+矛盾于 $\beta(y)<0$。
+\end{example}
+
+\begin{example}[$Y\subsetneq\C$ 单连通边界点正则]\label{ex:simply-conn-regular}
+$a\in\partial Y$，可设 $a=0$。$\beta(z):=\Re(1/\log z)$ 于 $\overline Y\cap\Delta$。
+$\beta=\frac{\log|z|}{|\log z|^2}\le 0$，仅在 $\log z\to\infty$ 即 $z\to 0$ 处为 $0$；
+$|\beta|\to 0$ 当 $z\to 0$（$|\beta|\le 1/(-\log|z|)$）。$\beta$ 调和（实部）故次调和。
+\end{example}
+
+\begin{lemma}[障碍 $\Rightarrow$ 次调和「锚函数」]\label{lem:csh}
+$x\in\partial Y$ 正则点，$V\ni x$ 邻域，$m\le c$。
+$\exists\,v\in C(\overline Y,\R)\cap\SH(Y)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $v(x)=c$；
+\item $v|_{\overline Y\cap V}\le c$；
+\item $v|_{\overline Y\setminus V}=m$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+不妨 $c=0$。$U\ni x$ + 障碍 $\beta$。可设 $V\Subset U$。
+$\sup\{\beta(y)\colon y\in\overline Y\cap\partial V\}=:-\eta<0$。
+取 $k$ 大使 $k\beta|_{\overline Y\cap\partial V}<m$（即 $k(-\eta)<m\Rightarrow k>-m/\eta$）。
+\[v:=\begin{cases}\max\{m,k\beta\},&\overline Y\cap V,\\ m,&\overline Y\setminus V.\end{cases}\]
+$\overline Y\cap\partial V$ 上 $k\beta\le-k\eta<m\Rightarrow\max=m$，故两定义在 $\partial V$ 一致。
+$v$ 在 $\overline Y\cap V$ 与 $\overline Y\setminus V$ 各处次调和；过渡处 $v=m$ 局部常数也次调和；
+故 $v\in\SH(Y,\mathrm{loc})=\SH(Y)$。$v(x)=\max\{m,0\}=0=c$，(2)(3) 由构造。
+\end{proof}
+
+\begin{theorem}[Perron]\label{thm:perron}
+$Y\subset X$ 开，$\partial Y$ 全部正则。$f\in C(\partial Y,\R)$ 有界 $\Rightarrow$
+$u_f^*\in C(\overline Y)\cap\scrH(Y)$ 是 Dirichlet 解。
+\end{theorem}
+
+\begin{proof}
+\autoref{def:perron-family} 已给 $u_f^*\in\scrH(Y)$。证 $u_f^*(y)\to f(x)$, $y\to x\in\partial Y$。
+
+$\varepsilon>0$。$x\in\partial Y$ 正则。连续性 $\Rightarrow\exists$ 邻域 $V\ni x$,
+\[|f(y)-f(x)|<\varepsilon,\quad\forall y\in\partial Y\cap V.\]
+设 $k\le f\le K$ 于 $\partial Y$。
+
+\textbf{下界 $\liminf u_f^*\ge f(x)-\varepsilon$.}
+\autoref{lem:csh}（取 $c=f(x)-\varepsilon$, $m=k-\varepsilon$）给 $\nu\in\SH(Y)\cap C(\overline Y)$:
+\[\nu(x)=f(x)-\varepsilon,\ \nu|_{\overline Y\cap V}\le f(x)-\varepsilon,\ \nu|_{\overline Y\setminus V}=k-\varepsilon.\]
+$\partial Y\cap V$ 上 $\nu\le f(x)-\varepsilon\le f$（由 $|f-f(x)|<\varepsilon$）；
+$\partial Y\setminus V$ 上 $\nu=k-\varepsilon\le f$。故 $\nu|_{\partial Y}\le f$，$\nu\le K$，
+$\nu\in\mathcal P_f\Rightarrow\nu\le u_f^*$。$y\to x$ 给
+$\liminf u_f^*(y)\ge\nu(x)=f(x)-\varepsilon$。
+
+\textbf{上界 $\limsup u_f^*\le f(x)+\varepsilon$.}
+\autoref{lem:csh}（$c=-f(x)$, $m=-K$, 障碍换符号）给 $\omega\in\SH(Y)\cap C(\overline Y)$:
+\[\omega(x)=-f(x),\ \omega|_{\overline Y\cap V}\le-f(x),\ \omega|_{\overline Y\setminus V}=-K.\]
+任 $\mu\in\mathcal P_f$。$y\in\partial Y\cap V$ 上 $\mu(y)\le f(y)<f(x)+\varepsilon\le-\omega(y)+\varepsilon$，
+即 $(\mu+\omega)(y)<\varepsilon$。$y\in\overline Y\cap\partial V$ 上 $\mu\le K$,
+$\omega\le-K$（因 $\omega|_{\overline Y\setminus V}=-K$ 且连续），$\mu+\omega\le 0\le\varepsilon$。
+$\mu+\omega\in\SH(Y\cap V)$，$\partial(Y\cap V)$ 上 $\le\varepsilon$，最大值原理给
+$\mu+\omega\le\varepsilon$ 于 $Y\cap V$。
+
+$\sup_{\mu}(\mu+\omega)=u_f^*+\omega$，故 $u_f^*+\omega\le\varepsilon$ 于 $Y\cap V$。
+$y\to x$ 时 $\omega(y)\to-f(x)$（连续）$\Rightarrow\limsup u_f^*\le f(x)+\varepsilon$。
+
+$\varepsilon$ 任意 $\Rightarrow u_f^*(y)\to f(x)$。
+\end{proof}
+
+\begin{corollary}[$C^1$ 边界 $\Rightarrow$ 全部正则]
+$Y\subset X$ 开，$\partial Y$ $C^1$ 光滑 $\Rightarrow\partial Y$ 全部正则。
+特别地，$Y\Subset X$ 边界 $C^1$ $\Rightarrow$ Dirichlet 问题对任何 $f\in C(\partial Y,\R)$ 可解。
+\end{corollary}
+
+\begin{proof}
+$x\in\partial Y$ 处局部坐标使 $Y$ 局部 = 半平面。半平面 $\partial Y$ 边界点等价于 $\C$ 中
+单连通区域的边界点，由 \autoref{ex:simply-conn-regular} 正则。
+\end{proof}
+
+\section{应用：调和函数的 Riemann 表示}
+
+\begin{lemma}[$\scrH(G;\R)=\Re\Ocal(G)$ 于单连通]\label{lem:harm-real-part}
+$X$ R-面，$G\subset X$ 单连通区域。$u\in\scrH(G;\R)\Rightarrow\exists f\in\Ocal(G)$, $u=\Re f$。
+\end{lemma}
+
+\begin{proof}
+$\sigma:=du\in\scrH^1(G)$（实调和 1-形式）。\autoref{thm:real-harm-Re}（第九章）：
+$\exists\omega\in\Omega(G)$, $\sigma=\Re\omega$。$G$ 单连通 $\Rightarrow$ $f(x):=\int_a^x\omega\in\Ocal(G)$
+路径无关；$df=\omega\Rightarrow d\Re f=\Re\omega=\sigma=du$ $\Rightarrow$ $u=\Re f+$ 常数。
+\end{proof}
+
+\begin{remark}[与单值化的连接]
+\autoref{lem:harm-real-part} 是单值化定理的关键工具：在单连通 R-面 $X$ 上构造一个
+\emph{非平凡}调和函数 $u$（用 Dirichlet/Perron 在某 $Y\Subset X$ 上解），$X\setminus Y$ 上
+延拓为「Green 函数」式样，全局得到 $u\in\scrH(X)$ 不恒常。再由本引理给 $f\in\Ocal(X)$，
+$u=\Re f$；$f$ 充当单值化的「全纯坐标」。详见第十三章。
+\end{remark}
+
+\section{Riemann 的 Dirichlet 原理（历史回顾）}
+
+\begin{remark}
+$Y\Subset X$ 边界分段光滑情形，Riemann 给的最初论证是\emph{Dirichlet 原理}：
+\[\mathcal F:=\{u\colon u|_{\partial Y}=f,\ u\in\text{分片}\,C^2\},\]
+\[D(u):=\int_Y du\wedge*du,\quad u_0:=\arg\min_{\mathcal F}D(\cdot).\]
+变分 $D(u_0+tw)=D(u_0)+2tD(u_0,w)+t^2D(w)$，$\partial_t|_0=0$ 给
+$\int_Y w\Delta u_0=0,\forall w\Rightarrow\Delta u_0=0$。
+
+Weierstrass 严厉批评：变分问题最小值不一定可达。1900 年 Hilbert 用「直接方法」
+（取极小化序列 + Sobolev 空间紧性）救活了 Dirichlet 原理。本章 Perron 方法
+绕过这一困难，直接构造解。两条路在现代都通行。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item Poisson 公式（\autoref{thm:poisson}）：圆盘 Dirichlet 问题有解 $\Rightarrow$
+  坐标圆盘 $\in\Reg Y$。
+\item 最大值原理（\autoref{prop:max-harm}, \autoref{prop:sh-max}）+ Harnack 单调收敛
+  （\autoref{cor:harnack}）：调和与次调和的「保形」工具。
+\item Perron 引理（\autoref{lem:perron}）：满足三条件的次调和族的 sup 是调和的。
+\item Perron 族 $\mathcal P_f$（\autoref{def:perron-family}）：$u_f^*=\sup\mathcal P_f\in\scrH(Y)$。
+\item 正则点 / barrier（\autoref{def:regular}）：$\partial Y$ 上的「锚」，
+  保证 $u_f^*$ 在边界达到 $f$（\autoref{thm:perron}）。
+\item $C^1$ 边界 $\Rightarrow$ 全部正则；单连通区域边界点正则
+  （\autoref{ex:simply-conn-regular}）。
+\item 单连通 $\Rightarrow$ 调和 = $\Re$ 全纯（\autoref{lem:harm-real-part}）：单值化定理的接口。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+Dirichlet 问题的关键困难是\emph{解的存在性}（唯一性平凡）。Perron 方法的优雅在于：
+不直接构造解，而是在「下方候选」族中取上确界，让 sup 自动调和（Perron 引理）。
+代价：
+\begin{itemize}[leftmargin=*]
+\item Perron 引理本身是 Harnack + 极大值原理的组合，技术不深；
+\item barrier 把「边界几何」与「解析存在」绑定——边界足够「干净」时（$C^1$、单连通切片），
+  自动有 barrier，自动可解；
+\item Dirichlet 原理（变分法）需要 Sobolev 紧性才严格化，对初学不友好。
+\end{itemize}
+故 Perron 方法是\emph{最少分析准备}的 Dirichlet 解决方案，是单值化定理的标准入口。
+
+
+% ====== ch13_uniformization.tex ======
+\chapter{单值化定理}
+
+\begin{remark}[关于本章]
+\textbf{单值化定理}（Koebe 1907；Poincaré 1907）：每个单连通 Riemann 面双全纯于
+$\PP^1$、$\C$ 或 $\Dd:=\{|z|<1\}$ 之一。这是 R-面理论的「\emph{结构定理}」——
+单连通情形下复结构只有三种，分别对应曲率 $+1, 0, -1$。
+
+原讲义到 §16.3 戛然而止（提示参看作者外部笔记）。本章按下列骨架做\emph{补全的概述}：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textbf{紧情形（亏格 0）}：第六章 R-R + Serre 已给 $\dim H^0(X,\Ocal_D)\ge 2$
+  当 $\deg D=1$，故 $\exists f\colon X\to\PP^1$ 一阶亚纯函数，是双全纯。
+\item \textbf{非紧情形（拓扑可数）}：用 Perron / Dirichlet 在 $X\setminus\{\text{点}\}$ 上
+  构造\emph{Green 函数} $G$。两情况：
+  \begin{itemize}[leftmargin=*]
+  \item $G$ 存在 $\Rightarrow$ \emph{hyperbolic}：$X\cong\Dd$。
+  \item $G$ 不存在 $\Rightarrow$ \emph{parabolic}：$X\cong\C$。
+  \end{itemize}
+\item \textbf{拓扑前提}：Radó 定理——R-面自动第二可数（紧或非紧情形都需要）。本章不证。
+\end{enumerate}
+
+替代路径（用户外部笔记的路线）：用\emph{等温坐标定理}（Beltrami 方程）+ 单连通 $\C$
+的 Riemann mapping，把局部 isothermal 整合为全局双全纯。本章 §6 对此简述。
+
+\textbf{读者建议}：本章重点是\emph{陈述与逻辑}，不是证细节。考试不考；但理解
+「Green 函数存在性 = parabolic/hyperbolic 的判别」是后续黎曼几何 / Teichmüller
+理论入门必备。
+\end{remark}
+
+\section{陈述与三种模型}
+
+\begin{theorem}[单值化定理]\label{thm:uniformization}
+$X$ 单连通 Riemann 面 $\Rightarrow$ $X$ 双全纯于 $\PP^1$, $\C$, 或 $\Dd$ 之一。
+\end{theorem}
+
+\begin{remark}[三种模型互不双全纯]
+\begin{itemize}[leftmargin=*]
+\item $\PP^1$ 紧，$\C$ 与 $\Dd$ 不紧 $\Rightarrow$ $\PP^1$ 与 $\C,\Dd$ 不同胚。
+\item $\Dd\not\cong\C$：Liouville——$f\colon\C\to\Dd$ 全纯有界 $\Rightarrow$ $f$ 常数。
+\end{itemize}
+故三个模型给\emph{真正不同的}复结构。
+\end{remark}
+
+\begin{proposition}[模型的自同构群]\label{prop:Aut}
+\begin{align*}
+\Aut(\PP^1)&=\mathrm{PSL}(2,\C)=\{z\mapsto\tfrac{az+b}{cz+d}\colon ad-bc\ne 0\},\\
+\Aut(\C)&=\{z\mapsto az+b\colon a\in\C^*,b\in\C\},\\
+\Aut(\Dd)&=\{e^{i\theta}\tfrac{z-a}{1-\bar a z}\colon\theta\in\R,a\in\Dd\}\cong\mathrm{PSU}(1,1).
+\end{align*}
+$\Aut(\Dd)\cong\Aut(\Hh)=\mathrm{PSL}(2,\R)$（$\Hh:=\{\Im z>0\}$ 通过 Cayley 变换 $z\mapsto\frac{z-i}{z+i}$ 双全纯于 $\Dd$）。
+\end{proposition}
+
+\section{紧情形：亏格 $0$ 的 R-面 $=\PP^1$}
+
+\paragraph{动机.}
+紧 R-面 $X$ 单连通 $\Leftrightarrow$ 亏格 $g=0$（由 \autoref{cor:b1-2g} $b_1=2g=0$ +
+紧曲面分类）。要造 $X\to\PP^1$ 双全纯，等价于造一个一阶亚纯函数（degree 1 覆盖必为同构）。
+
+\begin{theorem}[紧亏格 $0$ 的 $X=\PP^1$]\label{thm:compact-g0}
+$X$ 紧 R-面，$g=0$ $\Rightarrow$ $X\cong\PP^1$。
+\end{theorem}
+
+\begin{proof}
+$p\in X$。R-R 应用于 $D=p$：$\deg D=1$，
+\[\dim H^0(X,\Ocal_D)-\dim H^1(X,\Ocal_D)=1-g+\deg D=2.\]
+$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$（Serre）；$\deg(K-D)=2g-2-1=-3<0$
+$\Rightarrow H^0(X,\Omega_{-D})=0$。故 $\dim H^0(X,\Ocal_D)=2$。
+
+非常数 $f\in H^0(X,\Ocal_D)$（极点至多一阶在 $p$，其它处全纯）。$f$ 视作 $X\to\PP^1$
+亚纯映射。$p$ 处 $f$ 极点阶 $\le 1$；非常数 $f$ 故 $p$ 处恰一阶极点
+（否则 $f\in\Ocal(X)$，紧 + 全纯 $\Rightarrow$ 常数）。
+故 $f^{-1}(\infty)=\{p\}$ 单点重数 $1$ $\Rightarrow$ 覆盖度 $\deg f=1$ $\Rightarrow$ $f$ 双射。
+\end{proof}
+
+\section{非紧情形：Green 函数与分类}
+
+\paragraph{动机.}
+非紧 R-面 $X$ 单连通时由 Radó 第二可数 + 拓扑同胚于 $\R^2$。要把它装到 $\C$ 或 $\Dd$，
+策略：构造一个\emph{广义对数函数} $G(x;a)$（Green 函数），让 $G+iG^*$（$G^*$ 共轭调和）
+成为局部全纯坐标。
+
+具体地，固定 $a\in X$，理想的 $G$ 满足：
+\begin{itemize}[leftmargin=*]
+\item $X\setminus\{a\}$ 上调和；
+\item $a$ 附近 $G(x)=-\log|z-a|+u(x)$，$u$ 光滑（即在 $a$ 处有「对数极」）；
+\item $G\to 0$（或某种边界条件）于「$X$ 的无穷远」；
+\item $G\ge 0$ 于 $X\setminus\{a\}$。
+\end{itemize}
+这种 $G$ 存在 $\Leftrightarrow$ $X$ 是\emph{hyperbolic}；不存在 $\Leftrightarrow$ \emph{parabolic}。
+
+\begin{definition}[Green 函数]\label{def:green}
+$X$ 非紧 R-面，$a\in X$，坐标 $(U_a,z)$，$z(a)=0$。\emph{$a$ 点的 Green 函数}
+$G_a\in C(X\setminus\{a\},\R)$ 是满足下列条件的函数：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $G_a\in\scrH(X\setminus\{a\})$；
+\item $G_a(x)+\log|z(x)|$ 在 $a$ 附近有界（即 $G_a$ 在 $a$ 处为「$-\log|z|$ 型」奇异）；
+\item $G_a$ 是\emph{最小的}非负调和函数满足 (1), (2)（即 $G_a=\inf\{u\colon u$ 满足 (1),(2),(3)' $u\ge 0\}$）。
+\end{enumerate}
+
+\emph{$X$ hyperbolic}：$\exists a\in X$，$G_a$ 存在；\emph{parabolic}：否则。
+\end{definition}
+
+\begin{remark}[hyperbolic / parabolic 的等价描述]
+许多等价定义：
+\begin{itemize}[leftmargin=*]
+\item hyperbolic $\Leftrightarrow$ $X$ 上有非平凡有界次调和函数 $\Leftrightarrow$ 「无穷远」非可去；
+\item parabolic $\Leftrightarrow$ 有限测度 / 测度退化 / Brown 运动游历整个 $X$。
+\end{itemize}
+\autoref{def:green} 与 Perron 方法配合，是构造性最直接的版本。
+\end{remark}
+
+\begin{theorem}[Green 函数存在性的二分]\label{thm:green-exist}
+$X$ 非紧单连通 R-面。
+$X$ hyperbolic $\Leftrightarrow$ $\exists a\in X$, $G_a$ 存在 $\Leftrightarrow$ $\forall a$, $G_a$ 存在。
+\end{theorem}
+
+\begin{proof}[证明思路]
+$X=\bigcup_{n}Y_n$ 紧致穷竭（$Y_n\Subset Y_{n+1}\Subset X$，$\partial Y_n$ 光滑使
+\autoref{thm:perron} 适用）。在 $Y_n\setminus\{a\}$ 上解 Dirichlet 问题：边值
+$G_n|_{\partial Y_n}=0$，$a$ 处 $G_n+\log|z|$ 调和延拓。$G_n$ 单增（极大值原理），
+要么 $\sup_n G_n(x_0)=+\infty$ 于某 $x_0$（parabolic），要么 $G_n\to G_a\in\scrH(X\setminus\{a\})$
+（hyperbolic）。$a$ 与 $a'$ 之间的 Green 函数差是 $X$ 上调和函数，$\sup G_a$ 与 $\sup G_{a'}$
+同时有限或同时无穷。
+\end{proof}
+
+\section{Hyperbolic 情形：$X\cong\Dd$}
+
+\paragraph{动机.}
+Green 函数 $G_a$ 给「径向距离」式的对数；它共轭调和 $G_a^*$（局部存在；单连通 $\Rightarrow$
+全局存在）给「角度」。$f:=e^{-(G_a+iG_a^*)}\colon X\setminus\{a\}\to\Dd^*$ 是单值全纯映射，
+延拓到 $a$ 给 $f(a)=0$。证 $f$ 双全纯于 $\Dd$。
+
+\begin{theorem}[hyperbolic $\Rightarrow$ $X\cong\Dd$]\label{thm:hyp-D}
+$X$ 单连通 hyperbolic $\Rightarrow$ $\exists$ 双全纯 $f\colon X\to\Dd$。
+\end{theorem}
+
+\begin{proof}[证明骨架]
+\textbf{第 1 步：$f:=\exp(-(G_a+iG_a^*))$.} $G_a^*$ 是 $G_a$ 的共轭调和（局部
+$dG_a^*=*dG_a$，单连通 $X\setminus\{a\}$ 给路径无关 + 全局存在）。
+$f\in\Ocal(X\setminus\{a\})$ 因为 $G_a+iG_a^*$ 全纯（局部）。
+$|f|=e^{-G_a}\le 1$（$G_a\ge 0$），等号仅在「无穷远」。
+$f$ 在 $a$ 附近 $\sim e^{-(-\log|z|+\text{有界})}=|z|\cdot e^{-\text{有界}}\to 0$，故 $f$ 延拓到 $a$, $f(a)=0$, $f$ 在 $a$ 附近一阶零点。
+
+\textbf{第 2 步：$f$ 单射.} 反证 $f(x_1)=f(x_2)$, $x_1\ne x_2$。考虑 $\frac{f-f(x_1)}{1-\overline{f(x_1)}f}\in\Ocal(X)$
+（自映射 $\Dd$ 的「Möbius 拽零」），用 $G$ 的极小性（\autoref{def:green}(3)）+
+$x_1, x_2$ 处的零阶比较，得到 $G_a$ 不是最小，矛盾。
+
+\textbf{第 3 步：$f$ 满射.} $f(X)$ 开子集 $\subset\Dd$。要证 $=\Dd$。
+设 $w_0\in\partial f(X)\cap\Dd$，$\exists x_n$, $f(x_n)\to w_0$。由 $|f(x_n)|<1$
+紧致性 $x_n$ 收敛或跑到无穷。前者矛盾（$f$ 全纯，$f(x_n)\to f(\lim x_n)$ 应 $\in f(X)$）；
+后者用 Green 函数边界趋零：$|f(x_n)|=e^{-G_a(x_n)}\to 1$（$G_a\to 0$ 于「无穷远」）矛盾 $w_0\in\Dd$。
+
+\textbf{第 4 步：$f$ 双全纯.} 单射 + 满 + $f'(a)\ne 0$（$a$ 处一阶零）+ 一般理论给整体导数非零。
+\end{proof}
+
+\section{Parabolic 情形：$X\cong\C$}
+
+\paragraph{动机.}
+$G_a$ 不存在意味着 Perron 候选 $G_n\to+\infty$。换思路：解\emph{两点的 Green 差}
+$G_{a,b}:=$「在 $a$ 点 $-\log|z|$ 型奇异、$b$ 点 $+\log|z|$ 型奇异、其它处调和」的函数。
+$X$ parabolic 时 $G_{a,b}$ 仍存在，且全局有界（不像 $G_a$ 在 parabolic 下发散）。
+取共轭调和给全纯函数 $f\colon X\to\C$，单射 + 满射给 $X\cong\C$。
+
+\begin{theorem}[parabolic $\Rightarrow$ $X\cong\C$]\label{thm:par-C}
+$X$ 单连通 parabolic $\Rightarrow$ $\exists$ 双全纯 $f\colon X\to\C$。
+\end{theorem}
+
+\begin{proof}[证明骨架]
+固定 $a\ne b\in X$。
+\textbf{第 1 步：$X\setminus\{a,b\}$ 上的「两极调和」函数 $u_{a,b}$.}
+Perron 候选 $\mathcal F_{a,b}:=\{u\in\SH(X\setminus\{a,b\})\colon u\le 0$ 在 $a$ 邻域外，
+$u+\log|z_a|$ 上有界，$u-\log|z_b|$ 上有界$\}$。$u_{a,b}:=\sup\mathcal F_{a,b}\in\scrH(X\setminus\{a,b\})$，
+parabolic 给 $u_{a,b}$\emph{有界}（关键步骤：$X$ parabolic 时无非平凡正调和函数延拓到「无穷远」）。
+
+\textbf{第 2 步：取共轭调和.} $X\setminus\{a,b\}$ 单连通$\Rightarrow$ $u^*_{a,b}$ 全局存在。
+$h:=u_{a,b}+iu^*_{a,b}$ 全纯于 $X\setminus\{a,b\}$，$f:=e^h\in\Ocal(X\setminus\{a,b\})$。
+$f$ 在 $a$ 处一阶零、$b$ 处一阶极延拓到 $X$，$f\colon X\to\PP^1$ 亚纯。
+
+\textbf{第 3 步：$f^{-1}(\infty)=\{b\}$ 一阶 $\Rightarrow f\colon X\to\C$ 满全纯，单射类似 hyperbolic 情形.}
+
+\textbf{第 4 步：单射 + 满射 + $X$ 拓扑 $\R^2\Rightarrow X\cong\C$.}
+关键技术细节：单值化在 parabolic 情形需要更精细的极值原理论证保证 $f$ 双全纯。
+（详见 Forster, \emph{Lectures on Riemann Surfaces}, §27 或 Ahlfors, \emph{Conformal Invariants}, Ch.~III。）
+\end{proof}
+
+\section{替代路径：等温坐标 $\to$ 单值化}
+
+\paragraph{动机.}
+另一条经典路线：用\emph{准复结构 (almost complex structure)} $j$ 与
+\emph{Beltrami 方程}。给定 $\R^2$ 上的 $j$（$j^2=-\mathrm{id}$ 与定向相容），
+存在局部坐标 $\Psi$ 使 $\Psi$ 把 $j$ 化为标准 $\times i$，等价于解 Beltrami 方程：
+\[\frac{\partial f}{\partial\bar z}=\frac{\partial(f\nu)}{\partial z},\quad|\nu|<1.\]
+此即\emph{等温坐标定理}（Korn--Lichtenstein）。
+
+\begin{theorem}[等温坐标定理]\label{thm:isothermal}
+$U\subset\C$，$\nu\colon U\to\Dd$ 光滑（$|\nu|<1$）。$\exists$ 局部坐标 $\Psi\colon V\to\Psi(V)$
+（$V\subset U$）使 $d\Psi+\nu d\bar\Psi$ 是 $\C$-线性（即 $\Psi$ 把 $\nu$ 给的 $j$ 化为 $\times i$）。
+\end{theorem}
+
+证明用 Beltrami 方程的存在性 + 不消失性（\emph{technical lemma}）。在 $T^2=\R^2/\Z^2$ 上做
+（紧光滑），用同伦 $t\mapsto t\nu$ 把 $\nu=0$ 与 $\nu$ 通过参数化连接，沿同伦做连续延拓。
+关键技术：「$f(z,t)$ 不消失」是闭开论证。
+
+\begin{remark}[由等温坐标 $\to$ 单值化的逻辑]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item Radó 给 $X$ 第二可数，故有可数紧致穷竭 $S_n\Subset S_{n+1}\Subset X$，$S_n$ 单连通；
+\item $S_n$ 上等温坐标定理 $\to$ 全纯坐标 $\Psi_n\colon S_n\to\Psi_n(S_n)\subset\C$ 单连通；
+\item Riemann mapping $\Psi_n(S_n)\cong\Dd$，归一化 $\tilde\Psi_n(0)=0,\tilde\Psi_n'(0)=1$；
+\item 紧致族 $\{\tilde\Psi_n\circ\Psi_k^{-1}\}$ 是 Montel 正规族 $\Rightarrow$ 收敛子列，对角抽取
+  得到 $\Psi_\infty\colon X\to\Omega\subset\C$，$\Omega$ 单连通；
+\item Riemann mapping 给 $\Omega\cong\Dd$ 或 $=\C$；区分两种情况由「面积积分」是否有限。
+\end{enumerate}
+此路线绕过 Green 函数的直接构造，但代价是要解 Beltrami（PDE 硬核）。
+\end{remark}
+
+\section{应用：R-面的分类}
+
+\begin{corollary}[R-面分类]\label{cor:RS-classification}
+$X$ 连通 R-面，$\widetilde X$ 万有覆盖，$\Gamma:=\pi_1(X)\subset\Aut(\widetilde X)$
+（自由不动点离散作用）。\autoref{thm:uniformization} 给三种情形：
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\widetilde X=\PP^1$：$\Aut(\PP^1)$ 中元都有不动点（Möbius 总有$\ge 1$ 不动点）
+  $\Rightarrow\Gamma=\{1\}\Rightarrow X=\PP^1$。
+\item $\widetilde X=\C$：$\Aut(\C)$ 中无不动点元 = 平移；离散 $\Z^k$ 子群 $k=0,1,2$：
+  \begin{itemize}[leftmargin=*]
+  \item $k=0$: $X=\C$；
+  \item $k=1$: $X=\C/\Z\omega\cong\C^*$（$z\mapsto e^{2\pi iz/\omega}$）；
+  \item $k=2$: $X=\C/(\Z\omega_1+\Z\omega_2)$ 椭圆曲线。
+  \end{itemize}
+\item $\widetilde X=\Dd$：$X=\Dd/\Gamma$，$\Gamma\subset\mathrm{PSL}(2,\R)$ 离散无扭。
+  绝大多数 R-面属于这类——\emph{hyperbolic R-面}。
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[紧亏格 $\ge 2$ 的 R-面 hyperbolic]\label{cor:high-genus-hyp}
+$X$ 紧亏格 $g\ge 2$ $\Rightarrow$ $\widetilde X=\Dd$。$X$ 自动获得常曲率 $-1$ Riemann 度量。
+\end{corollary}
+
+\begin{proof}
+$g\ge 2$ $\Rightarrow$ $\pi_1(X)$ 非阿贝尔（拓扑事实，曲面群分类）。$\widetilde X\in\{\PP^1,\C,\Dd\}$；
+$\PP^1$ 给 $\pi_1=1$ 矛盾；$\C$ 给 $\pi_1\subset$ 平移群 阿贝尔，矛盾；故 $\widetilde X=\Dd$。
+$\Dd$ 上 Poincaré 度量 $\frac{|dz|^2}{(1-|z|^2)^2}$ $\Aut$-不变下降到 $X$。
+\end{proof}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 单值化：单连通 R-面 = $\PP^1$, $\C$, 或 $\Dd$（\autoref{thm:uniformization}）。
+\item 紧情形：$g=0\Rightarrow X=\PP^1$（R-R + Serre + 一阶亚纯函数, \autoref{thm:compact-g0}）。
+\item 非紧情形：构造 Green 函数 $G_a$ via Perron。
+  hyperbolic（$G_a$ 存在）$\Rightarrow$ $X=\Dd$（\autoref{thm:hyp-D}）；
+  parabolic（$G_a$ 不存在）$\Rightarrow$ $X=\C$（\autoref{thm:par-C}）。
+\item 替代路线：等温坐标 + Beltrami + Riemann mapping + Montel 正规族。
+\item 一般 R-面分类：$X=\widetilde X/\Gamma$，$\Gamma$ 自由作用（\autoref{cor:RS-classification}）；
+  紧 $g \ge 2$ 自动 hyperbolic（\autoref{cor:high-genus-hyp}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+单值化定理是 R-面理论的\emph{结构定理}：把所有可能的复结构压缩到三个模型。
+两条经典路线各有其优势：
+\begin{itemize}[leftmargin=*]
+\item \textbf{Green 函数路线}（Forster, Ahlfors）：扎根于 Dirichlet 问题与 Perron 方法，
+  与第十二章接续自然；分类 hyperbolic/parabolic 的概念性区分鲜明。
+\item \textbf{Beltrami 路线}（Ahlfors--Bers, Morrey）：与 Teichmüller 理论、
+  准复结构变形天然兼容；技术深度大但概念框架统一。
+\end{itemize}
+两条路都汇合到同一终点：复结构由「常曲率 $\pm 1$ 或 $0$ 的等距同构」实现。
+这是 R-面与 $2$ 维 Riemann 几何最深刻的交汇。
+
+\textbf{注}：本章证明只给骨架，详细技术细节可参考：
+\begin{itemize}[leftmargin=*]
+\item Forster, \emph{Lectures on Riemann Surfaces}, §26--27（Green 函数路线）；
+\item Ahlfors, \emph{Conformal Invariants}, Ch.~III；
+\item 课程作者外部笔记 \emph{Complex Geometry}, §2.5--2.6（Beltrami 路线）。
+\end{itemize}
+% ---------------------------------------------------------------------------
+%  尾页封皮 — 星盘与浑仪: 深邃暗黑 + 纯几何线框
+% ---------------------------------------------------------------------------
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+
+  % =========================================================================
+  %  1. 极致深邃背景
+  % =========================================================================
+  \shade[inner color=bgDarkMid, outer color=bgDarkTop]
+    (current page.south west) rectangle (current page.north east);
+
+  % =========================================================================
+  %  2. 浑天仪几何线框 — 纯线条, 无任何实心面
+  % =========================================================================
+  \begin{scope}[shift={(current page.center)}]
+
+    % --- 5 个同心圆 (r = 1, 2, 3, 4, 5) ---
+    \foreach \r / \op in {1/0.4, 2/0.32, 3/0.25, 4/0.18, 5/0.12} {
+      \draw[goldMid, line width=0.35pt, opacity=\op] (0,0) circle (\r);
+    }
+
+    % --- 12 条极细放射线 (r = 5.5) ---
+    \foreach \a in {0,30,...,330} {
+      \draw[white, line width=0.15pt, opacity=0.10]
+        (0,0) -- ({\a}:5.5);
+    }
+
+    % --- 2 个压扁椭圆相互垂直交叉 (模拟三维星球轨道) ---
+    \draw[goldMid, line width=0.45pt, opacity=0.30, rotate=45]
+      (0,0) ellipse (4.5 and 1.2);
+    \draw[goldMid, line width=0.45pt, opacity=0.30, rotate=-45]
+      (0,0) ellipse (4.5 and 1.2);
+
+    % --- 内圈加一组略淡的交叉椭圆 ---
+    \draw[white, line width=0.25pt, opacity=0.12, rotate=0]
+      (0,0) ellipse (2.2 and 0.55);
+    \draw[white, line width=0.25pt, opacity=0.12, rotate=90]
+      (0,0) ellipse (2.2 and 0.55);
+
+    % --- 第三组交叉椭圆 (半径 3.2) ---
+    \draw[goldMid!60, line width=0.30pt, opacity=0.15, rotate=22.5]
+      (0,0) ellipse (3.2 and 0.8);
+    \draw[goldMid!60, line width=0.30pt, opacity=0.15, rotate=-67.5]
+      (0,0) ellipse (3.2 and 0.8);
+
+    % --- 中心微小白点 ---
+    \fill[goldMid] (0,0) circle (1.8pt);
+
+    % =========================================================================
+    %  3. 定点公式点缀 — 极坐标放置, 文字永不倒置
+    % =========================================================================
+    \node[goldLight, font=\footnotesize] at (90:5.5)
+      {$H^1(X,\Ocal)\cong H^0(X,\Omega)^*$};
+    \node[goldLight, font=\footnotesize] at (30:5.5)
+      {$\chi(X)=2-2g$};
+    \node[goldLight, font=\footnotesize] at (330:5.5)
+      {$\Ecal^{1}=\partial\Ecal\oplus\bar{\partial}\Ecal\oplus\scrH$};
+    \node[goldLight, font=\footnotesize] at (210:5.5)
+      {$h^{1,0}=g$};
+    \node[goldLight, font=\footnotesize] at (150:5.5)
+      {$\Dd\cong\HH$};
+    \node[goldLight, font=\footnotesize] at (270:5.5)
+      {$\Pic^0(X)\cong J(X)$};
+
+    % =========================================================================
+    %  4. 中心标题
+    % =========================================================================
+    \node[align=center, white!90] at (0,-7.0) {
+      \fontsize{13}{15}\selectfont\bfseries
+      Riemann 面理论
+    };
+    \node[align=center, goldLight!60] at (0,-7.7) {
+      \fontsize{8.5}{10.5}\selectfont
+      从局部复坐标到全局单值化
+    };
+
+  \end{scope}
+
+  % =========================================================================
+  %  5. 底部出版信息 — (0, -11) from page center → use page south
+  % =========================================================================
+  \begin{scope}[shift={($(current page.south)+(0,1.0)$)}]
+    \draw[goldMid, line width=0.5pt] (-6.5,0) -- (6.5,0);
+    \node[align=center, goldLight!70, font=\fontsize{7}{9}\selectfont\scshape]
+      at (0,-0.45) {
+      A Rigorous Journey in Complex Geometry \quad\textperiodcentered\quad 2026
+    };
+  \end{scope}
+
+\end{tikzpicture}
+
+\end{document}

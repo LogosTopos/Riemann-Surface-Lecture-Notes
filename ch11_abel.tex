@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\dbar}{\overline{\partial}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第十一章\quad Abel 定理与 Abel--Jacobi 映射}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章问的问题与 M-L 完全对偶：M-L 给定主部数据问能否构造亚纯函数；
+Abel 定理给定零点-极点数据（$D\in\Div(X)$）问能否构造亚纯函数 $f$ 使 $(f)=D$。
+$\C$ 上 Weierstrass 答案是\emph{无条件存在}（只要 $\sum$ 阶数离散）；
+紧 R-面上必要条件 $\deg D=0$ 显然，但\emph{这远远不够}。完整的充要条件
+就是 Abel 定理。
+
+\textbf{为什么这个定理感觉抽象}：因为它把「$D$ 是否主除子」翻译成
+「连接 $D$ 的零点和极点的曲线 $c$ 是否存在使得 $\int_c\omega=0,\forall\omega\in\Omega(X)$」。
+这两件事看起来毫无关系。中介物是\emph{弱解}：先放宽到 $C^\infty$ 函数 $f$ 满足
+「除子条件」（局部 $f=z^k\psi$），再用 Hodge 理论的 $\dbar$-可解性把弱解
+调整为强解。
+
+\textbf{读者建议}：把 Abel 定理读三遍。第一遍看陈述（理解条件如何对偶化）；
+第二遍看 \autoref{thm:weak-solution}（造弱解 + 测试积分公式）；
+第三遍看「$\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$ 配对到 $\Omega$ 给零 $\Rightarrow$
+可解 $\dbar g=d''f/f$」这一步——这一步是把弱解修成强解的关键。
+
+最后引入 Abel--Jacobi 映射 $j_a\colon X\to J(X)=\C^g/\Gamma$：把 Abel 定理几何化为
+$j_a$ 在除子层级是\emph{单射}的事实。
+\end{remark}
+
+\section{弱解：放宽到 $C^\infty$}
+
+\paragraph{动机.}
+要证 $D=(f)$ 有 $f\in\Mscr(X)$ 解，先放宽到 $f\in\Ecal(X_D)$ 满足
+「在 $a\in\Supp D$ 处局部 $f=z^{D(a)}\psi$，$\psi$ 光滑非零」。
+这一弱化让构造容易得多——$\C^\infty$ 函数可以\emph{乘起来}且不失光滑性，
+而 $\Mscr$ 不能（亚纯函数相乘除可能新增极点）。
+弱解修成强解只需 $\dbar f=0$，由 Hodge 给可解条件。
+
+\begin{definition}[弱解]\label{def:weak}
+$X$ Riemann 面，$D\in\Div(X)$。$X_D:=\{x\colon D(x)\ge 0\}$，$X\setminus X_D$ 离散。
+$D$ 的\emph{弱解}：$f\in\Ecal(X_D)$，$\forall a\in X$，$\exists$ 坐标 $(U,z)$，$z(a)=0$
+与 $\psi\in\Ecal(U)$，$\psi(a)\ne 0$，使 $f|_{X_D\cap U}=z^{D(a)}\psi$。
+
+弱解 $f$ 是\emph{解}（即 $f\in\Mscr(X),(f)=D$）$\Leftrightarrow$ $f\in\Ocal(X_D)$
+$\Leftrightarrow$ $\dbar f=0$ 于 $X_D$。
+\end{definition}
+
+\begin{proposition}[弱解的代数运算]
+$f_1,f_2$ 分别是 $D_1,D_2$ 的弱解 $\Rightarrow$
+$f_1f_2$ 是 $D_1+D_2$ 弱解，$f_1/f_2$ 是 $D_1-D_2$ 弱解。
+\end{proposition}
+
+\begin{proposition}\label{prop:dlog}
+$f$ 为 $D$ 的弱解 $\Rightarrow$ $\frac{df}{f}\in\Ecal^1(X\setminus\Supp D)$；
+但 $\frac{d''f}{f}=\frac{d''\psi}{\psi}\in\Ecal^{(0,1)}(X)$（光滑延拓过 $\Supp D$）。
+\end{proposition}
+
+\begin{proof}
+$f=z^k\psi$ 局部，$\frac{df}{f}=k\frac{dz}{z}+\frac{d\psi}{\psi}$。
+$d''(z^k)=0$（$z$ 全纯），故 $\frac{d''f}{f}=\frac{d''\psi}{\psi}$，$\psi$ 光滑非零给光滑性。
+\end{proof}
+
+\begin{lemma}[弱解的「积分公式」]\label{lem:integral-formula}
+$D=\sum_{j=1}^n k_j\cdot a_j\in\Div(X)$，$f$ 是 $D$ 的弱解。$g\in\Ecal(X)$ 紧支集。
+\[\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge dg=\sum_{j=1}^n k_jg(a_j).\]
+\end{lemma}
+
+\begin{proof}
+$(U_j,z_j)$ 围 $a_j$，$f=z_j^{k_j}\psi_j$。Stokes 在 $X\setminus\bigcup_j\{|z_j|\le\varepsilon\}$ 上：
+\[\int_X\frac{df}{f}\wedge dg=-\lim_{\varepsilon\to 0}\int_{X_\varepsilon} d\Bigl(g\frac{df}{f}\Bigr)
+=\lim_{\varepsilon\to 0}\sum_j\oint_{|z_j|=\varepsilon}g\Bigl(k_j\frac{dz_j}{z_j}+\frac{d\psi_j}{\psi_j}\Bigr).\]
+$\frac{d\psi_j}{\psi_j}$ 光滑 $\Rightarrow$ 第二项 $O(\varepsilon)\to 0$；
+$\oint k_j g\frac{dz_j}{z_j}\to 2\pi i k_j g(a_j)$（残数）。
+\end{proof}
+
+\section{$1$-链、$1$-循环、Abel 陈述}
+
+\begin{definition}[$1$-链与边缘]
+$X$ 上 \emph{$1$-链}：$C=\sum n_jc_j$，$c_j\colon[0,1]\to X$ 分段光滑曲线，$n_j\in\Z$。
+$C_1(X)$ 是 $1$-链群。$\omega\in\Ecal^1(X)$ 时 $\int_C\omega:=\sum n_j\int_{c_j}\omega$。
+
+\emph{边缘} $\partial\colon C_1(X)\to\Div(X)$：$c\colon[0,1]\to X$ 闭曲线 $\partial c=0$；
+否则 $\partial c=$（端点 $c(1)$ 处 $+1$，起点 $c(0)$ 处 $-1$）。线性扩展。
+\end{definition}
+
+\begin{remark}[$\deg D=0$ $\Rightarrow$ $D=\partial c$]
+$X$ 紧连通，$D=\sum a_j-\sum b_j$（$\deg=0$ 即正负点等个）。任取连接 $a_j,b_j$
+的曲线 $c_j$，$c=\sum c_j$ 给 $\partial c=D$。故 $\partial(C_1)\supset\Ker(\deg)$。
+（实际上 $\Im\partial=\Ker\deg$，因 $\Im\partial\subset\Ker\deg$ 显然。）
+\end{remark}
+
+\begin{definition}[$1$-循环、$1$-下同调]
+$Z_1(X):=\Ker\partial$（闭链）。$c\sim c'$（在 $Z_1$ 中）：$\int_c\omega=\int_{c'}\omega$
+对所有闭 $\omega\in\Ecal^1(X)$。
+$H_1(X):=Z_1(X)/\sim$。（紧时 $H_1(X)\cong\Z^{2g}$ 由 Poincaré 对偶。）
+\end{definition}
+
+\begin{theorem}[Abel 定理]\label{thm:abel}
+$X$ 紧 Riemann 面，$D\in\Div(X)$，$\deg D=0$。$D$ 是主除子（即 $\exists f\in\Mscr(X)$, $(f)=D$）
+$\Leftrightarrow$ $\exists c\in C_1(X)$，$\partial c=D$，
+\[\int_c\omega=0,\quad\forall\omega\in\Omega(X).\]
+\end{theorem}
+
+\begin{remark}[陈述的几何意义]
+$\deg D=0$ 给出 $D=\partial c$ 这种连接「正部到负部」的曲线$c$ 存在。条件
+$\int_c\omega=0$ 是\emph{周期约束}：$c$ 沿 $\Omega(X)$ 给的所有「全纯」积分都消失。
+$\Omega(X)$ 维数 $g\Rightarrow$ 这是 $g$ 条 $\C$-线性约束。
+（注意 $c$ 不唯一——任意闭链可加；条件「存在某个 $c$ 使 $\int_c\omega=0$」即
+$D$ 是 $\partial$ 的像 $\bmod$ $\int=0$ 的子群。）
+\end{remark}
+
+\section{弱解的构造（$\Leftarrow$ 方向核心引理）}
+
+\begin{lemma}[局部弱解 + 积分公式]\label{thm:weak-solution}
+$X$ Riemann 面，$c$ 一条曲线，$U\supset c$ 相对紧邻域。
+存在 $\partial c$ 的弱解 $f$ 使
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $f|_{X\setminus U}\equiv 1$；
+\item $\int_c\omega=\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega$, $\forall$ 闭 $\omega\in\Ecal^1(X)$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{第 1 步：$U$ 是单位圆盘的情形.}
+$(U,z)$ 坐标，$z(U)=\Delta$，$c\subset U$，端点 $a=c(0),b=c(1)$。
+$r<1$ 使 $c\subset\overline{\Delta_r}$。$\log\frac{z-b}{z-a}$ 在 $\{r<|z|<1\}$ 上有单值分支
+（环面 $\pi_1(\Delta\setminus\{a,b\})$ 投到 $\Delta\setminus\overline{\Delta_r}$ 是 $0$）。
+取 $r<r'<1$ 与 $\psi\in C_0^\infty(\Delta_{r'})$，$\psi|_{\overline{\Delta_r}}=1$。
+
+\[f:=\begin{cases}\exp\bigl(\psi\log\frac{z-b}{z-a}\bigr),&r<|z|<1,\\
+\frac{z-b}{z-a},&|z|\le r,\\
+1,&X\setminus U.\end{cases}\]
+
+直接核对 $f$ 是 $\partial c=b-a$ 的弱解（$a$ 处一阶零点 $z-b\ne 0$，
+$b$ 处？应为 $b$ 处一阶零点；$a$ 处一阶极点。重新核对：$\frac{z-b}{z-a}$ 在 $z=a$ 处分母零
+$\Rightarrow$ 极点（$D(a)=-1$），$z=b$ 处分子零 $\Rightarrow$ 零点（$D(b)=+1$），与
+$\partial c=b-a$ 符合）。$f$ 在 $\{r<|z|<1\}$ 与 $|z|\le r$ 上由 $\psi=1$ 处一致。
+$\{r'<|z|<1\}$ 上 $\psi=0$ 给 $f=e^0=1$，与 $X\setminus U$ 处 $1$ 相容。
+
+\textbf{积分公式核对.} $\omega\in\Ecal^1(X)$ 闭。在 $\overline{\Delta_{r'}}$ 上
+Poincaré 给 $h\in\Ecal(\Delta_{r''})$（$r'<r''<1$），$dh=\omega$。截断
+$\chi\in C_0^\infty(\Delta_{r''})$，$\chi|_{\overline{\Delta_{r'}}}=1$。$g:=\chi h\in\Ecal(X)$
+（紧支集 $\subset\Delta_{r''}$）。
+
+$dg=\omega$ 于 $\overline{\Delta_{r'}}$。$\Supp(df/f)\subset\overline{\Delta_{r'}}$
+（$|z|>r'$ 处 $f\equiv 1$）。故
+\[\int_X\frac{df}{f}\wedge\omega=\int_X\frac{df}{f}\wedge dg
+\overset{\text{\autoref{lem:integral-formula}}}{=}2\pi i\bigl(g(b)-g(a)\bigr)=2\pi i\int_c dg=2\pi i\int_c\omega.\]
+
+\textbf{第 2 步：一般 $c$.}
+分割 $0=t_0<\dots<t_n=1$ 使 $c_j:=c|_{[t_{j-1},t_j]}\subset U_j$ 单位圆坐标邻域。
+第 1 步给 $f_j$ 是 $\partial c_j$ 的弱解，$f_j|_{X\setminus U_j}=1$。$f:=\prod_j f_j$ 是 $\sum\partial c_j=\partial c$ 的弱解，
+$f|_{X\setminus U}=1$，且 $\frac{df}{f}=\sum\frac{df_j}{f_j}$ 给积分公式相加。
+\end{proof}
+
+\section{Abel 定理证明}
+
+\begin{proof}[\autoref{thm:abel} $\Leftarrow$ 方向]
+$c=\sum n_jc_j$，$\partial c=D$，$\int_c\omega=0,\forall\omega\in\Omega(X)$。
+
+\textbf{第 1 步：弱解的乘积.} \autoref{thm:weak-solution} 给 $f_j$ 是 $\partial c_j$ 的弱解。
+$f:=\prod_j f_j^{n_j}$ 是 $\partial c=D$ 的弱解，且
+\[\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega=\sum_j n_j\int_{c_j}\omega=\int_c\omega,
+\quad\forall\text{ 闭 }\omega\in\Ecal^1(X).\]
+
+\textbf{第 2 步：把弱解修成强解.}
+对 $\omega\in\Omega(X)$，
+\[0=\int_c\omega=\frac{1}{2\pi i}\int_X\frac{df}{f}\wedge\omega
+=\frac{1}{2\pi i}\int_X\frac{d''f}{f}\wedge\omega.\]
+（$\frac{d'f}{f}\wedge\omega\in\Ecal^{(2,0)}=0$。）
+\autoref{prop:dlog} 给 $\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$，
+\autoref{cor:dbar-solvability}（第九章）给 $g\in\Ecal(X)$，$d''g=\frac{d''f}{f}$。
+
+$F:=e^{-g}\cdot f$。由 \autoref{def:weak} 与 $e^{-g}$ 全局光滑非零，$F$ 也是 $D$ 的弱解。
+$X_D$ 上：
+\[d''F=-e^{-g}d''g\cdot f+e^{-g}d''f=e^{-g}(d''f-d''g\cdot f)=e^{-g}\bigl(d''f-\frac{d''f}{f}\cdot f\bigr)=0.\]
+故 $F\in\Ocal(X_D)$，$F$ 是 $D$ 的强解。
+\end{proof}
+
+\begin{proof}[\autoref{thm:abel} $\Rightarrow$ 方向（取道分歧覆盖 $X\to\PP^1$）]
+$f$ 是 $D$ 的解，$f\colon X\to\PP^1$ 分歧全纯覆盖。$a_1,\dots,a_r$ 分歧点。
+$y_j=f(a_j)$，$Y:=\PP^1\setminus\{y_1,\dots,y_s\}$。
+
+\textbf{第 1 步：push-down.} $\omega\in\Omega(X)$。$y\in Y$ 邻域 $V$，$f^{-1}(V)=\bigsqcup_k U_k$，
+$f|_{U_k}\colon U_k\to V$ 双全纯，$\varphi_k:=(f|_{U_k})^{-1}$。$f_*\omega|_V:=\sum_k\varphi_k^*\omega$。
+良定，$f_*\omega\in\Omega(Y)$。
+
+\textbf{第 2 步：$f_*\omega$ 在分歧点处可去.}
+$y_1$ 处分歧点 $a_1,\dots,a_{r'}$。坐标 $z$ 在 $a_1$，$\zeta$ 在 $y_1$，$f$ 写为 $\zeta=z^{n_1}$。
+$\omega=z^m dz$（Taylor 项足以）。$\varphi_1,\dots,\varphi_{n_1}$ 是 $z^{n_1}=\zeta$ 的根。
+牛顿恒等式（用于 $\sum\varphi_k^l$）：取 $\varepsilon\gg\delta$，$|\zeta|<\delta$，
+\begin{align*}
+\sum_{k=1}^{n_1}\varphi_k(\zeta)^l
+&=\frac{1}{2\pi i}\oint_{|z|=\varepsilon}\frac{z^l\partial_z(z^{n_1}-\zeta)}{z^{n_1}-\zeta}dz
+=\frac{n_1}{2\pi i}\oint\frac{z^{l+n_1-1}}{z^{n_1}-\zeta}dz\\
+&=\frac{n_1}{2\pi i}\oint z^{l-1}\sum_{j\ge 0}\Bigl(\frac{\zeta}{z^{n_1}}\Bigr)^j dz\in\Ocal_0(\zeta),
+\end{align*}
+（仅留 $z^{-1}$ 项贡献，是 $\zeta^{(l/n_1)\text{阶}}$ 的全纯函数）。故
+\[\sum_{k=1}^{n_1}\varphi_k^*\omega=\sum_k\varphi_k^m d\varphi_k=\frac{1}{m+1}d\Bigl(\sum_k\varphi_k^{m+1}\Bigr)\]
+全纯延拓过 $\zeta=0$。Taylor 展开 $\omega=\sum_m a_mz^m dz$ 收敛求和。
+
+\textbf{第 3 步：$f_*\omega\in\Omega(\PP^1)=0$.}
+$\PP^1$ 上无非零全纯 $1$-形式（$g(\PP^1)=0$）。故 $f_*\omega\equiv 0$。
+
+\textbf{第 4 步：$\int_c\omega=0$.}
+取 $\gamma\colon[0,1]\to\PP^1$，$\gamma(0)=\infty$（$f$ 极点），$\gamma(1)=0$（$f$ 零点），
+$\gamma|_{(0,1)}\subset Y$。$f^{-1}(\gamma)=c_1+\dots+c_n=:c$，$\partial c=D$。
+\[\int_c\omega=\sum_k\int_{c_k}\omega=\sum_k\int_\gamma\varphi_k^*\omega=\int_\gamma f_*\omega=0.\qedhere\]
+\end{proof}
+
+\begin{remark}[Oka 原理预告]
+$\Rightarrow$ 方向走的「构造曲线 + 积分消失」事实上是「$D$ 主除子 $\Rightarrow$
+有自然的 $c=f^{-1}(\gamma)$」的几何具体化。$\Leftarrow$ 方向真正用了 Hodge
+（$\dbar$ 可解）——这就是\emph{Oka 原理}：「拓扑 + $\dbar$-理论 $=$ 全纯」。
+\end{remark}
+
+\section{应用：环面与 Abel--Jacobi 映射}
+
+\begin{proposition}[环面 Abel]\label{prop:torus-abel}
+$\Gamma=\Z\gamma_1+\Z\gamma_2$，$X=\C/\Gamma$，$P$ 基本平行四边形。
+$a_1,\dots,a_n,b_1,\dots,b_n\in P$。
+存在 $\Gamma$-双周期亚纯函数以 $a_j$ 为零点、$b_j$ 为极点 $\Leftrightarrow$
+$\sum_j(a_j-b_j)\in\Gamma$。
+\end{proposition}
+
+\begin{proof}
+$\pi\colon\C\to\C/\Gamma$。$D=\sum\pi a_j-\sum\pi b_j$，$\deg D=0$。
+$c_j:=[a_j,b_j]$（$\C$ 中线段），$c:=\sum\pi c_j$，$\partial c=D$。
+$\Omega(X)=\C\cdot\omega$，$\omega\leftarrow dz$。
+\[\int_c\omega=\sum_j\int_{c_j}dz=\sum_j(b_j-a_j).\]
+\autoref{thm:abel}：$D$ 主 $\Leftrightarrow$ $\sum(b_j-a_j)=0\bmod\Gamma$（即 $\in\Gamma$，
+注意 $c$ 可由不同提升给出，差落入 $\Gamma$，故约束在 $\Gamma$ 内成立即可）。
+\end{proof}
+
+\begin{definition}[Jacobi 簇与 Abel--Jacobi 映射]\label{def:Jacobi}
+$X$ 紧亏格 $g\ge 1$。$\omega_1,\dots,\omega_g\in\Omega(X)$ 一组基。
+$c_1,\dots,c_{2g}\in H_1(X,\Z)$ 一组「典范基」（$\Z$-基）。\emph{周期向量}
+\[\gamma_j:=\Bigl(\int_{c_j}\omega_1,\dots,\int_{c_j}\omega_g\Bigr)\in\C^g.\]
+$\Gamma:=\Z\gamma_1+\dots+\Z\gamma_{2g}$ 是 $\C^g\cong\R^{2g}$ 中的格（Riemann
+双线性关系给出格秩 $2g$；本章不证）。\emph{Jacobi 簇}
+$J(X):=\C^g/\Gamma$ 是 $g$ 维复环面。
+
+固定 $a\in X$。\emph{Abel--Jacobi 映射}
+\[j_a\colon X\to J(X),\quad x\mapsto\Bigl[\Bigl(\int_a^x\omega_1,\dots,\int_a^x\omega_g\Bigr)\Bigr].\]
+不依赖路径选取（差为周期，被商掉）。$j_a$ 是全纯映射；$g\ge 1$ 时是\emph{全纯嵌入}。
+\end{definition}
+
+\begin{remark}[Abel 定理的 $J(X)$ 化身]
+扩展 $j_a$ 到除子：$j_a(\sum n_kx_k):=\sum n_k j_a(x_k)$，$\deg=0$ 的除子上良定
+（不依赖 $a$，因 $\sum n_k\cdot j_a(\text{常数})=(\sum n_k)\cdot j_a(\text{常数})=0$）。
+\autoref{thm:abel} 重新读：$D$ 是主除子 $\Leftrightarrow$ $j_a(D)=0\in J(X)$
+（即周期向量 $(\int_c\omega_1,\dots,\int_c\omega_g)\in\Gamma$，$c$ 任一 $\partial c=D$）。
+即 $\Pic^0(X):=\Div^0(X)/\sim_{\text{主}}\cong J(X)$。
+\end{remark}
+
+\begin{remark}[超越 Abel 的预告——Jacobi 反演定理]
+Abel 定理给\emph{单射}：$\Pic^0\hookrightarrow J(X)$。Jacobi 反演定理给\emph{满射}：
+任一 $J(X)$ 的元素由某个 $\deg 0$ 除子实现。两者合起来是 $\Pic^0(X)\cong J(X)$
+作为复 Lie 群（甚至作为代数簇）。本章只到 Abel 单射；满射需 Riemann 双线性关系
++ 计数论证，原讲义未细。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item 弱解：放宽到 $C^\infty$ 的局部单项式因子（\autoref{def:weak}）。
+$\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$（光滑延拓过 $\Supp D$，因 $z^k$ 全纯）。
+\item 弱解的存在与积分公式（\autoref{thm:weak-solution}）：每条曲线 $c$ 的局部
+弱解 $f$ 测试任意闭 $\omega$ 给 $\int_c\omega$。
+\item Abel 定理（\autoref{thm:abel}）：$D$ 主 $\Leftrightarrow$ $\partial c=D$ 与
+$\int_c\omega=0,\forall\omega\in\Omega(X)$ 同时成立。
+\item $\Leftarrow$ 用 Hodge $\dbar$-可解（\autoref{cor:dbar-solvability}）把弱解
+$f$ 修成 $F=e^{-g}f$，$\dbar F=0$，强解。
+\item $\Rightarrow$ 用 push-down $f_*\omega$：$\PP^1$ 上无非零全纯 1-形式
+$\Rightarrow$ $\int_c\omega=\int_\gamma f_*\omega=0$。
+\item 应用：环面 $\sum(a_j-b_j)\in\Gamma$（\autoref{prop:torus-abel}）。
+\item Jacobi 簇 $J(X)=\C^g/\Gamma$ 与 Abel--Jacobi 映射 $j_a$，$\Pic^0(X)\hookrightarrow J(X)$（\autoref{def:Jacobi}）。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+Abel 定理把「$D$ 是否主除子」翻译成两个独立问题：
+\begin{itemize}[leftmargin=*]
+\item \emph{拓扑}：$D=\partial c$ 即 $\deg D=0$；
+\item \emph{周期}：$\int_c\omega=0,\forall\omega\in\Omega(X)$ 即 $j_a(D)=0\in J(X)$。
+\end{itemize}
+两个条件分别落在拓扑（边缘算子）与全纯（$\Omega$ 的对偶配对）两个独立结构上，
+合起来才给完整的「主除子」条件。
+
+证明的劳作：
+\begin{itemize}[leftmargin=*]
+\item 弱解构造（\autoref{thm:weak-solution}）是把「曲线」翻译成「光滑函数」的过场，
+  代价小；
+\item 弱解修强解（用 \autoref{cor:dbar-solvability}）借助 Hodge 理论一步完成；
+\item $\Rightarrow$ 用 $\Omega(\PP^1)=0$ 这一基本事实——$\PP^1$ 上无全纯 $1$-形式
+  正是 $g(\PP^1)=0$ 的体现。
+\end{itemize}
+
+\textbf{Abel 定理的最终图景}：紧 R-面 $X$ 的「主除子群」恰是 $J(X)$ 中
+$\deg 0$ 除子像的核，即 $j_a$ 在 $\Div^0$ 上的核。这一图景是后续
+经典代数几何（包括 Riemann theta 函数、theta 散度、Torelli 定理）的入门钥匙。
+
+\end{document}

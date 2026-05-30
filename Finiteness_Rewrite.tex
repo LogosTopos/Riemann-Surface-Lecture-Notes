@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{bm,enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+% 记号
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\scrV}{\mathscr{V}}
+\newcommand{\scrW}{\mathscr{W}}
+\newcommand{\scrA}{\mathscr{A}}
+\newcommand{\scrF}{\mathscr{F}}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Span}{\operatorname{span}}
+\DeclareMathOperator{\dvol}{dV}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem*{notation}{记号}
+
+\title{紧Riemann面上 $H^1(X,\Ocal)$ 的有限性\\\large 经典证明的整理与现代PDE视角的补充}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+本笔记重写《Riemann Surface I》中关于紧Riemann面上
+$\dim_\C H^1(X,\Ocal)<\infty$ 的有限性定理。第一部分整理 Cartan--Serre 风格的
+\v{C}ech--$L^2$ 经典证明：从 Banach 开映射定理出发，经 Bergman 不等式与
+$L^2$-Schwarz 引理，证明紧 Riemann 面的第一上同调维数有限。第二部分补充
+一个偏 PDE 的现代证明：把 $H^1(X,\Ocal)$ 表示成 $\dbar$ 上同调
+$\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$，再用 Hodge--Kodaira 分解将其等同于
+$\dbar^*$-调和 $(0,1)$-形式空间 $\mathcal{H}^{0,1}$，最后由 G\r{a}rding
+椭圆估计与 Rellich--Kondrachov 紧嵌入推得 $\dim\mathcal{H}^{0,1}<\infty$。
+\end{abstract}
+
+\section{准备与目标}\label{sec:setup}
+
+设 $X$ 是 Riemann 面，$\Ocal$ 表示其上的全纯函数层，$\Ecal$ 表示光滑函数层，
+$\Ecal^{(p,q)}$ 表示 $(p,q)$-型光滑微分形式层。本节固定记号并陈述目标。
+
+\begin{notation}
+对 $X$ 的开覆盖 $\scrU=\{U_i\}_{i\in I}$ 与层 $\scrF$，用
+$Z^1(\scrU,\scrF), B^1(\scrU,\scrF), H^1(\scrU,\scrF)$ 记 \v{C}ech 的
+1-闭链、1-上边缘、1-上同调。\v{C}ech 上同调
+$H^1(X,\scrF):=\varinjlim_{\scrU}H^1(\scrU,\scrF)$ 取所有开覆盖的正向极限。
+$\delta\colon C^0\to C^1$ 是上边界算子 $\delta(f_i)_i=(f_i-f_j)_{i,j}$。
+对开集 $V,U$ 写 $V\Subset U$ 表示 $\overline V$ 紧含于 $U$；对覆盖
+$\scrV=\{V_i\}, \scrU=\{U_i\}$（同指标集），写 $\scrV\Subset\scrU$ 表示
+$V_i\Subset U_i$ 对每个 $i$ 成立。
+\end{notation}
+
+\begin{theorem}[有限性定理]\label{thm:main}
+设 $X$ 是紧 Riemann 面。则
+\[\dim_\C H^1(X,\Ocal)<\infty.\]
+此维数即 $X$ 的（解析）亏格 $g$。
+\end{theorem}
+
+\paragraph{证明的逻辑骨架（经典版）.}
+原文献的证明走如下三层结构。整理的关键是把它们彻底解耦：
+\begin{enumerate}[label=(L\arabic*)]
+\item \emph{分析层.} Banach 开映射定理 + Bergman 不等式 + $L^2$-Schwarz
+  引理。这一层只关心 $\C$ 中圆盘上的全纯 $L^2$ 函数。
+\item \emph{覆盖层.} 对四层嵌套坐标圆盘覆盖
+  $\scrW\Subset\scrV\Subset\scrU\Subset\scrU^*$，证明限制
+  $H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)$ 的像有限维。
+\item \emph{几何层.} 由 Leray + Dolbeault，把 (L2) 的有限维结论从覆盖
+  转到开集对 $Y_1\Subset Y_2$。取 $Y_1=Y_2=X$ 即得 \autoref{thm:main}。
+\end{enumerate}
+
+\paragraph{原文记号上的几处混乱与本文的处理.}
+为方便读者对照原讲义，澄清如下：
+\begin{itemize}[leftmargin=*]
+\item 原文在范数 $\|\cdot\|_{L^2(\scrB)}$ 中混用了未定义的 $\scrB$；该处实际
+  应当是已经引入的 $\scrV$。本文统一为 $\scrV$。
+\item 原文 Hilbert 空间 $H$ 的范数定义把 $\xi$ 的指标写成 $\scrB$、把
+  $\eta$ 的范数写成 $L^2(B)$。前者应为 $\scrV$，后者应为 $\scrW$。
+\item 原文核心迭代引理同时使用 $\xi_\nu\in A$ 与 $\xi\in Z^1$ 两个相同字母，
+  极易混淆。本文把迭代变量改记为 $\alpha_\nu\in A$、整体输入记为
+  $\xi\in Z^1$。
+\item 原文对 Hilbert 子空间的闭性、$A^\perp$ 的有限维性、几何级数的
+  收敛性等步骤一笔带过；本文按需补足，但坚持不把这些步骤膨胀成主线。
+\end{itemize}
+
+\section{经典证明：从开映射定理到 $\dim H^1(X,\Ocal)<\infty$}\label{sec:classical}
+
+\subsection{分析层：Bergman 不等式与 $L^2$-Schwarz 引理}
+
+\begin{proposition}[开映射定理的标准推论]\label{prop:open}
+设 $E,F$ 是 Banach 空间，$T\colon E\to F$ 连续线性满射。存在常数
+$C>0$ 使得对每个 $y\in F$ 都存在 $x\in E$ 满足 $Tx=y$ 且 $\|x\|\le C\|y\|$。
+\end{proposition}
+
+\begin{proof}
+由 Banach 开映射定理，$T$ 是开映射，故存在 $\varepsilon>0$ 使
+$T(B_E(0,1))\supset B_F(0,\varepsilon)$。对 $y\ne 0$，
+$y':=\tfrac{\varepsilon}{2}\tfrac{y}{\|y\|}\in B_F(0,\varepsilon)$，
+取 $x'\in B_E(0,1)$ 使 $Tx'=y'$，令 $x:=\tfrac{2\|y\|}{\varepsilon}x'$，
+即得 $Tx=y$ 与 $\|x\|\le \tfrac{2}{\varepsilon}\|y\|$。
+\end{proof}
+
+\begin{definition}\label{def:bergman}
+设 $D\subset\C$ 是开集，$L^2(D):=\{f\colon\int_D|f|^2<\infty\}$，
+\emph{Bergman 空间} $A^2(D):=\Ocal(D)\cap L^2(D)$。对 $r>0$ 记
+$D_r:=\{z\in D\colon d(z,\partial D)>r\}$。
+\end{definition}
+
+\begin{lemma}[Bergman 不等式]\label{lem:bergman}
+$\forall f\in A^2(D), \forall r>0$，
+\[\|f\|_{L^\infty(D_r)}\le \frac{1}{\sqrt{\pi}\,r}\|f\|_{L^2(D)}.\]
+\end{lemma}
+
+\begin{proof}
+对 $a\in D_r$，圆盘 $\Delta(a,r)\subset D$。$|f|^2$ 次调和，故由次调和函数
+均值不等式 $|f(a)|^2\le \tfrac{1}{\pi r^2}\int_{\Delta(a,r)}|f|^2\le
+\tfrac{1}{\pi r^2}\|f\|_{L^2(D)}^2$。
+\end{proof}
+
+\begin{corollary}\label{cor:bergman-closed}
+$A^2(D)$ 是 $L^2(D)$ 的闭子空间，因此本身是 Hilbert 空间。
+\end{corollary}
+
+\begin{proof}
+设 $f_n\in A^2(D)$，$f_n\to f$ 于 $L^2(D)$。由 \autoref{lem:bergman}，
+$\{f_n\}$ 在每个 $D_r$ 上一致 Cauchy，故内闭一致收敛到一全纯函数 $g$。
+由 $L^2$ 极限唯一性 $f=g$ a.e.，故 $f\in A^2(D)$。
+\end{proof}
+
+\begin{lemma}[$L^2$-Schwarz 引理]\label{lem:l2schwarz}
+设 $D'\Subset D\subset\C$ 是开集。$\forall \varepsilon>0$，存在余维有限
+的闭子空间 $A\subset A^2(D)$ 使得
+\[\|f\|_{L^2(D')}\le \varepsilon\,\|f\|_{L^2(D)},\qquad \forall f\in A.\]
+\end{lemma}
+
+\begin{proof}
+$\overline{D'}\subset D$ 紧，由 Heine--Borel 取 $a_1,\dots,a_k\in
+\overline{D'}$ 与 $r>0$ 使得：
+(i) $\Delta(a_j,r)\Subset D, 1\le j\le k$；
+(ii) $\overline{D'}\subset\bigcup_{j=1}^k\Delta(a_j,r/2)$。
+
+取整数 $n$ 使 $k/2^{n+1}<\varepsilon$，定义闭子空间
+\[A:=\bigl\{f\in A^2(D)\colon \ord_{a_j}f\ge n,\ 1\le j\le k\bigr\}.\]
+$A^\perp$ 包含于 $\bigcup_j\{f\colon\ord_{a_j}f<n\}$ 张成的有限维空间，
+故 $\dim A^\perp\le kn<\infty$。
+
+对 $f\in A$，在 $a_j$ 处 Taylor 展开 $f(z)=\sum_{\nu\ge n}c_\nu(z-a_j)^\nu$。
+极坐标计算给出
+\[\int_{\Delta(a_j,\rho)}|f|^2 = \pi\sum_{\nu\ge n}|c_\nu|^2\frac{\rho^{2\nu+2}}{\nu+1},\]
+所以 $\|f\|_{L^2(\Delta(a_j,r/2))}\le \tfrac{1}{2^{n+1}}
+\|f\|_{L^2(\Delta(a_j,r))}$。求和并用 (ii)：
+\[\|f\|_{L^2(D')}\le \sum_j \|f\|_{L^2(\Delta(a_j,r/2))}
+\le \tfrac{1}{2^{n+1}}\sum_j\|f\|_{L^2(\Delta(a_j,r))}
+\le \tfrac{k}{2^{n+1}}\|f\|_{L^2(D)}<\varepsilon\|f\|_{L^2(D)}.\qedhere\]
+\end{proof}
+
+\subsection{覆盖层：$L^2$-上同调与有限维像}
+
+\begin{definition}[$L^2$ \v{C}ech 复形]\label{def:l2cech}
+设 $\scrU^*=\{U_i^*\}_{i=1}^n$ 为 $X$ 上有限个坐标圆盘覆盖（$z_i(U_i^*)\subset\C$
+为圆盘），$\scrU=\{U_i\}_{i=1}^n$ 满足 $U_i\subset U_i^*$。
+对 $\eta=(f_i)\in C^0(\scrU,\Ocal)$ 与 $\xi=(f_{ij})\in C^1(\scrU,\Ocal)$，
+通过坐标 $z_i$ 把 $f_i, f_{ij}$ 拉回到 $\C$ 上的开集后，定义
+\[\|\eta\|_{L^2(\scrU)}^2:=\sum_i\|f_i\|^2_{L^2(U_i)},\quad
+\|\xi\|_{L^2(\scrU)}^2:=\sum_{i,j}\|f_{ij}\|^2_{L^2(U_i\cap U_j)}.\]
+记 $C^q_{(2)}(\scrU,\Ocal):=C^q(\scrU,\Ocal)\cap L^2$，
+$Z^1_{(2)}(\scrU,\Ocal):=Z^1(\scrU,\Ocal)\cap L^2$。它们是 Hilbert 空间
+（由 \autoref{cor:bergman-closed}）。
+\end{definition}
+
+\begin{remark}[$L^2$-Schwarz 在覆盖层的版本]\label{rem:l2schwarz-cover}
+设 $\scrV\Subset\scrU$。对每个 $i$ 与每对 $(i,j)$，把 \autoref{lem:l2schwarz}
+应用于嵌入 $V_i\cap V_j\Subset U_i\cap U_j$，再做有限直和，立得：
+$\forall\varepsilon>0$ 存在余维有限的闭子空间 $A\subset Z^1_{(2)}(\scrU,\Ocal)$
+使得 $\|\zeta\|_{L^2(\scrV)}\le \varepsilon\|\zeta\|_{L^2(\scrU)},
+\forall\zeta\in A$。
+\end{remark}
+
+\begin{lemma}[一步估计]\label{lem:one-step}
+设 $\scrW\Subset\scrV\Subset\scrU\Subset\scrU^*$（同指标四层嵌套，
+$\scrU^*$ 各 $U_i^*$ 是坐标圆盘）。存在常数 $C>0$ 使得对
+任何 $\xi\in Z^1_{(2)}(\scrV,\Ocal)$，存在
+$\zeta\in Z^1_{(2)}(\scrU,\Ocal)$ 与 $\eta\in C^0_{(2)}(\scrW,\Ocal)$，
+满足 $\zeta|_\scrW=\xi|_\scrW+\delta\eta$ 以及
+\[\max\bigl\{\|\zeta\|_{L^2(\scrU)},\|\eta\|_{L^2(\scrW)}\bigr\}
+\le C\,\|\xi\|_{L^2(\scrV)}.\]
+\end{lemma}
+
+\begin{proof}
+\textbf{(i) 存在性（用光滑分割 + Dolbeault）}.
+$\xi=(f_{ij})\in Z^1(\scrV,\Ocal)\subset Z^1(\scrV,\Ecal)$。由 $H^1(\scrV,\Ecal)=0$，
+存在 $g_i\in\Ecal(V_i)$ 使 $f_{ij}=g_i-g_j$。由 $\dbar f_{ij}=0$ 得
+$\dbar g_i=\dbar g_j$ 于 $V_i\cap V_j$，故粘合得到光滑 $(0,1)$-形式
+$\omega\in\Ecal^{(0,1)}(|\scrV|)$，$|\scrV|:=\bigcup V_i$。
+
+取截断 $\psi\in\Ecal(|\scrU^*|)$，$\supp\psi\subset|\scrV|$，
+$\psi\equiv 1$ 于某邻域 $\supset|\scrW|$。则 $\psi\omega\in
+\Ecal^{(0,1)}(|\scrU^*|)$，且 $\psi\omega=\omega$ 于 $|\scrW|$ 的某邻域。
+
+每个 $U_i^*$ 是坐标圆盘，由 Dolbeault 引理存在 $h_i\in\Ecal(U_i^*)$ 使
+$\dbar h_i=\psi\omega$ 于 $U_i^*$。在 $U_i^*\cap U_j^*$ 上
+$\dbar(h_i-h_j)=0$，故 $F_{ij}:=h_i-h_j\in\Ocal(U_i^*\cap U_j^*)$。
+取 $\zeta:=(F_{ij}|_{U_i\cap U_j})\in Z^1(\scrU,\Ocal)$。
+在 $W_i$ 上 $\dbar h_i=\omega=\dbar g_i$，故 $h_i-g_i\in\Ocal(W_i)$；
+定义 $\eta:=((g_i-h_i)|_{W_i})\in C^0(\scrW,\Ocal)$。直接验算：
+\[F_{ij}-f_{ij}=(h_i-h_j)-(g_i-g_j)=(h_i-g_i)-(h_j-g_j),\]
+即 $\zeta|_\scrW-\xi|_\scrW=-\delta\eta$。换号即得需要的等式
+$\zeta=\xi+\delta\eta$ 于 $\scrW$（吸收 $\eta\mapsto -\eta$）。
+
+注意 $L^2$ 性：$\xi\in L^2$，$\zeta$ 由 $h_i-h_j\in\Ocal(U_i^*\cap U_j^*)$
+限制到 $U_i\cap U_j\Subset U_i^*\cap U_j^*$，由 \autoref{lem:bergman}
+得到 $L^2$；类似地 $\eta=g_i-h_i\in\Ocal(W_i)\cap L^2(W_i)$。
+
+\textbf{(ii) 模长估计（用开映射定理）}. 考虑 Hilbert 空间
+\[H:=Z^1_{(2)}(\scrU,\Ocal)\times Z^1_{(2)}(\scrV,\Ocal)\times C^0_{(2)}(\scrW,\Ocal)\]
+配以范数 $\|(\zeta,\xi,\eta)\|_H^2:=\|\zeta\|_{L^2(\scrU)}^2
++\|\xi\|_{L^2(\scrV)}^2+\|\eta\|_{L^2(\scrW)}^2$，以及子集
+\[L:=\bigl\{(\zeta,\xi,\eta)\in H\colon \zeta|_\scrW=\xi|_\scrW+\delta\eta\bigr\}.\]
+$L$ 是 $H$ 的闭子空间：等式 $\zeta|_\scrW-\xi|_\scrW=\delta\eta$ 中
+两侧均为 $L^2(W_i\cap W_j)$ 的连续线性投影，由 Bergman 不等式
+\autoref{lem:bergman} 这些投影连续，故 $L$ 闭。$L$ 配子空间范数
+仍是 Hilbert 空间。
+
+投影 $\pi\colon L\to Z^1_{(2)}(\scrV,\Ocal),\,(\zeta,\xi,\eta)\mapsto\xi$
+连续线性。由 (i)，$\pi$ 满。由 \autoref{prop:open}，存在 $C>0$ 使得
+对每个 $\xi\in Z^1_{(2)}(\scrV,\Ocal)$ 都存在
+$(\zeta,\xi,\eta)\in L$ 满足 $\|(\zeta,\xi,\eta)\|_H\le C\|\xi\|_{L^2(\scrV)}$。
+此即所求估计。
+\end{proof}
+
+\begin{lemma}[迭代有限维引理]\label{lem:iter}
+在 \autoref{lem:one-step} 的条件下，存在有限维子空间
+$S\subset Z^1_{(2)}(\scrU,\Ocal)$ 使得对任何 $\xi\in Z^1(\scrU,\Ocal)$，
+存在 $\sigma\in S$ 与 $\eta\in C^0_{(2)}(\scrW,\Ocal)$ 满足
+$\sigma=\xi+\delta\eta$ 于 $\scrW$。换言之，限制映射
+$H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)$ 的像维数不超过 $\dim S$，特别有限。
+\end{lemma}
+
+\begin{proof}
+设 $C$ 为 \autoref{lem:one-step} 的常数。由 \autoref{rem:l2schwarz-cover}，
+对 $\varepsilon:=\tfrac{1}{2C}$ 取余维有限闭子空间
+$A\subset Z^1_{(2)}(\scrU,\Ocal)$，使
+\[\|\alpha\|_{L^2(\scrV)}\le \varepsilon\|\alpha\|_{L^2(\scrU)},
+\quad\forall\alpha\in A.\]
+令 $S:=A^\perp\subset Z^1_{(2)}(\scrU,\Ocal)$；$\dim S=\codim A<\infty$。
+
+\textbf{迭代构造}. 给定 $\xi\in Z^1(\scrU,\Ocal)$。由
+$\scrV\Subset\scrU$ 与 \autoref{lem:bergman}，$M:=\|\xi\|_{L^2(\scrV)}<\infty$。
+
+由 \autoref{lem:one-step} 应用于 $\xi|_\scrV$：取
+$\zeta_0\in Z^1_{(2)}(\scrU,\Ocal)$，$\eta_0\in C^0_{(2)}(\scrW,\Ocal)$，
+$\zeta_0=\xi+\delta\eta_0$ 于 $\scrW$，$\|\zeta_0\|_{L^2(\scrU)}\le CM$，
+$\|\eta_0\|_{L^2(\scrW)}\le CM$。正交分解
+$\zeta_0=\alpha_0+\sigma_0\in A\oplus A^\perp$。
+
+归纳地，假设已造出 $\zeta_\nu, \alpha_\nu, \sigma_\nu, \eta_\nu$ 满足
+\begin{align*}
+& \zeta_\nu = \alpha_{\nu-1}+\delta\eta_\nu\ \text{于}\ \scrW,\quad
+  \zeta_\nu=\alpha_\nu\oplus\sigma_\nu,\\
+& \|\zeta_\nu\|_{L^2(\scrU)}\le CM/2^\nu,\quad
+  \|\eta_\nu\|_{L^2(\scrW)}\le CM/2^\nu.
+\end{align*}
+由 $\alpha_\nu\in A$ 及 $\|\alpha_\nu\|_{L^2(\scrU)}\le\|\zeta_\nu\|\le CM/2^\nu$，
+\[\|\alpha_\nu\|_{L^2(\scrV)}\le\varepsilon\|\alpha_\nu\|_{L^2(\scrU)}
+\le \tfrac{M}{2^{\nu+1}}.\]
+对 $\alpha_\nu|_\scrV$ 再用 \autoref{lem:one-step}：得
+$\zeta_{\nu+1}\in Z^1_{(2)}(\scrU,\Ocal)$，
+$\eta_{\nu+1}\in C^0_{(2)}(\scrW,\Ocal)$，
+$\zeta_{\nu+1}=\alpha_\nu+\delta\eta_{\nu+1}$ 于 $\scrW$，
+$\|\zeta_{\nu+1}\|_{L^2(\scrU)},\|\eta_{\nu+1}\|_{L^2(\scrW)}
+\le C\|\alpha_\nu\|_{L^2(\scrV)}\le CM/2^{\nu+1}$。
+正交分解 $\zeta_{\nu+1}=\alpha_{\nu+1}\oplus\sigma_{\nu+1}$ 闭合归纳。
+
+\textbf{求和取极限}. 把递推式相加：
+\[\sum_{\nu=0}^N(\alpha_\nu+\sigma_\nu)=\xi
++\delta\Bigl(\sum_{\nu=0}^N\eta_\nu\Bigr)+\sum_{\nu=1}^N\alpha_{\nu-1}
+\quad(\text{均于}\ \scrW),\]
+即 $\zeta_N+\sum_{\nu=0}^{N-1}\sigma_\nu=\xi
++\delta\bigl(\sum_{\nu=0}^N\eta_\nu\bigr)$ 于 $\scrW$（将
+$\zeta_\nu$ 拆为 $\alpha_\nu+\sigma_\nu$ 后相消）。
+当 $N\to\infty$，$\zeta_N\to 0$ 于 $L^2(\scrU)$；几何级数
+$\sum\|\sigma_\nu\|\le\sum CM/2^\nu<\infty$ 与
+$\sum\|\eta_\nu\|<\infty$ 给出 $L^2$ 收敛极限
+\[\sigma:=\sum_{\nu\ge 0}\sigma_\nu\in S,\quad
+\eta:=\sum_{\nu\ge 0}\eta_\nu\in C^0_{(2)}(\scrW,\Ocal),\]
+满足 $\sigma=\xi+\delta\eta$ 于 $\scrW$。
+
+\textbf{结论}. 限制映射 $H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)$，
+$[\xi]\mapsto[\xi|_\scrW]=[\sigma|_\scrW]$，其像被 $S$ 的像所张成。
+故 $\dim\im\le\dim S<\infty$。
+\end{proof}
+
+\subsection{几何层：从覆盖到开集，再到 $X$}
+
+\begin{theorem}\label{thm:Y1Y2}
+$X$ 为 Riemann 面，$Y_1\Subset Y_2\subset X$ 是开集。则限制映射
+$H^1(Y_2,\Ocal)\to H^1(Y_1,\Ocal)$ 的像维数有限。
+\end{theorem}
+
+\begin{proof}
+取有限个坐标圆盘 $U_1^*,\dots,U_n^*\Subset Y_2$，及更精的圆盘
+$W_i\Subset V_i\Subset U_i\Subset U_i^*$，使
+$Y_1\subset\bigcup_i W_i=:Y'\subset Y'':=\bigcup_i U_i\Subset Y_2$。
+令 $\scrW=\{W_i\}, \scrV=\{V_i\}, \scrU=\{U_i\}, \scrU^*=\{U_i^*\}$，
+满足 $\scrW\Subset\scrV\Subset\scrU\Subset\scrU^*$。
+
+由 \autoref{lem:iter}，$\im\bigl(H^1(\scrU,\Ocal)\to H^1(\scrW,\Ocal)\bigr)$
+有限维。每个 $U_i, W_i$ 解析同构于 $\C$ 中圆盘，故
+$H^1(U_i,\Ocal)=H^1(W_i,\Ocal)=0$（详见原讲义关于圆盘上 $\dbar$ 可解的
+Dolbeault 结果）。由 Leray 定理，
+$H^1(Y'',\Ocal)\cong H^1(\scrU,\Ocal)$，
+$H^1(Y',\Ocal)\cong H^1(\scrW,\Ocal)$。故
+$\im\bigl(H^1(Y'',\Ocal)\to H^1(Y',\Ocal)\bigr)$ 有限维。
+
+限制映射有交换图
+\[H^1(Y_2,\Ocal)\to H^1(Y'',\Ocal)\to H^1(Y',\Ocal)\to H^1(Y_1,\Ocal),\]
+中间一步像有限维，故全合成像也有限维。
+\end{proof}
+
+\begin{corollary}\label{cor:main}
+$X$ 紧 Riemann 面，则 $\dim_\C H^1(X,\Ocal)<\infty$。
+\end{corollary}
+
+\begin{proof}
+$X$ 紧，故 $X\Subset X$。在 \autoref{thm:Y1Y2} 中取 $Y_1=Y_2=X$，限制
+为恒同，故像 $=H^1(X,\Ocal)$ 有限维。
+\end{proof}
+
+\paragraph{评注.}
+经典证明的关键结构很短：
+(1) Bergman 不等式把 $L^2$ 全纯函数关进 Hilbert 框架；
+(2) $L^2$-Schwarz 引理给出一个余维有限的“吸收子空间” $A$，使得在 $A$ 上
+范数从 $\scrU$ 到 $\scrV$ 几何收缩；
+(3) 一步估计（开映射定理 + Dolbeault）允许把闭链改写成 $\scrU$ 上更大
+的代表加上一个 0-上链；
+(4) 几何收缩 + 一步估计 $\Rightarrow$ 几何级数收敛 $\Rightarrow$ 像被
+$A^\perp$（有限维）吸收。其余只是 Leray + Dolbeault 的形式化。
+
+\section{现代视角：$\dbar$ 椭圆理论与 Hodge--Kodaira 分解}\label{sec:modern}
+
+第二个证明的策略：
+\begin{enumerate}[label=(M\arabic*)]
+\item 由 Dolbeault 同构把 $H^1(X,\Ocal)$ 表示成微分形式的商
+  $\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$。
+\item 选 Hermite 度量与共轭算子 $\dbar^*$，引入 Kodaira--Laplace
+  $\Box=\dbar\dbar^*+\dbar^*\dbar$。
+\item 用椭圆正则与 G\r{a}rding 不等式，配 Rellich--Kondrachov 紧嵌入，
+  推出 $\Box$ 在 $L^2_{(0,1)}$ 上的核（即调和形式空间 $\mathcal{H}^{0,1}$）
+  有限维。
+\item Hodge--Kodaira 分解证明 $H^1(X,\Ocal)\cong\mathcal{H}^{0,1}$，
+  从而有限维。
+\end{enumerate}
+
+\subsection{(M1) Dolbeault 同构}
+
+\begin{proposition}[Dolbeault 同构 $p=0,q=1$]\label{prop:dolbeault-iso}
+对任意 Riemann 面 $X$，
+\[H^1(X,\Ocal)\cong \Ecal^{(0,1)}(X)\big/\dbar\Ecal(X).\]
+\end{proposition}
+
+\begin{proof}[证明思路]
+关键的层短正合列为
+\[0\to\Ocal\hookrightarrow\Ecal\xrightarrow{\dbar}\Ecal^{(0,1)}\to 0,\]
+其正合性等价于局部 $\dbar$-Poincar\'e（Dolbeault 引理）。由 $\Ecal$
+是细层（带单位分解），$H^1(X,\Ecal)=0$。把长正合列
+\[\Ecal(X)\xrightarrow{\dbar}\Ecal^{(0,1)}(X)\to H^1(X,\Ocal)\to H^1(X,\Ecal)=0\]
+读出即得。这是原讲义 §正合上同调列的标准结论。
+\end{proof}
+
+故 \autoref{thm:main} 等价于：紧 $X$ 上 $\dim\Ecal^{(0,1)}(X)/\dbar\Ecal(X)<\infty$。
+
+\subsection{(M2) Hermite 度量与 Kodaira--Laplace}
+
+设 $X$ 紧 Riemann 面。取 $X$ 上一个 Hermite 度量 $h$（即 $TX$ 上的
+Hermite 内积，存在性由 $\Ecal$-单位分解给出）。它诱导
+$T^{(1,0)*}X$ 上 Hermite 内积，进而诱导 $(p,q)$-形式束 $\Lambda^{p,q}$
+上的内积。$X$ 紧，配 Riemann 体积形式 $\dvol$，定义 $L^2$ 内积
+\[\langle\alpha,\beta\rangle:=\int_X \langle\alpha,\beta\rangle_h\,\dvol,
+\quad \alpha,\beta\in\Ecal^{(p,q)}(X).\]
+完备化得到 Hilbert 空间 $L^2_{(p,q)}(X)$。
+
+记 $\dbar\colon\Ecal^{(p,q)}\to\Ecal^{(p,q+1)}$，$\dbar^*$ 为它在 $L^2$
+内积下的形式伴随（在光滑形式上由 Hodge $*$ 算子表出）。Kodaira--Laplace
+\[\Box:=\dbar\dbar^*+\dbar^*\dbar\colon\Ecal^{(p,q)}\to\Ecal^{(p,q)}\]
+是二阶线性微分算子。
+
+\begin{proposition}\label{prop:elliptic}
+$\Box$ 是椭圆算子，其主象 $\sigma_2(\Box)(x,\xi)=|\xi|_h^2\cdot\mathrm{Id}$
+对每个非零 $\xi$ 可逆。
+\end{proposition}
+
+\begin{proof}[证明思路]
+局部坐标 $(z=x+iy)$ 下 $\dbar=\tfrac12(\partial_x+i\partial_y)d\bar z\wedge\cdot$。
+直接计算 $\Box$ 主部为 $-\tfrac14\Delta\cdot\mathrm{Id}$（$\Delta$ 为
+通常 Laplace），故椭圆。一般 Hermite 度量下用一阶项扰动不改变主象正定性。
+\end{proof}
+
+\subsection{(M3) 调和空间有限维}
+
+\begin{definition}\label{def:harmonic}
+$\mathcal{H}^{p,q}:=\ker\bigl(\Box\colon\Ecal^{(p,q)}(X)\to\Ecal^{(p,q)}(X)\bigr)$，
+即 $\Box$-调和 $(p,q)$-形式空间。等价地（$X$ 紧，分部积分）：
+$\mathcal{H}^{p,q}=\{\alpha\in\Ecal^{(p,q)}\colon\dbar\alpha=0,\dbar^*\alpha=0\}$。
+\end{definition}
+
+\begin{theorem}[椭圆有限维定理]\label{thm:elliptic-finite}
+$\dim\mathcal{H}^{p,q}<\infty$。
+\end{theorem}
+
+\begin{proof}
+关键三步：椭圆正则、G\r{a}rding 不等式、Rellich 紧嵌入。
+
+\textbf{(a) 椭圆正则.} $\Box$ 椭圆 $+$ $X$ 紧无边 $\Rightarrow$ 任何
+$\alpha\in L^2_{(p,q)}(X)$ 满足 $\Box\alpha=0$（弱解）必属于
+$\Ecal^{(p,q)}(X)$。由 Sobolev 估计：若 $\Box\alpha\in H^s$ 则
+$\alpha\in H^{s+2}$。这把 $L^2$ 解 bootstrap 到 $C^\infty$。
+
+\textbf{(b) G\r{a}rding 不等式.} 椭圆算子 $\Box$ 满足：存在常数
+$c, C>0$ 使
+\[\|\alpha\|_{H^2}^2\le C\bigl(\|\Box\alpha\|_{L^2}^2+\|\alpha\|_{L^2}^2\bigr),
+\quad\forall\alpha\in\Ecal^{(p,q)}.\]
+（这是椭圆 a priori 估计；$X$ 紧使得边界项消失。）
+
+\textbf{(c) Rellich--Kondrachov.} $X$ 紧 Riemann 流形上嵌入
+$H^2\hookrightarrow L^2$ 紧。
+
+\textbf{合成：} 设 $\alpha_n\in\mathcal{H}^{p,q}$ 满足 $\|\alpha_n\|_{L^2}\le 1$
+（即取调和空间中 $L^2$ 单位球的序列）。由 (b) 配 $\Box\alpha_n=0$，
+$\|\alpha_n\|_{H^2}\le \sqrt{C}$。由 (c) 经过子序列在 $L^2$ 中收敛。
+故 $\mathcal{H}^{p,q}$ 上 $L^2$ 闭单位球紧 $\Rightarrow$ $\dim\mathcal{H}^{p,q}<\infty$。
+\end{proof}
+
+\subsection{(M4) Hodge--Kodaira 分解 $\Rightarrow$ 主定理}
+
+\begin{theorem}[Hodge--Kodaira 分解]\label{thm:hodge}
+$X$ 紧 Hermite Riemann 面。$L^2_{(p,q)}(X)$ 有正交分解
+\[\Ecal^{(p,q)}(X)=\mathcal{H}^{p,q}\oplus\dbar\Ecal^{(p,q-1)}(X)
+\oplus\dbar^*\Ecal^{(p,q+1)}(X),\]
+诸分量在 $L^2$ 内积下两两正交。
+\end{theorem}
+
+\begin{proof}[证明纲要]
+$\dbar^2=0$ 与 $(\dbar^*)^2=0$ 给出 $\dbar\Ecal^{(p,q-1)}\perp
+\dbar^*\Ecal^{(p,q+1)}$；调和形式由定义同时垂直于 $\dbar\alpha$ 与
+$\dbar^*\beta$。剩下要证生成性：即 $\mathcal{H}^{p,q}+\im\Box=\Ecal^{(p,q)}$。
+设 $\beta\in\Ecal^{(p,q)}$，$\beta\perp\mathcal{H}^{p,q}$。在 $(\mathcal{H}^{p,q})^\perp$ 上
+$\Box$ 注入。由 \autoref{thm:elliptic-finite} 的相同椭圆估计 +
+Riesz 表示（关键：$\Box$ 在 $(\mathcal{H}^{p,q})^\perp$ 上的逆 $G$，称为 Green
+算子，是 $L^2$-紧自伴算子），$\beta=\Box(G\beta)=\dbar\dbar^*G\beta
++\dbar^*\dbar G\beta$。
+\end{proof}
+
+\begin{corollary}\label{cor:main2}
+$X$ 紧 Riemann 面，则 $H^1(X,\Ocal)\cong\mathcal{H}^{0,1}$，从而维数有限。
+\end{corollary}
+
+\begin{proof}
+由 \autoref{prop:dolbeault-iso}，$H^1(X,\Ocal)\cong
+\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$。
+
+\textbf{满射性.} 设 $\alpha\in\Ecal^{(0,1)}(X)$。由 \autoref{thm:hodge}，
+$\alpha=\alpha_h+\dbar u+\dbar^*v$，$\alpha_h\in\mathcal{H}^{0,1}$，
+$u\in\Ecal(X), v\in\Ecal^{(0,2)}(X)$。Riemann 面上 $(0,2)$-形式自动为
+$0$，故 $v=0$。于是 $\alpha-\alpha_h=\dbar u\in\dbar\Ecal(X)$，
+即 $[\alpha]=[\alpha_h]$。映射 $\mathcal{H}^{0,1}\to H^1(X,\Ocal),
+\alpha_h\mapsto[\alpha_h]$ 满。
+
+\textbf{单射性.} 设 $\alpha_h\in\mathcal{H}^{0,1}$ 且 $\alpha_h=\dbar u$。
+则 $\langle\alpha_h,\alpha_h\rangle=\langle\dbar u,\alpha_h\rangle
+=\langle u,\dbar^*\alpha_h\rangle=0$（用 $\dbar^*\alpha_h=0$），
+故 $\alpha_h=0$。
+
+合并：$H^1(X,\Ocal)\cong\mathcal{H}^{0,1}$。由 \autoref{thm:elliptic-finite}
+其维数有限。
+\end{proof}
+
+\paragraph{对比.}
+经典证明只用了 Banach 开映射 + Bergman 不等式 + Dolbeault 引理 +
+有限覆盖紧性，避免了任何全局椭圆理论；其代价是迭代构造与 Leray
+归约。现代证明把全部分析负担集中到一条椭圆估计 + 一条紧嵌入，结构
+上更对称：调和空间、Dolbeault 上同调与 \v{C}ech 上同调三者天然同构。
+两者都给出同一个亏格 $g=\dim H^1(X,\Ocal)=\dim\mathcal{H}^{0,1}$。
+
+\paragraph{所用 PDE 工具的最小集.}
+现代证明仅依赖：(i) 椭圆算子的 G\r{a}rding 不等式
+$\|\alpha\|_{H^2}\lesssim\|\Box\alpha\|_{L^2}+\|\alpha\|_{L^2}$；
+(ii) 椭圆正则 $\Box\alpha\in C^\infty\Rightarrow\alpha\in C^\infty$
+(局部 hypoellipticity)；(iii) Rellich 紧嵌入 $H^2\Subset L^2$
+（在紧无边流形上）；(iv) Riesz 表示与 Lax--Milgram 风格的 Green
+算子构造。这些都是标准 PDE 课程内容，不需要更深的复几何技术。
+
+\end{document}

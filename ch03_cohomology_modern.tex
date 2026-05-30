@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\scrV}{\mathscr{V}}
+\newcommand{\scrF}{\mathscr{F}}
+\newcommand{\scrG}{\mathscr{G}}
+\newcommand{\scrH}{\mathscr{H}}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第三章\quad \v{C}ech 上同调群（现代版本）}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+本章给出第二章的现代化重写。两点不同：
+\begin{enumerate}[label=(\arabic*)]
+\item 把所有「在某点附近成立」的论证统一通过\emph{茎}与\emph{芽}书写，
+  避免每条引理重复使用 $V_\alpha$ 的反复展开。
+\item 用「层的 acyclic 分解」一次性证明 $H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)/\dbar\Ecal(X)$，
+  不再走加细--Leray--$\PP^1$ 的折路。
+\end{enumerate}
+所有结论与第二章相同；本章不重复任何已经被精简掉的细节。
+\end{remark}
+
+\section{茎层面的形式化}
+
+\begin{definition}[层同态在茎上的诱导]\label{def:stalk-hom}
+层同态 $\alpha\colon\scrF\to\scrG$ 给出茎层面的群同态
+$\alpha_x\colon\scrF_x\to\scrG_x$，$[s]\mapsto[\alpha(s)]$。
+$\alpha$ 称\emph{单射}（resp.\ \emph{满射}）若每个 $\alpha_x$ 单
+（resp.\ 满）。短列 $0\to\scrF\to\scrG\to\scrH\to 0$ 称\emph{正合}指
+对每个 $x$ 茎序列正合。
+\end{definition}
+
+\begin{remark}[重要的不对称]
+$\alpha\colon\scrF\to\scrG$ 满（茎层面）不蕴含
+$\alpha_U\colon\scrF(U)\to\scrG(U)$ 满。这是因为「局部解」可以在每个
+小邻域上找到，但不一定能拼接成一个全局截面。这一不对称正是
+$H^1$ 不消失的来源。
+\end{remark}
+
+\begin{lemma}[左正合]\label{lem:left-exact}
+设 $0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH$
+正合。对每个开集 $U$，
+\[0\to\scrF(U)\xrightarrow{\alpha_U}\scrG(U)\xrightarrow{\beta_U}\scrH(U)\]
+正合。
+\end{lemma}
+
+\begin{proof}
+\textbf{$\alpha_U$ 单.} $\alpha_U(f)=0\Rightarrow\alpha_x(f_x)=0,\forall x\Rightarrow f_x=0$（茎单），
+即每点附近 $f|_{V_x}=0$，由层公理 $f=0$。
+
+\textbf{$\Im\alpha_U\subset\Ker\beta_U$.} $\beta_U\alpha_U(f)$ 在每点茎上 $=0$，
+故每点附近 $=0$，由层公理 $=0$。
+
+\textbf{$\Ker\beta_U\subset\Im\alpha_U$.} $\beta_U(g)=0$。每点 $x$ 茎上有
+$g_x\in\Ker\beta_x=\Im\alpha_x$，故存在 $V_x\ni x$ 与 $f_x\in\scrF(V_x)$，
+$\alpha(f_x)=g|_{V_x}$。在 $V_x\cap V_y$ 上 $\alpha(f_x-f_y)=0$，由茎单
+$f_x=f_y$；用层的拼接原理得到全局 $f$，$\alpha(f)=g$。
+\end{proof}
+
+\section{细层与 acyclic 分解}
+
+\begin{definition}[细层]\label{def:fine}
+$X$ 上的层 $\scrF$ 称\emph{细的}：对任意局部有限开覆盖
+$\scrU=\{U_i\}$，存在层同态族 $\eta_i\colon\scrF\to\scrF$ 使
+$\sum_i\eta_i=\id$ 且 $\supp\eta_i\subset U_i$。
+\end{definition}
+
+\begin{example}\label{ex:E-fine}
+$\Ecal, \Ecal^{(1,0)}, \Ecal^{(0,1)}, \Ecal^2$ 都是细层：取从属于 $\scrU$
+的单位分解 $\{\chi_i\}$，$\eta_i\colon f\mapsto\chi_i f$。$\Ocal, \Omega$
+\emph{不}是细层（乘以光滑函数破坏全纯性）。
+\end{example}
+
+\begin{theorem}[细层 $H^1$ 消失]\label{thm:fine-acyclic}
+$\scrF$ 细 $\Rightarrow$ $H^1(X,\scrF)=0$。
+\end{theorem}
+
+\begin{proof}
+取局部有限覆盖 $\scrU=\{U_i\}$ 与对应的 $\eta_i$。对
+$(f_{ij})\in Z^1(\scrU,\scrF)$ 令 $g_i:=\sum_j\eta_j(f_{ij})\in\scrF(U_i)$
+（$\eta_j(f_{ij})$ 在 $\supp\eta_j$ 之外可零延拓）。
+\[g_i-g_j=\sum_k\eta_k(f_{ik}-f_{jk})=\sum_k\eta_k(f_{ij})=f_{ij}.\]
+故 $H^1(\scrU,\scrF)=0$。任意覆盖均可加细到局部有限覆盖，故
+$H^1(X,\scrF)=0$。
+\end{proof}
+
+\begin{remark}
+此即第二章 \autoref{thm:H1E-zero}（$H^1(X,\Ecal)=0$）的概念性版本：
+关键不是 $\Ecal$ 本身，而是「带单位分解结构」。
+\end{remark}
+
+\section{长正合列与 acyclic 分解原理}
+
+下面这条结果只用 \autoref{lem:left-exact} 与 $H^1$ 的定义。
+
+\begin{theorem}[acyclic 分解]\label{thm:acyclic-resolution}
+设 $0\to\scrF\xrightarrow{\alpha}\scrG\xrightarrow{\beta}\scrH\to 0$ 短正合，
+$H^1(X,\scrG)=0$。则
+\[H^1(X,\scrF)\cong \scrH(X)\big/\beta\bigl(\scrG(X)\bigr).\]
+\end{theorem}
+
+（本定理的连接同态 $\delta^*$ 与正合列证明放到第四章 \autoref{ch:long-exact}；
+此处仅引用结论。）
+
+\begin{theorem}[Dolbeault]\label{thm:dolbeault-iso}
+$X$ 是 Riemann 面。
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $H^1(X,\Ocal)\cong\Ecal^{(0,1)}(X)\big/d''\Ecal(X)$。
+\item $H^1(X,\Omega)\cong\Ecal^2(X)\big/d\Ecal^{(1,0)}(X)$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 短正合列 $0\to\Ocal\hookrightarrow\Ecal\xrightarrow{d''}\Ecal^{(0,1)}\to 0$
+（茎正合：每点局部由 Dolbeault 引理 \autoref{lem:dolbeault} 给 $d''$ 满）。
+$\Ecal$ 细，$H^1(X,\Ecal)=0$（\autoref{thm:fine-acyclic}）。代入
+\autoref{thm:acyclic-resolution}。
+
+(2) 同理对 $0\to\Omega\hookrightarrow\Ecal^{(1,0)}\xrightarrow{d}\Ecal^2\to 0$；
+此处 $d$ 茎正合也由 Dolbeault 引理（设 $\Phi=g\,dz\wedge d\bar z$，
+要解 $df=\Phi$，$f=h\,dz$，$\partial_{\bar z}h=g$）。$\Ecal^{(1,0)}$ 细。
+\end{proof}
+
+\begin{corollary}\label{cor:disc-O-vanish}
+$X=\{|z|<R\}$ $\Rightarrow$ $H^1(X,\Ocal)=0$。
+\end{corollary}
+
+\begin{proof}
+\autoref{lem:dolbeault} $\Rightarrow$ $d''\Ecal(X)=\Ecal^{(0,1)}(X)$。
+代入 \autoref{thm:dolbeault-iso} (1)。
+\end{proof}
+
+\begin{theorem}[de Rham]\label{thm:deRham}
+$\operatorname{Rh}^1(X):=\Ker(d\colon\Ecal^1\to\Ecal^2)\big/d\Ecal(X)$。
+\[H^1(X,\C)\cong\operatorname{Rh}^1(X).\]
+\end{theorem}
+
+\begin{proof}
+$0\to\C\hookrightarrow\Ecal\xrightarrow{d}\Ker(d\colon\Ecal^1\to\Ecal^2)\to 0$ 茎
+正合（局部 Poincaré 引理 \autoref{lem:poincare}），$\Ecal$ 细。
+代入 \autoref{thm:acyclic-resolution}。
+\end{proof}
+
+\section{$\PP^1$ 上的消失}
+
+\begin{theorem}\label{thm:H1P1O-modern}
+$H^1(\PP^1,\Ocal)=0$。
+\end{theorem}
+
+\begin{proof}
+由 \autoref{thm:dolbeault-iso} (1)，要证
+$d''\colon\Ecal(\PP^1)\to\Ecal^{(0,1)}(\PP^1)$ 满。
+设 $\omega\in\Ecal^{(0,1)}(\PP^1)$。$\PP^1=U_1\cup U_2$（
+\autoref{ex:basic-rs}），每个 $U_j\cong\C$ 是圆盘。
+
+由 \autoref{lem:dolbeault}，存在 $f_j\in\Ecal(U_j)$，$d''f_j=\omega|_{U_j}$。
+$d''(f_1-f_2)=0$ 于 $U_1\cap U_2=\C^*$，故 $f_1-f_2\in\Ocal(\C^*)$；
+Laurent 展开 $f_1-f_2=\sum_{n\in\Z}a_n z^n$，分裂
+\[g_1:=\sum_{n\ge 0}a_n z^n\in\Ocal(U_1),\quad
+g_2:=-\sum_{n\le -1}a_n z^n\in\Ocal(U_2),\]
+$f_1-f_2=g_1-g_2$ 于 $\C^*$。令 $\widetilde f_j:=f_j-g_j$，则
+$\widetilde f_1=\widetilde f_2$ 于 $U_1\cap U_2$，由层的拼接原理得
+$\widetilde f\in\Ecal(\PP^1)$，$d''\widetilde f=\omega$。
+\end{proof}
+
+\begin{remark}[与第二章方法对比]
+第二章证 $H^1(\PP^1,\Ocal)=0$ 走「Leray + Laurent 分裂」，需要证
+$H^1(\scrU,\Ocal)$ 与 $H^1(\PP^1,\Ocal)$ 通过 Leray 同构再化归。
+本章直接走 Dolbeault 同构，证明的核心还是 Laurent 分裂，但被搬到
+$d''$ 求解的这一步——逻辑上更短，但本质内容（Laurent 分裂）相同。
+\end{remark}
+
+\section{比较 \v{C}ech 与导出函子}
+
+\begin{remark}[本章未触及但值得知道]
+现代代数几何把 $H^q(X,\scrF)$ 定义为「$\scrF$ 经过\emph{内射分解}后取
+$\Gamma(X,\cdot)$ 的导出函子」。在仿紧 Hausdorff 拓扑空间（特别是 Riemann 面）上，
+\v{C}ech 上同调与导出函子上同调对每个 \emph{abelian} 层都重合
+（这在更高 $q$ 上需要 $X$ 仿紧 Hausdorff；$q=0,1$ 总是无条件成立）。
+本笔记不需要这层抽象，仅提及作为后续读 Hartshorne / Godement 时的接口。
+\end{remark}
+
+\begin{remark}[$H^1(X,\Ocal^*)$ 与线丛]
+原讲义没展开但值得记住的事实：$H^1(X,\Ocal^*)$ 上的元素与 $X$ 上的
+全纯线丛同构类一一对应。指数序列
+$0\to\Z\to\Ocal\xrightarrow{\exp(2\pi i\cdot)}\Ocal^*\to 0$ 给出
+\[\cdots\to H^1(X,\Z)\to H^1(X,\Ocal)\to H^1(X,\Ocal^*)\xrightarrow{c_1}
+H^2(X,\Z)\to\cdots\]
+其中 $c_1$ 即第一陈类。这条正合列把后续的 Riemann--Roch 与亚纯函数
+存在性问题推到一个非常具象的框架。
+\end{remark}
+
+\end{document}

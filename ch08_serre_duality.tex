@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb,amsthm,amsfonts,mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{tikz-cd}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\scrU}{\mathscr{U}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\dbar}{\overline{\partial}}
+\newcommand{\id}{\operatorname{id}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+
+\title{第八章\quad Serre 对偶}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{remark}[关于本章]
+Serre 对偶是\emph{紧 Riemann 面上} R-R 公式得以闭合的关键：它把
+$\dim H^1(X,\Ocal_D)$ 这个先验抽象的量\emph{算回}成 $\dim H^0(X,\Omega_{-D})$，
+从而 R-R 等式 $\dim H^0-\dim H^1=1-g+\deg D$ 的两边都是「全纯/亚纯几何对象的维数」。
+
+证明的逻辑结构常被原讲义打散，本章按下列三层重构：
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item \textbf{代数包装}：把 $H^1$ 通过 Dolbeault 翻译为 $\Ecal_L^{(0,1)}/d''\Ecal_L$，
+  $H^0(K\otimes L^*)$ 通过 $\langle\cdot,\cdot\rangle$ 翻译为该商空间的连续线性泛函的子空间。
+  Serre 对偶就是「这两件事一致」。
+\item \textbf{表示定理}：Serre 对偶 = $\Ecal_L^{(0,1)}$ 上零于 $d''$-像的连续线性泛函都被
+  某个 $S\in H^0(K\otimes L^*)$ 表示。这一步把问题约化到分析核心。
+\item \textbf{Weyl 引理}（本章的全部分析劳作）：$T\colon C_0^\infty(U)\to\C$ 连续，
+  $\dbar$-不变 $\Rightarrow$ $T$ 由 $\Ocal(U)$ 函数表示。这是\emph{椭圆正则性}
+  在 $\dbar$ 上的最简版本。
+\end{enumerate}
+
+读者若只关心结论，可跳到 \autoref{thm:serre} 与推论 \autoref{cor:serre-divisor}。
+若关心证明，建议按 §3$\to$§4$\to$§5 的次序读：先看 Weyl 引理为什么是核心，
+再看表示定理如何用它装出 $S$，最后看 Serre 对偶如何由表示定理「换语言」得到。
+\end{remark}
+
+\section{动机：为什么 $K\otimes L^*$？}
+
+\paragraph{动机.}
+R-R 给出 $\dim H^0(X,\Ocal_D)-\dim H^1(X,\Ocal_D)=1-g+\deg D$。要单独算 $\dim H^0$
+需要一个 $\dim H^1$ 的「几何模型」。线丛 $L$ 上的 $H^1$ 由 Dolbeault 同构
+$H^1(X,L)\cong\Ecal_L^{(0,1)}(X)/d''\Ecal_L(X)$ 给出（\autoref{thm:dolbeault-L}）。
+若想在此商空间上做\emph{对偶}，最自然的是寻找其连续线性泛函的几何描述。
+
+线丛上的「积分型双线性」必须返回 $\C$，故被积分的对象必为 $(1,1)$-形式。
+$\varphi\in\Ecal_L^{(0,1)}$ 是 $\overline z$-系数 $\otimes L$，要配出 $(1,1)$-标量
+形式，需另一项是「$dz$-系数 $\otimes L^*$」即 $\Ecal_{K\otimes L^*}^{(1,0)}$ 的截影。
+若要求泛函在 $d''\Ecal_L(X)$ 上为零（即下降到商空间 $H^1(X,L)$），分部积分
+强制配对的另一边 $S$ 满足 $d''S=0$，即\emph{$S$ 全纯}：$S\in H^0(X,\Ocal_{K\otimes L^*})$。
+
+\textbf{结论}：$K\otimes L^*$ 是\emph{被对偶强制选出来的}，不是凭空猜出来的——
+它是「让分部积分把 $d''$ 移到另一边后存在意义」的唯一选择。
+
+\section{表示定理}
+
+\begin{definition}[双线性形式 $\langle S,\varphi\rangle$]\label{def:pairing}
+$L$ 紧 Riemann 面 $X$ 上全纯线丛。$S\in H^0(X,\Ocal_{K\otimes L^*})$，
+$\varphi\in\Ecal_L^{(0,1)}(X)$。$L|_U$ 平凡，标架 $\xi$，对偶标架 $\xi^*$，则
+\[S=fdz\otimes\xi^*,\quad\varphi=gd\bar z\otimes\xi,\quad f\in\Ocal(U),g\in\Ecal(U).\]
+$(S,\varphi)|_U:=fg\,dz\wedge d\bar z\in\Ecal^{(1,1)}(U)$（与 $U$、标架无关：
+$\xi^*$ 与 $\xi$ 配出转换函数互逆）。$\langle S,\varphi\rangle:=\int_X(S,\varphi)\in\C$。
+\end{definition}
+
+\begin{lemma}[$\langle\cdot,\cdot\rangle$ 在 $d''$-像上为零]\label{lem:pair-vanish}
+$f\in\Ecal_L(X)$，$S\in H^0(X,\Ocal_{K\otimes L^*})\Rightarrow\langle S,d''f\rangle=0$。
+\end{lemma}
+
+\begin{proof}
+$\{(U_i,z_i)\}$ 坐标覆盖 + $\chi_i$ 单位分解，$f_i:=\chi_i f\in C_0^\infty(U_i)$（在 $L$ 平凡化后）。
+$f=\sum f_i$，$S|_{U_i}=h_i dz_i\otimes\xi^*$，$h_i\in\Ocal(U_i)$。
+\[\langle S,d''f\rangle=\sum\int_{U_i}h_i\partial_{\bar z_i}f_i\,dz_i\wedge d\bar z_i
+=-\sum\int_{U_i}\partial_{\bar z_i}h_i\cdot f_i\,dz_i\wedge d\bar z_i=0.\qedhere\]
+\end{proof}
+
+故 $\langle\cdot,\cdot\rangle$ 下降到 $H^0(X,\Ocal_{K\otimes L^*})\times H^1(X,L)\to\C$。
+
+\begin{theorem}[表示定理]\label{thm:representation}
+$X$ 紧 Riemann 面，$L$ 全纯线丛。$F\colon\Ecal_L^{(0,1)}(X)\to\C$ 连续线性
+（关于 $C^\infty$ 拓扑），$F|_{d''\Ecal_L(X)}=0$ $\Rightarrow$
+$\exists!\,S\in H^0(X,\Ocal_{K\otimes L^*})$，
+$F(\varphi)=\langle S,\varphi\rangle$, $\forall\varphi$。
+\end{theorem}
+
+\begin{remark}
+本定理的内核全部在「局部」：若每个坐标邻域 $U_i$ 上能找到 $S_i$ 表示
+$F$ 限制到 $\Supp\varphi\subset U_i$ 的部分，则单位分解 + 唯一性
+（即 $\langle\sigma,\cdot\rangle\equiv 0$ 的 $\sigma$ 必为零）粘出全局 $S$。
+局部部分恰好是 Weyl 引理。
+\end{remark}
+
+\begin{proof}
+\textbf{(唯一性.)} $S\in H^0(U,\Ocal_{K\otimes L^*})$，$\langle S,\varphi\rangle=0$
+$\forall\varphi\in\Ecal_L^{(0,1)}$，$\Supp\varphi\subset U$，要证 $S=0$。
+$L|_U$ 平凡，$S=fdz\otimes\xi^*$，$\varphi=gd\bar z\otimes\xi$，
+$\int_U fg\,dz\wedge d\bar z=0$, $\forall g\in C_0^\infty(U)$ $\Rightarrow$
+$f\equiv 0$（du Bois-Reymond）$\Rightarrow$ $S=0$。
+
+\textbf{(局部存在性.)} $U$ 坐标，$L|_U$ 平凡。要造 $S=hdz\otimes\xi^*\in H^0(U,\Ocal_{K\otimes L^*})$
+（即 $h\in\Ocal(U)$）使
+\[F(\varphi)=\int_U h\cdot g\,dz\wedge d\bar z,\ \forall\varphi=gd\bar z\otimes\xi,\ \Supp g\subset U.\]
+即对线性泛函 $T\colon C_0^\infty(U)\to\C$，$Tg:=F(gd\bar z\otimes\xi)$，
+要找 $h\in\Ocal(U)$ 使 $Tg=\int_U hg\,dz\wedge d\bar z$。
+
+注意 $T(\partial g/\partial\bar z)=F(\partial_{\bar z}g\cdot d\bar z\otimes\xi)=F(d''(g\cdot\xi))=0$
+（因 $F$ 在 $d''$-像上为零）。故 $T$ 满足 \autoref{lem:weyl} 的两条假设，存在 $h\in\Ocal(U)$ 表示 $T$。
+
+\textbf{(全局粘合.)} $\{(U_i,z_i)\}$ 使 $L|_{U_i}$ 平凡，由局部存在性得
+$S_i\in H^0(U_i,\Ocal_{K\otimes L^*})$ 对应。$\Supp\varphi\subset U_i\cap U_j$ 时
+$\langle S_i-S_j,\varphi\rangle=0$，由唯一性 $S_i=S_j$ 于 $U_i\cap U_j$。粘出 $S$。
+
+\textbf{(全局表示.)} $\varphi\in\Ecal_L^{(0,1)}(X)$，$\chi_i$ 单位分解，$\varphi_i=\chi_i\varphi$，
+$\Supp\varphi_i\subset U_i$。
+\[\langle S,\varphi\rangle=\sum\langle S,\varphi_i\rangle=\sum\langle S_i,\varphi_i\rangle=\sum F(\varphi_i)=F(\varphi).\qedhere\]
+\end{proof}
+
+\section{Weyl 引理}
+
+\paragraph{动机.}
+表示定理已经把全部分析问题压在以下事实上：「分布意义下满足 $\dbar T=0$
+的连续线性泛函必由全纯函数表示」。这就是 $\dbar$ 算子的\emph{椭圆正则性}的最简形式：
+$\dbar$ 是椭圆算子（其主符号是非零余切向量），故其分布解必光滑且全纯。
+
+证明的核心技巧是一个 $\dbar$\emph{反演积分核}（Cauchy 核 $\frac{1}{w}$ 的截断）。
+对 $f\in C_0^\infty(U_\varepsilon)$ 构造 $f_\varepsilon\in C_0^\infty(U)$ 使
+$\partial_{\bar z}f_\varepsilon=f-f*\rho_\varepsilon$（卷积逼近），其中 $\rho_\varepsilon$
+是支集在 $\Delta_\varepsilon\setminus\overline{\Delta_{\varepsilon/2}}$ 上的「环带核」。
+$T$ 在 $\partial_{\bar z}f_\varepsilon$ 上为零给 $Tf=$（$f$ 与某 $h_\varepsilon$ 的卷积），
+$h_\varepsilon$ 全纯。
+
+\begin{lemma}[Weyl 引理]\label{lem:weyl}
+$U\Subset\C$ 有界开。$T\colon C_0^\infty(U)\to\C$ 满足
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \textbf{连续性}：$f_j\to f$ 于 $C_0^\infty(U)$（即 $\Supp$ 含于固定紧集，
+  各阶导数一致收敛）$\Rightarrow$ $Tf_j\to Tf$；
+\item \textbf{$\dbar$-不变}：$T(\partial g/\partial\bar z)=0, \forall g\in C_0^\infty(U)$。
+\end{enumerate}
+则存在唯一的 $h\in\Ocal(U)$，
+\[Tf=\int_U f(w)h(w)\,dw\wedge d\bar w,\ \forall f\in C_0^\infty(U).\]
+\end{lemma}
+
+\begin{proof}
+\textbf{第 1 步：截断 Cauchy 核与卷积反演.}
+$\Delta_\varepsilon:=\{|w|<\varepsilon\}$。取截断 $\chi_\varepsilon\in C_0^\infty(\Delta_\varepsilon)$，
+$\chi_\varepsilon|_{\overline{\Delta_{\varepsilon/2}}}=1$。
+$U_\varepsilon:=\{z\in U\colon d(z,\partial U)>\varepsilon\}$。
+对 $f\in C_0^\infty(U_\varepsilon)$ 定义
+\[f_\varepsilon(z):=\frac{1}{2\pi i}\int_\C f(z+w)\frac{\chi_\varepsilon(w)}{w}\,dw\wedge d\bar w
+\in C_0^\infty(U).\]
+
+直接计算：$\partial_{\bar z}f_\varepsilon(z)=f(z)-(f*\rho_\varepsilon)(z)$，其中
+\[\rho_\varepsilon(w):=\frac{\partial}{\partial\bar w}\Bigl(\frac{\chi_\varepsilon(w)}{w}\Bigr)
+\in C_0^\infty(\Delta_\varepsilon\setminus\overline{\Delta_{\varepsilon/2}}),\]
+$(f*\rho_\varepsilon)(z):=\frac{1}{2\pi i}\int_\C f(w)\rho_\varepsilon(w-z)\,dw\wedge d\bar w$。
+（推导：先把 $\partial_{\bar z}$ 移入积分，再对 $\C\setminus\Delta_\delta(0)$ 用 Stokes，
+$\delta\to 0$ 时边界项 $\frac{1}{2\pi i}\oint_{|w|=\delta}f(z+w)\frac{\chi_\varepsilon(w)}{w}dw\to f(z)$
+由 $\chi_\varepsilon(0)=1$。）
+
+\textbf{第 2 步：定义 $h_\varepsilon$.}
+将卷积 $f*\rho_\varepsilon$ 写成 Riemann 和极限并代入连续性 (1)：
+\[0=T(\partial_{\bar z}f_\varepsilon)=Tf-T(f*\rho_\varepsilon)=Tf-\int_U f(w)h_\varepsilon(w)\,dw\wedge d\bar w,\]
+其中 $h_\varepsilon(w):=T_z(\rho_\varepsilon(w-z))$（$T$ 作用在 $z$ 上，结果是 $w$ 的函数）。
+即
+\[Tf=\int_U f(w)h_\varepsilon(w)\,dw\wedge d\bar w,\ \forall f\in C_0^\infty(U_\varepsilon).\quad(*)\]
+
+\textbf{第 3 步：$h_\varepsilon\in\Ocal(U_\varepsilon)$.}
+$h_\varepsilon$ 关于 $w$ 的 $C^1$ 性：差商 $\frac{h_\varepsilon(w+t)-h_\varepsilon(w)}{t}=T_z\bigl(\frac{\rho_\varepsilon(w+t-z)-\rho_\varepsilon(w-z)}{t}\bigr)$，
+被作用的对象按 $C^\infty$ 拓扑收敛于 $\partial_t\rho_\varepsilon(w-z)$，由 (1) 给极限。
+高阶类似 $\Rightarrow$ $h_\varepsilon\in C^\infty(U_\varepsilon)$。
+
+$h_\varepsilon$ 全纯：对 $g\in C_0^\infty(U_\varepsilon)$，
+\begin{align*}
+0\overset{(2)}{=}T(\partial_{\bar z}g)\overset{(*)}{=}\int_{U_\varepsilon}\partial_{\bar z}g\cdot h_\varepsilon\,dz\wedge d\bar z
+=-\int_{U_\varepsilon}g\cdot\partial_{\bar z}h_\varepsilon\,dz\wedge d\bar z.
+\end{align*}
+$g$ 任意 $\Rightarrow\partial_{\bar z}h_\varepsilon\equiv 0$，即 $h_\varepsilon\in\Ocal(U_\varepsilon)$。
+
+\textbf{第 4 步：兼容性 $h_{\varepsilon_1}|_{U_{\varepsilon_2}}=h_{\varepsilon_2}$（$\varepsilon_1<\varepsilon_2$）.}
+对 $g\in C_0^\infty(U_{\varepsilon_2})\subset C_0^\infty(U_{\varepsilon_1})$，$(*)$ 两式给
+$\int_{U_{\varepsilon_2}}g(h_{\varepsilon_1}-h_{\varepsilon_2})\,dw\wedge d\bar w=0$。
+$g$ 任意 $\Rightarrow$ $h_{\varepsilon_1}-h_{\varepsilon_2}=0$ 于 $U_{\varepsilon_2}$。
+
+\textbf{第 5 步：粘 $h$.}
+$U=\bigcup_{\varepsilon\to 0}U_\varepsilon$，$h|_{U_\varepsilon}:=\frac{1}{2\pi i}h_\varepsilon$ 良定，$h\in\Ocal(U)$。
+对 $f\in C_0^\infty(U)$ 取 $\varepsilon$ 充分小使 $\Supp f\subset U_\varepsilon$，$(*)$ 给所求。
+
+\textbf{(唯一性.)} $\int_U fh\,dw\wedge d\bar w=0$, $\forall f\in C_0^\infty(U)$ $\Rightarrow$ $h\equiv 0$。
+\end{proof}
+
+\begin{remark}[Weyl 引理的推广视角]
+Weyl 引理是「\emph{$\dbar$-椭圆正则性}」的简明形式。一般椭圆算子 $P$ 都有：
+$Pu=0$（分布意义）$\Rightarrow$ $u$ 光滑。本证明用「卷积逼近恒等元 $\rho_\varepsilon$」
+是 $\dbar$ 的特殊技巧；一般情形通过\emph{基本解}（Schwartz 核）与\emph{拟微分算子}做。
+\end{remark}
+
+\section{Serre 对偶}
+
+\begin{theorem}[Serre 对偶——线丛形式]\label{thm:serre}
+$X$ 紧 Riemann 面，$L$ 全纯线丛。映射
+\[\Delta_L\colon H^0(X,\Ocal_{K\otimes L^*})\to H^1(X,L)^*,\quad
+S\mapsto\bigl(\xi\mapsto\langle S,\xi\rangle\bigr)\]
+是同构。
+\end{theorem}
+
+\begin{proof}
+$\langle\cdot,\cdot\rangle$ 由 \autoref{lem:pair-vanish} 下降到
+$H^0(X,\Ocal_{K\otimes L^*})\times H^1(X,L)\to\C$（用 Dolbeault 同构
+\autoref{thm:dolbeault-L} 把 $H^1(X,L)$ 与 $\Ecal_L^{(0,1)}/d''\Ecal_L$ 等同）。
+
+\textbf{($\Delta_L$ 单.)} $S\in\Ker\Delta_L\Rightarrow\langle S,\varphi\rangle=0$
+$\forall\varphi\in\Ecal_L^{(0,1)}(X)\Rightarrow$（\autoref{thm:representation} 唯一性）$S=0$。
+
+\textbf{($\Delta_L$ 满.)} $l\colon H^1(X,L)\to\C$ 任一线性泛函（紧时
+$\dim H^1(X,L)<\infty$，故所有线性泛函\emph{自动连续}）。
+$F\colon\Ecal_L^{(0,1)}(X)\to\C$, $\varphi\mapsto l([\varphi])$。
+$F$ 连续（投影连续 + $l$ 连续）；$F|_{d''\Ecal_L}=0$。
+由表示定理 \autoref{thm:representation}，$\exists S\in H^0(X,\Ocal_{K\otimes L^*})$，
+$F(\varphi)=\langle S,\varphi\rangle$，$l=\Delta_L(S)$。
+\end{proof}
+
+\begin{remark}[$\dim H^1<\infty$ 在哪用了?]
+满射证明用了「$H^1$ 上的任意线性泛函自动是 $\Ecal_L^{(0,1)}$ 上的连续线性
+泛函复合上投影」。这一步用到\emph{紧时 $\dim H^1<\infty$}（第二/三章
+\autoref{thm:H1-finite}）保证 $H^1$ 是有限维 $\C$-空间，所以全部线性泛函等于
+连续线性泛函。换句话说，Serre 对偶不仅是\emph{结论}，也利用了「有限性定理」
+作为前提。
+\end{remark}
+
+\begin{corollary}[Serre 对偶——除子形式]\label{cor:serre-divisor}
+$X$ 紧 Riemann 面，$D\in\Div(X)$。
+\[H^0(X,\Omega_{-D})\cong H^1(X,\Ocal_D)^*,\quad
+H^0(X,\Ocal_{-D})\cong H^1(X,\Omega_D)^*.\]
+\end{corollary}
+
+\begin{proof}
+\textbf{(第一式)} 取 $L=L_D$。$L^*=L_{-D}$，$K\otimes L^*=L_{K-D}$，
+$\Ocal_{L_{K-D}}\cong\Ocal_{K-D}\cong\Omega_{-D}$（最末同构由
+$\Omega\cong\Ocal_K$，故 $\Omega_{-D}\cong\Ocal_K\otimes\Ocal_{-D}\cong\Ocal_{K-D}$）。
+$\Ocal_L\cong\Ocal_D$（\autoref{lem:OD-OLD}）。代入 \autoref{thm:serre} 得证。
+
+\textbf{(第二式)} 取 $L=L_D\otimes K^{-1}$，即 $L\leftrightarrow D-K$ 形式上。
+亦可直接代入：$K\otimes L^*$ 取 $L=\Omega_D=\Ocal_{K+D}$ 对应的线丛 $L_{K+D}$，
+$L^*=L_{-K-D}$，$K\otimes L^*=L_{-D}$。\autoref{thm:serre} 给
+$H^0(X,\Ocal_{-D})\cong H^1(X,\Ocal_{K+D})^*=H^1(X,\Omega_D)^*$。
+\end{proof}
+
+\section{应用：紧 Riemann 面的 R-R 闭合}
+
+\begin{corollary}[R-R 公式的对偶版本]\label{cor:RR-dual}
+$\dim H^0(X,\Ocal_D)-\dim H^0(X,\Omega_{-D})=1-g+\deg D$。
+\end{corollary}
+
+\begin{proof}
+$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$（\autoref{cor:serre-divisor}）。
+代入 \autoref{thm:RR}（第六章 R-R）。
+\end{proof}
+
+\begin{corollary}[$\Omega(X)$ 维数即亏格]\label{cor:Omega-genus}
+$\dim H^0(X,\Omega)=g$。
+\end{corollary}
+
+\begin{proof}
+$D=0$ 代入第一式 \autoref{cor:serre-divisor}：$H^0(X,\Omega)\cong H^1(X,\Ocal)^*$，
+后者维数 $g$（亏格的定义）。
+\end{proof}
+
+\begin{corollary}[$\deg K=2g-2$]\label{cor:degK}
+$X$ 紧亏格 $g$ Riemann 面，$\deg K=2g-2$。
+\end{corollary}
+
+\begin{proof}
+R-R 应用于 $D=K$：$\dim H^0(X,\Ocal_K)-\dim H^1(X,\Ocal_K)=1-g+\deg K$。
+$\Ocal_K\cong\Omega$，$H^0(X,\Omega)$ 维数 $g$（\autoref{cor:Omega-genus}），
+$H^1(X,\Omega)\cong H^0(X,\Ocal)^*$（\autoref{cor:serre-divisor} 第二式 $D=0$）维数 $1$。
+$g-1=1-g+\deg K\Rightarrow\deg K=2g-2$。
+\end{proof}
+
+\begin{remark}[本章封闭了第六章遗留的循环]
+第六章 \autoref{thm:deg-K}（$\deg K=2g-2$）需要 $\dim H^0(X,\Omega)=g$ 与
+$\dim H^1(X,\Omega)=1$，第六章在那里临时引用 Serre 对偶或「$\Omega(X)$
+维数即亏格」作为公理。本章 \autoref{cor:Omega-genus}, \autoref{cor:degK}
+独立于 \autoref{thm:deg-K} 给出，逻辑上无循环。
+\end{remark}
+
+\section{陈述链条总结}
+
+\begin{enumerate}[leftmargin=*]
+\item Dolbeault 同构 $H^1(X,L)\cong\Ecal_L^{(0,1)}(X)/d''\Ecal_L(X)$（\autoref{thm:dolbeault-L}）。
+\item 双线性形式 $\langle S,\varphi\rangle:=\int_X(S,\varphi)$，下降到
+  $H^0(X,\Ocal_{K\otimes L^*})\times H^1(X,L)$（\autoref{lem:pair-vanish}）。
+\item 表示定理 \autoref{thm:representation}：$\Ecal_L^{(0,1)}$ 上零于 $d''$-像的
+  连续线性泛函由 $S\in H^0(X,\Ocal_{K\otimes L^*})$ 表示。证明的核心是
+  Weyl 引理 + 单位分解。
+\item Weyl 引理 \autoref{lem:weyl}：分布 $\dbar$-不变 $\Rightarrow$ 全纯函数表示。
+  本章唯一的分析劳作。
+\item Serre 对偶 \autoref{thm:serre}：$\Delta_L\colon H^0(X,\Ocal_{K\otimes L^*})\to H^1(X,L)^*$ 同构。
+  单射来自表示定理唯一性，满射来自表示定理存在性 + 紧时 $H^1$ 有限维。
+\item 除子形式 \autoref{cor:serre-divisor}：$H^0(X,\Omega_{-D})\cong H^1(X,\Ocal_D)^*$。
+\item R-R 闭合 \autoref{cor:RR-dual}, \autoref{cor:Omega-genus}, \autoref{cor:degK}。
+\end{enumerate}
+
+\paragraph{为什么这套构造是「最经济」的.}
+Serre 对偶的逻辑是：把 $H^1$ 的「同调维数」翻译成 $H^0$ 的「全纯几何维数」。
+代价是建立一个对偶配对——而最自然的对偶配对（积分双线性）必然把 $L$ 的对偶
+搭配上 $K$（典范丛）。故\emph{$L\otimes K^*$ 这个组合不是技巧，是被对偶强制的}。
+
+证明上：
+\begin{itemize}[leftmargin=*]
+\item 代数的部分（双线性、Dolbeault、单位分解）只是\emph{记账}；
+\item 唯一的分析劳作是 Weyl 引理（$\dbar$-椭圆正则性的最简形式）；
+\item 紧性确保 $H^1$ 有限维，这让「连续线性泛函 = 任意线性泛函」自动。
+\end{itemize}
+这与第六章（R-R 全是同调代数）的对照鲜明：R-R 是「计数」公式，Serre 对偶
+是「身份」公式。两者一起把紧 Riemann 面的全纯几何织成一张闭合网。
+
+\end{document}
