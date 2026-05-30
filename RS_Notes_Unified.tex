@@ -2392,7 +2392,7 @@ $\Leftrightarrow$ R-R 等式对 $D, D'$ 同时成立或同时失败。
 
 \begin{remark}[公式形态]
 R-R 等式将\emph{两个先验未知量}（$\dim H^0$ 与 $\dim H^1$）的差表达为\emph{已知量}（$g, \deg D$）。
-单边维数需要再上一手 Serre 对偶（第八章）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$。
+单边维数需要再上一手 Serre 对偶（第九章）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$。
 \end{remark}
 
 \section{应用一：$g=0\Rightarrow X\cong\PP^1$}
@@ -2446,13 +2446,13 @@ $X$ 紧亏格 $g$，$\omega\in\Mscr^1(X)\setminus\{0\}$，则 $\deg(\omega)=2g-2
 $K=(\omega)$。$\Omega\cong\Ocal_K$（取 $\omega_1\mapsto\omega_1/\omega$）。R-R 应用于 $\Ocal_K$：
 \[\dim H^0(X,\Ocal_K)-\dim H^1(X,\Ocal_K)=1-g+\deg K.\]
 而 $H^0(X,\Ocal_K)=H^0(X,\Omega)$，$H^1(X,\Ocal_K)=H^1(X,\Omega)$。
-由 Serre 对偶（第八章）$\dim H^0(X,\Omega)=\dim H^1(X,\Ocal)=g$ 与
+由 Serre 对偶（第九章）$\dim H^0(X,\Omega)=\dim H^1(X,\Ocal)=g$ 与
 $\dim H^1(X,\Omega)=\dim H^0(X,\Ocal)=1$，故 $\text{LHS}=g-1$，给出 $\deg K=2g-2$。
 \end{proof}
 
 \begin{remark}[本章是否假设 Serre 对偶？]
 \autoref{thm:deg-K} 引用 Serre 对偶（$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$）。
-逻辑上 Serre 对偶将在第八章证明，本章只是\emph{使用}其结论。
+逻辑上 Serre 对偶将在第九章证明，本章只是\emph{使用}其结论。
 若希望避免循环，可暂用「$\Omega(X)$ 的维数即亏格」作公理（这个事实可不依赖 Serre 直接证明），
 然后由此推 $\deg K=2g-2$。
 \end{remark}
@@ -2514,16 +2514,16 @@ $\dim H^0-\dim H^1$ 是 Euler 示性数，对短正合列具有交替和不变�
 \chapter{线丛、Hermite 度量、第一陈类与射影嵌入}
 
 \begin{remark}[关于本章]
-本章把第六章的除子语言翻译到\emph{全纯线丛}的框架。两件事是真正必需的：
+本章把第七章的除子语言翻译到\emph{全纯线丛}的框架。两件事是真正必需的：
 \begin{enumerate}[label=(\arabic*)]
 \item 把 $\Ocal_D$ 重读为线丛 $L_D$ 上的全纯截影层 $\Ocal_{L_D}$。
-这是第八章证 Serre 对偶的几何基础——Serre 对偶在线丛语言里读起来「自然」（$L^*\otimes K$
+这是第九章证 Serre 对偶的几何基础——Serre 对偶在线丛语言里读起来「自然」（$L^*\otimes K$
 是公式的一部分），在除子语言里则要靠 $\Omega_{-D}\cong\Ocal_{K-D}$ 来翻译。
 \item 当 $\deg D\gg 0$（具体是 $\ge 2g+1$）时，$\Ocal_D$ 整体生成且分离点；
 此时 $f_0,\dots,f_N\in H^0(X,\Ocal_D)$ 的基诱导嵌入 $X\hookrightarrow\PP^N$。
 这是把抽象 Riemann 面装回\emph{代数曲线}的桥梁。
 \end{enumerate}
-中间穿插 Hermite 度量、曲率、Gauss--Bonnet $C(L_D)=\deg D$；这些为第八章讨论
+中间穿插 Hermite 度量、曲率、Gauss--Bonnet $C(L_D)=\deg D$；这些为第九章讨论
 $L^*\otimes K$ 的指数差/Chern 数提供准备，但若读者只关心 R-R 与嵌入，可在初读时
 跳过 §3，回头再看。
 \end{remark}
@@ -2671,12 +2671,12 @@ $\deg D>2g-2\Rightarrow H^1(X,\Ocal_D)=0$。
 \end{theorem}
 
 \begin{proof}
-Serre 对偶（第八章 \autoref{thm:serre}）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})=\dim H^0(X,\Ocal_{K-D})$。
-$\deg(K-D)=2g-2-\deg D<0$，由 \autoref{thm:neg-deg-vanish}（即第六章 R-R 章）$H^0=0$。
+Serre 对偶（第九章 \autoref{thm:serre}）：$\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})=\dim H^0(X,\Ocal_{K-D})$。
+$\deg(K-D)=2g-2-\deg D<0$，由 \autoref{thm:neg-deg-vanish}（即第七章 R-R 章）$H^0=0$。
 \end{proof}
 
 \begin{remark}[避免循环引用]
-本章 \autoref{thm:vanishing} 引用了 Serre 对偶。在第八章证 Serre 对偶时只用到 R-R 不依赖
+本章 \autoref{thm:vanishing} 引用了 Serre 对偶。在第九章证 Serre 对偶时只用到 R-R 不依赖
 \autoref{thm:vanishing}，故没有循环。本章逻辑上「先借 Serre 一用」。
 \end{remark}
 
@@ -2778,10 +2778,10 @@ $\deg D\ge 2g\Rightarrow$ 整体生成；$\deg D\ge 2g+1\Rightarrow$ 嵌入 $X\h
 \end{enumerate}
 
 \paragraph{为什么这套构造是「最经济」的.}
-线丛的入场把第六章的「除子上同调」翻译成「线丛全纯截影」语言。代价是定义多了一层
+线丛的入场把第七章的「除子上同调」翻译成「线丛全纯截影」语言。代价是定义多了一层
 （cocycle、转换函数），收益是：
 \begin{itemize}[leftmargin=*]
-\item Serre 对偶在 $L\otimes K^*$ 语言里读起来\emph{对称}（第八章主题）；
+\item Serre 对偶在 $L\otimes K^*$ 语言里读起来\emph{对称}（第九章主题）；
 \item 嵌入定理 \autoref{thm:embed} 把 R-R 的「维数充分大」换成「足够多线性独立的截影」，再翻译到 $\PP^N$ 的齐次坐标，路径短、不绕；
 \item Gauss--Bonnet 给「除子（组合数据）= 拓扑积分」的桥，这一同一是后续 Hodge 理论与 Chern 数计算的最基本范例。
 \end{itemize}
@@ -3029,7 +3029,7 @@ $\dim H^0(X,\Ocal_D)-\dim H^0(X,\Omega_{-D})=1-g+\deg D$。
 
 \begin{proof}
 $\dim H^1(X,\Ocal_D)=\dim H^0(X,\Omega_{-D})$（\autoref{cor:serre-divisor}）。
-代入 \autoref{thm:RR}（第六章 R-R）。
+代入 \autoref{thm:RR}（第七章 R-R）。
 \end{proof}
 
 \begin{corollary}[$\Omega(X)$ 维数即亏格]\label{cor:Omega-genus}
@@ -3052,9 +3052,9 @@ $H^1(X,\Omega)\cong H^0(X,\Ocal)^*$（\autoref{cor:serre-divisor} 第二式 $D=0
 $g-1=1-g+\deg K\Rightarrow\deg K=2g-2$。
 \end{proof}
 
-\begin{remark}[本章封闭了第六章遗留的循环]
-第六章 \autoref{thm:deg-K}（$\deg K=2g-2$）需要 $\dim H^0(X,\Omega)=g$ 与
-$\dim H^1(X,\Omega)=1$，第六章在那里临时引用 Serre 对偶或「$\Omega(X)$
+\begin{remark}[本章封闭了第七章遗留的循环]
+第七章 \autoref{thm:deg-K}（$\deg K=2g-2$）需要 $\dim H^0(X,\Omega)=g$ 与
+$\dim H^1(X,\Omega)=1$，第七章在那里临时引用 Serre 对偶或「$\Omega(X)$
 维数即亏格」作为公理。本章 \autoref{cor:Omega-genus}, \autoref{cor:degK}
 独立于 \autoref{thm:deg-K} 给出，逻辑上无循环。
 \end{remark}
@@ -3087,7 +3087,7 @@ Serre 对偶的逻辑是：把 $H^1$ 的「同调维数」翻译成 $H^0$ 的「
 \item 唯一的分析劳作是 Weyl 引理（$\dbar$-椭圆正则性的最简形式）；
 \item 紧性确保 $H^1$ 有限维，这让「连续线性泛函 = 任意线性泛函」自动。
 \end{itemize}
-这与第六章（R-R 全是同调代数）的对照鲜明：R-R 是「计数」公式，Serre 对偶
+这与第七章（R-R 全是同调代数）的对照鲜明：R-R 是「计数」公式，Serre 对偶
 是「身份」公式。两者一起把紧 Riemann 面的全纯几何织成一张闭合网。
 
 
@@ -3232,7 +3232,7 @@ $\scrH^1(X)=\Omega(X)\oplus\bar\Omega(X)$，故 $\dim\scrH^1(X)=2g$。
 
 \begin{proof}
 \autoref{thm:harmonic-equiv}(3) 给 $\subset$；正交性 \autoref{lem:ortho}(1) 给和直和。
-$\dim\Omega=g$ 由 \autoref{cor:Omega-genus}（第八章）。
+$\dim\Omega=g$ 由 \autoref{cor:Omega-genus}（第九章）。
 \end{proof}
 
 \begin{corollary}[紧时调和正合 = 0]\label{cor:harm-exact}
@@ -3443,7 +3443,7 @@ $\Leftarrow$：$\delta\mu=(g_i-g_j)$，$g_i\in\Ocal(U_i)$，则 $f_i-g_i=f_j-g_j
 \end{proof}
 
 \begin{remark}[$H^1(X,\Mscr)=0$ 的对照]
-紧时由 \autoref{cor:H1-M}（第七章）$H^1(X,\Mscr)=0$。这\emph{并不}意味着每个
+紧时由 \autoref{cor:H1-M}（第八章）$H^1(X,\Mscr)=0$。这\emph{并不}意味着每个
 M-L 分布有解！区别在于：M-L 分布是 $C^0(\scrU,\Mscr)$ 中的特殊元素（差落入 $\Ocal$），
 其障碍在 $H^1(X,\Ocal)$ 而非 $H^1(X,\Mscr)$。$g\ge 1$ 时 $H^1(X,\Ocal)\ne 0$
 就给非平凡障碍。
@@ -3701,7 +3701,7 @@ $g\ge 2$ 的紧 R-面才有 Weierstrass 点这一独立内禀几何对象。
 \paragraph{为什么这套构造是「最经济」的.}
 M-L 问题最初是分析问题（Cauchy 主部 + 收敛级数），紧 R-面上换成
 \emph{同调 + 对偶}的语言后，存在性条件直接读出留数对偶。代价是要建立
-$H^1(X,\Ocal)\cong\Omega(X)^*$（即 Serre 对偶），但这件事在第八章已经付清。
+$H^1(X,\Ocal)\cong\Omega(X)^*$（即 Serre 对偶），但这件事在第九章已经付清。
 
 Wronskian 的引入看似突兀，其本质是「线性方程组系数矩阵」。M-L 留数对偶把
 「亚纯函数构造问题」化为线性代数问题，Wronskian 就是这个线性代数问题的判别式。
@@ -3895,7 +3895,7 @@ $f:=\prod_j f_j^{n_j}$ 是 $\partial c=D$ 的弱解，且
 =\frac{1}{2\pi i}\int_X\frac{d''f}{f}\wedge\omega.\]
 （$\frac{d'f}{f}\wedge\omega\in\Ecal^{(2,0)}=0$。）
 \autoref{prop:dlog} 给 $\frac{d''f}{f}\in\Ecal^{(0,1)}(X)$，
-\autoref{cor:dbar-solvability}（第九章）给 $g\in\Ecal(X)$，$d''g=\frac{d''f}{f}$。
+\autoref{cor:dbar-solvability}（第十章）给 $g\in\Ecal(X)$，$d''g=\frac{d''f}{f}$。
 
 $F:=e^{-g}\cdot f$。由 \autoref{def:weak} 与 $e^{-g}$ 全局光滑非零，$F$ 也是 $D$ 的弱解。
 $X_D$ 上：
@@ -4083,7 +4083,7 @@ $\deg 0$ 除子像的核，即 $j_a$ 在 $\Div^0$ 上的核。这一图景是后
 \chapter{Dirichlet 问题与 Perron 方法}
 
 \begin{remark}[关于本章]
-本章服务于第十三章\emph{单值化定理}。要把单连通 R-面双全纯到 $\Delta$、$\C$、$\PP^1$，
+本章服务于第十四章\emph{单值化定理}。要把单连通 R-面双全纯到 $\Delta$、$\C$、$\PP^1$，
 关键一步是\emph{在 R-面上构造调和函数}（实部对应一个全纯函数）。Dirichlet 问题
 就是「指定边界值的调和函数构造问题」，是单值化的 PDE 工具箱。
 
@@ -4371,7 +4371,7 @@ $X$ R-面，$G\subset X$ 单连通区域。$u\in\scrH(G;\R)\Rightarrow\exists f\
 \end{lemma}
 
 \begin{proof}
-$\sigma:=du\in\scrH^1(G)$（实调和 1-形式）。\autoref{thm:real-harm-Re}（第九章）：
+$\sigma:=du\in\scrH^1(G)$（实调和 1-形式）。\autoref{thm:real-harm-Re}（第十章）：
 $\exists\omega\in\Omega(G)$, $\sigma=\Re\omega$。$G$ 单连通 $\Rightarrow$ $f(x):=\int_a^x\omega\in\Ocal(G)$
 路径无关；$df=\omega\Rightarrow d\Re f=\Re\omega=\sigma=du$ $\Rightarrow$ $u=\Re f+$ 常数。
 \end{proof}
@@ -4380,7 +4380,7 @@ $\exists\omega\in\Omega(G)$, $\sigma=\Re\omega$。$G$ 单连通 $\Rightarrow$ $f
 \autoref{lem:harm-real-part} 是单值化定理的关键工具：在单连通 R-面 $X$ 上构造一个
 \emph{非平凡}调和函数 $u$（用 Dirichlet/Perron 在某 $Y\Subset X$ 上解），$X\setminus Y$ 上
 延拓为「Green 函数」式样，全局得到 $u\in\scrH(X)$ 不恒常。再由本引理给 $f\in\Ocal(X)$，
-$u=\Re f$；$f$ 充当单值化的「全纯坐标」。详见第十三章。
+$u=\Re f$；$f$ 充当单值化的「全纯坐标」。详见第十四章。
 \end{remark}
 
 \section{Riemann 的 Dirichlet 原理（历史回顾）}
@@ -4436,7 +4436,7 @@ $\PP^1$、$\C$ 或 $\Dd:=\{|z|<1\}$ 之一。这是 R-面理论的「\emph{结�
 
 原讲义到 §16.3 戛然而止（提示参看作者外部笔记）。本章按下列骨架做\emph{补全的概述}：
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
-\item \textbf{紧情形（亏格 0）}：第六章 R-R + Serre 已给 $\dim H^0(X,\Ocal_D)\ge 2$
+\item \textbf{紧情形（亏格 0）}：第七章 R-R + Serre 已给 $\dim H^0(X,\Ocal_D)\ge 2$
   当 $\deg D=1$，故 $\exists f\colon X\to\PP^1$ 一阶亚纯函数，是双全纯。
 \item \textbf{非紧情形（拓扑可数）}：用 Perron / Dirichlet 在 $X\setminus\{\text{点}\}$ 上
   构造\emph{Green 函数} $G$。两情况：
@@ -4688,7 +4688,7 @@ $\Dd$ 上 Poincaré 度量 $\frac{|dz|^2}{(1-|z|^2)^2}$ $\Aut$-不变下降到 $
 两条经典路线各有其优势：
 \begin{itemize}[leftmargin=*]
 \item \textbf{Green 函数路线}（Forster, Ahlfors）：扎根于 Dirichlet 问题与 Perron 方法，
-  与第十二章接续自然；分类 hyperbolic/parabolic 的概念性区分鲜明。
+  与第十三章接续自然；分类 hyperbolic/parabolic 的概念性区分鲜明。
 \item \textbf{Beltrami 路线}（Ahlfors--Bers, Morrey）：与 Teichmüller 理论、
   准复结构变形天然兼容；技术深度大但概念框架统一。
 \end{itemize}
